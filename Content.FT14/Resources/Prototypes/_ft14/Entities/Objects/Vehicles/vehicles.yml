@@ -10,6 +10,7 @@
     canAttack: true
     transferDamage: false # the bike blocks shots for its rider
   - type: StrapVehicle
+  - type: LagCompensation # so hits count where the shooter saw it
   - type: VehicleHandBlocker
   - type: GenericKeyedVehicle
     containerId: key_slot

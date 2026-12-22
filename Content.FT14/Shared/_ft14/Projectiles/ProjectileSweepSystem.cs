@@ -218,7 +218,7 @@ public sealed partial class ProjectileSweepSystem : EntitySystem
     /// <summary>
     /// Checks so the bullet only gets moved onto things it could really hit. Physics checks again once it's there.
     /// </summary>
-    private bool CanSweepHit(
+    public bool CanSweepHit(
         Entity<ProjectileComponent, PhysicsComponent, FixturesComponent, TransformComponent> ent,
         Fixture ourFixture,
         EntityUid other,

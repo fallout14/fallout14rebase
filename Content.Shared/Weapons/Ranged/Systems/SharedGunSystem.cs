@@ -119,6 +119,8 @@ public abstract partial class SharedGunSystem : EntitySystem
         SubscribeLocalEvent<GunComponent, CycleModeEvent>(OnCycleMode);
         SubscribeLocalEvent<GunComponent, HandSelectedEvent>(OnGunSelected);
         SubscribeLocalEvent<GunComponent, MapInitEvent>(OnMapInit);
+
+        InitializeBulletPrediction(); // #Cythisiax Added - shooters draw their own bullets right away
     }
 
     private void OnMapInit(Entity<GunComponent> gun, ref MapInitEvent args)
@@ -161,7 +163,7 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         gun.Comp.ShootCoordinates = GetCoordinates(msg.Coordinates);
         gun.Comp.Target = GetEntity(msg.Target);
-        AttemptShoot(user.Value, gun);
+        AttemptRequestedShot(user.Value, gun, msg.Tick, args.SenderSession); // #Cythisiax Edited - remembers which shot this is, for bullet prediction
         if (msg.Continuous)
             gun.Comp.ShotCounter = 0;
     }

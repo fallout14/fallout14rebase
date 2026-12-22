@@ -268,6 +268,7 @@ public sealed partial class GunSystem : SharedGunSystem
             Coordinates = GetNetCoordinates(coordinates),
             Gun = GetNetEntity(gun),
             Continuous = _cfg.GetCVar(CCVars.ControlHoldToAttackRanged),
+            Tick = Timing.CurTick, // #Cythisiax Added - so both sides work out the same shot
         });
     }
 
@@ -281,6 +282,7 @@ public sealed partial class GunSystem : SharedGunSystem
         // This also means any ammo specific stuff can be grabbed as necessary.
         var direction = TransformSystem.ToMapCoordinates(fromCoordinates).Position - TransformSystem.ToMapCoordinates(toCoordinates).Position;
         var worldAngle = direction.ToAngle().Opposite();
+        var volley = StartVolley(gun, fromCoordinates, toCoordinates, user); // #Cythisiax Added - your bullets show up right away, see GunSystem.Prediction.F14.cs
 
         foreach (var (ent, shootable) in ammo)
         {
@@ -300,6 +302,7 @@ public sealed partial class GunSystem : SharedGunSystem
                 case CartridgeAmmoComponent cartridge:
                     if (!cartridge.Spent)
                     {
+                        DrawBullets(ref volley, gun, cartridge.Prototype); // #Cythisiax Added
                         SetCartridgeSpent(ent!.Value, cartridge, true);
                         MuzzleFlash(gun, cartridge, worldAngle, user);
                         Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
@@ -319,6 +322,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
                     break;
                 case AmmoComponent newAmmo:
+                    DrawBullets(ref volley, gun, MetaData(ent!.Value).EntityPrototype?.ID); // #Cythisiax Added
                     MuzzleFlash(gun, newAmmo, worldAngle, user);
                     Audio.PlayPredicted(gun.Comp.SoundGunshotModified, gun, user);
                     Recoil(user, direction, gun.Comp.CameraRecoilScalarModified);

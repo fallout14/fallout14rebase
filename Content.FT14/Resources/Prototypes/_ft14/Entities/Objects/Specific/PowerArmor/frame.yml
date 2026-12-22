@@ -10,6 +10,7 @@
   components:
   - type: MobMover
   - type: InputMover
+  - type: LagCompensation # so hits count where the shooter saw the frame
   - type: Mech
     brokenSound: !type:SoundPathSpecifier
       path: /Audio/Mecha/critdestr.ogg

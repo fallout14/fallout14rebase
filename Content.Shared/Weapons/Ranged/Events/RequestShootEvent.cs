@@ -1,5 +1,6 @@
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing; // #Cythisiax Added
 
 namespace Content.Shared.Weapons.Ranged.Events;
 
@@ -29,4 +30,9 @@ public sealed class RequestShootEvent : EntityEventArgs
     /// If true, the gun will continue firing until a stop event is sent from the client.
     /// </summary>
     public bool Continuous;
+
+    /// <summary>
+    /// #Cythisiax Added - the client's tick when it fired, so both sides work out the same shot.
+    /// </summary>
+    public GameTick Tick;
 }
