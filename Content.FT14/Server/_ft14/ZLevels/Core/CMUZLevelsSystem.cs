@@ -2,6 +2,7 @@
 using System.Linq;
 using Content.Server.GameTicking;
 using Content.Server._ft14.Maps; // #Cythisiax Added - MapPreloadSystem
+using Content.Server._ft14.MapRolls; // #Cythisiax Added
 // #Cythisiax Commented - CMU planet ambient light (RMC day cycle) is not ported
 using Content.Server._ft14.ZLevels.Weather;
 using Content.Server.Station.Systems;
@@ -24,6 +25,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private MapPreloadSystem _mapPreload = default!; // #Cythisiax Added - lobby read ahead of the floor maps
+    [Dependency] private MapRollSystem _mapRolls = default!; // #Cythisiax Added - random mobs and guns
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private ServerStationSystem _station = default!; // #Cythisiax Edited - Wizden renamed the server StationSystem
@@ -126,6 +128,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
             }
 
             Log.Info($"Created map {mapEnt.Value.Comp.MapId} for Station zNetwork at level {mapDepth}");
+            _mapRolls.RollMap(mapEnt.Value, mapBelow); // #Cythisiax Added - random mobs and guns
             EntityManager.AddComponents(mapEnt.Value, ev.GameMap.ZLevelsComponentOverrides);
             AddZLevelGridsToStations(grids, stationsById, stations);
             _meta.SetEntityName(mapEnt.Value, $"{ev.GameMap.MapName} [{mapDepth}]");
@@ -145,6 +148,7 @@ public sealed partial class CMUZLevelsSystem : CMUSharedZLevelsSystem
             }
 
             Log.Info($"Created map {mapEnt.Value.Comp.MapId} for Station zNetwork at level {mapDepth}");
+            _mapRolls.RollMap(mapEnt.Value, mapAbove); // #Cythisiax Added - random mobs and guns
             EntityManager.AddComponents(mapEnt.Value, ev.GameMap.ZLevelsComponentOverrides);
             AddZLevelGridsToStations(grids, stationsById, stations);
             _meta.SetEntityName(mapEnt.Value, $"{ev.GameMap.MapName} [{mapDepth}]");

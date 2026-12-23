@@ -6,6 +6,7 @@ using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
 using Content.Server._ft14.Maps;
+using Content.Server._ft14.MapRolls; // #Cythisiax Added
 using Content.Shared._ft14.Train;
 using Robust.Shared.ContentPack;
 using Robust.Shared.EntitySerialization;
@@ -34,6 +35,7 @@ public sealed partial class SideMapSystem
 {
     [Dependency] private IResourceManager _res = default!;
     [Dependency] private MapPreloadSystem _preload = default!;
+    [Dependency] private MapRollSystem _mapRolls = default!; // #Cythisiax Added - random mobs and guns
 
     /// <summary>
     /// How long each tick is allowed to spend placing things, so the server keeps up while a map fills in.
@@ -143,7 +145,14 @@ public sealed partial class SideMapSystem
     {
         map = null;
         if (prepared == null)
-            return _loader.TryLoadMap(path, out map, out _);
+        {
+            // #Cythisiax Edited - random mobs and guns
+            if (!_loader.TryLoadMap(path, out map, out _))
+                return false;
+
+            _mapRolls.RollMap(map.Value.Owner, path);
+            return true;
+        }
 
         if (!prepared.TryGetValue(path, out var file))
             return false;
@@ -169,7 +178,10 @@ public sealed partial class SideMapSystem
         Log.Info($"Loaded {path} for side map {sideId} in {stall.Elapsed.TotalSeconds:F1}s, {file.Plain.Count} plain things to place, {file.RoofTiles.Count} roof markers turned into roof data, {file.Linked} held back because something links to them");
 
         if (file.Plain.Count == 0)
+        {
+            _mapRolls.RollMap(map.Value.Owner, path); // #Cythisiax Added - random mobs and guns
             return true;
+        }
 
         // The plain things go on the map itself, or on the file's only grid.
         var target = map.Value.Owner;
@@ -183,6 +195,8 @@ public sealed partial class SideMapSystem
 
             target = result.Grids.First().Owner;
         }
+
+        _mapRolls.RollMap(map.Value.Owner, path, file.Plain, target); // #Cythisiax Added - random mobs and guns
 
         // #Cythisiax Fixed - a random town used to queue behind Mohave, which takes minutes, so its station wasn't there yet
         // when the countdown ran out and the train never left. Its stops now go down with the map and the rest jumps the queue.
@@ -296,6 +310,7 @@ public sealed partial class SideMapSystem
                 continue;
             }
 
+            var batchMap = _map.GetMap(batch.MapId); // #Cythisiax Added
             var skipped = 0;
             while (batch.Next < batch.Things.Count && _placeWatch.Elapsed < PlaceBudget)
             {
@@ -315,6 +330,7 @@ public sealed partial class SideMapSystem
                     }
 
                     var uid = EntityManager.CreateEntityUninitialized(proto, new EntityCoordinates(batch.Target, thing.Pos), null, thing.Rot);
+                    _mapRolls.RollLateSpawner(uid, batchMap, new EntityCoordinates(batch.Target, thing.Pos)); // #Cythisiax Added - random mobs
                     EntityManager.InitializeAndStartEntity(uid, batch.MapId);
                 }
             }

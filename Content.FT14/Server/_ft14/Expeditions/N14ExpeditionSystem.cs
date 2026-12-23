@@ -2,6 +2,7 @@ using System.IO; // #Cythisiax Added - for reading the top of a map file
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks; // #Cythisiax Added
+using Content.Server._ft14.MapRolls; // #Cythisiax Added
 using Content.Server.Administration;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
@@ -57,6 +58,7 @@ public sealed partial class N14ExpeditionSystem : EntitySystem // #Cythisiax Edi
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private GravitySystem _gravity = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private MapRollSystem _mapRolls = default!; // #Cythisiax Added - random mobs and guns
     [Dependency] private IResourceManager _resources = default!; // #Cythisiax Added - peeks at map files so the wrong loader is not tried first
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
@@ -690,6 +692,10 @@ public sealed partial class N14ExpeditionSystem : EntitySystem // #Cythisiax Edi
                     Loc.GetString("n14-expedition-launch-failed"));
                 return;
             }
+
+            // #Cythisiax Added - random mobs and guns, has to be done before the map starts
+            if (mapEntry.Path != null)
+                _mapRolls.RollMap(mapUid, mapEntry.Path.Value);
 
             // Initialize fresh-loaded map.
             _mapSystem.InitializeMap(mapUid);

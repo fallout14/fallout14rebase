@@ -1,0 +1,273 @@
+# #Cythisiax Added - which mobs can stand in for each other on a map. Everyone in a pool is the same faction and
+# about as tough, going by health, damage, armor and speed. A mob that is in no pool never changes, so bosses, pets,
+# mounts, farm animals, turrets, caravan guards and War Zone soldiers are left out on purpose.
+
+# Animals that never fight much
+- type: f14MobRollPool
+  id: AnimalHarmless
+  sameKindNearby: true
+  kinds:
+    Rabbit:
+    - N14MobRabbit
+    NuclearRabbit:
+    - N14MobNuclearRabbit
+    NuclearBeaver:
+    - N14MobNuclearBeaver
+    Opossum:
+    - N14MobOpossum
+    NuclearOpossum:
+    - N14MobNuclearOpossum
+
+- type: f14MobRollPool
+  id: AnimalWeak
+  sameKindNearby: true
+  kinds:
+    Molerat:
+    - N14MobMolerat
+    Pigrat:
+    - N14MobPigrat
+    DogFeral:
+    - N14MobDogFeral
+    NightstalkerCub:
+    - N14MobNightstalkerCub
+
+- type: f14MobRollPool
+  id: AnimalMedium
+  sameKindNearby: true
+  kinds:
+    Gecko:
+    - N14MobGecko
+    GeckoFire:
+    - N14MobGeckoFire
+    Jackal:
+    - N14MobJackal
+    Nightstalker:
+    - N14MobNightstalker
+
+- type: f14MobRollPool
+  id: AnimalStrong
+  sameKindNearby: true
+  kinds:
+    GeckoGolden:
+    - N14MobGeckoGolden
+    Yaoguai:
+    - N14MobYaoguai
+
+# Insects and mirelurks
+- type: f14MobRollPool
+  id: InsectHarmless
+  sameKindNearby: true
+  kinds:
+    Radroach:
+    - N14MobRadroach
+    Bloatfly:
+    - N14MobBloatfly
+
+- type: f14MobRollPool
+  id: InsectWeak
+  sameKindNearby: true
+  kinds:
+    GiantAnt:
+    - N14MobGiantAnt
+    GiantFireAnt:
+    - N14MobGiantFireAnt
+    Cazador:
+    - N14MobCazador
+
+- type: f14MobRollPool
+  id: InsectMedium
+  sameKindNearby: true
+  kinds:
+    Radscorpion:
+    - N14MobRadscorpion
+    RadscorpionBark:
+    - N14MobRadscorpionBark
+
+- type: f14MobRollPool
+  id: InsectStrong
+  sameKindNearby: true
+  kinds:
+    Mirelurk:
+    - N14MobMirelurk
+    RadMirelurk:
+    - N14MobRadMirelurk
+
+# Ghouls. The maypole has ten times the health, so it stays put
+- type: f14MobRollPool
+  id: Feral
+  kinds:
+    GhoulFeral:
+    - N14MobGhoulFeral
+    GhoulFeralRotter:
+    - N14MobGhoulFeralRotter
+    GhoulFeralReaver:
+    - N14MobGhoulFeralReaver
+
+# Deathclaws
+- type: f14MobRollPool
+  id: Deathclaw
+  sameKindNearby: true
+  kinds:
+    Deathclaw:
+    - N14MobDeathclaw
+    DeathclawAlbino:
+    - N14MobDeathclawAlbino
+    DeathclawMetal:
+    - N14MobDeathclawMetal
+
+# Robots. The Assaultron has no match, so it stays put
+- type: f14MobRollPool
+  id: RobotMelee
+  kinds:
+    Handy:
+    - N14MobRobotMrHandyClaw
+    - N14MobRobotMrHandySaw
+    Protectron:
+    - N14MobRobotProtectronHostile
+    - N14MobRobotProtectronBuilderHostile
+    - N14MobRobotProtectronFireHostile
+
+- type: f14MobRollPool
+  id: RobotRanged
+  kinds:
+    Eyebot:
+    - N14MobRobotEyebot
+    Handy:
+    - N14MobRobotMrHandyGun
+    Gutsy:
+    - N14MobRobotMrHandyGutsy
+    Protectron:
+    - N14MobRobotProtectronPoliceHostile
+    Robobrain:
+    - N14MobRobotRobobrain
+    Securitron:
+    - N14MobRobotSecuritronHostile
+    - N14MobRobotSecuritronBlueHostile
+    - N14MobRobotSecuritronRedHostile
+    - N14MobRobotSecuritronYellowHostile
+    - N14MobRobotSecuritronBlueRustedHostile
+    - N14MobRobotSecuritronBrownRustedHostile
+    - N14MobRobotSecuritronGrayRustedHostile
+    - N14MobRobotSecuritronRedRustedHostile
+    - N14MobRobotSecuritronYellowRustedHostile
+    - N14MobRobotSecuritronBrownHostile
+
+- type: f14MobRollPool
+  id: RobotHeavy
+  kinds:
+    SentryBot:
+    - N14MobRobotSentryBot
+    - N14MobRobotSentryBotBallistic
+
+# Raiders. All three gangs are one faction, a whole camp turns into one gang
+- type: f14MobRollPool
+  id: RaiderMelee
+  sameKindNearby: true
+  camp: Raiders
+  kinds:
+    Locust:
+    - N14MobRaiderPsycho
+    Warden:
+    - N14MobRaiderEnforcerMelee
+    - N14MobRaiderEnforcerShield
+    Cult:
+    - N14MobRaiderFernMelee
+
+- type: f14MobRollPool
+  id: RaiderLightGuns
+  sameKindNearby: true
+  camp: Raiders
+  kinds:
+    Locust:
+    - N14MobRaiderPsychoRanged
+    - N14MobRaiderPsychoRanged9mm
+    - N14MobRaiderPsychoRanged9mmChinese
+    - N14MobRaiderPsychoRanged22lr
+    - N14MobRaiderHunter
+    - N14MobRaiderHunterEnfield
+    - N14MobRaiderHunterchinesemark
+    Warden:
+    - N14MobEnforcerTrooper
+    - N14MobEnforcerTrooperSten
+    - N14MobEnforcerTrooper45SMG
+    - N14MobEnforcerTrooper45Pistol
+    Cult:
+    - N14MobFernMercRecruit
+    - M14MobFernMercPrivateVarmint
+
+- type: f14MobRollPool
+  id: RaiderHeavyGuns
+  sameKindNearby: true
+  camp: Raiders
+  onlyReplaced: # his shotgun is loaded with practice shells
+  - N14MobRaiderSkrimisherautoshotgun
+  kinds:
+    Locust:
+    - N14MobRaiderSkrimisher
+    - N14MobRaiderSkrimishersawnoff
+    - N14MobRaiderSkrimishershotgun
+    Warden:
+    - N14MobEnforcerWarden
+    Cult:
+    - N14MobFernMercPrivate
+    - M14MobFernMercPrivateAutoRifle
+    - N14MobFernMercSergeant
+    - N14MobFernMercLieutenant
+
+- type: f14MobRollPool
+  id: RaiderLeader
+  sameKindNearby: true
+  camp: Raiders
+  kinds:
+    Locust:
+    - N14MobRaiderBoss
+    - N14MobRaiderBossRifle
+    - N14MobRaiderBossChineseRifle
+    Warden:
+    - N14MobEnforcerChief
+    - M14MobEnforcerChief357
+    - M14MobEnforcerChiefBAR
+    - M14MobEnforcerChiefBren
+
+# Super mutants. Behemoths and Suiciders stay put
+- type: f14MobRollPool
+  id: MutantWeak
+  kinds:
+    SuperMutantHound:
+    - N14MobSuperMutantHound
+    Centaur:
+    - N14MobCentaur
+
+- type: f14MobRollPool
+  id: MutantMedium
+  kinds:
+    SuperMutantNPC:
+    - N14MobSuperMutantNPC
+    SuperMutantRanged:
+    - N14MobSuperMutantRanged
+    SuperMutantNCO:
+    - N14MobSuperMutantNCO
+    SuperMutantSkirmisher:
+    - N14MobSuperMutantSkirmisher
+
+- type: f14MobRollPool
+  id: MutantStrong
+  kinds:
+    SuperMutantMelee:
+    - N14MobSuperMutantMelee
+    SuperMutantArmored:
+    - N14MobSuperMutantArmored
+    Nightkin:
+    - N14MobNightkin
+    NightkinVeteran:
+    - N14MobNightkinVeteran
+
+- type: f14MobRollPool
+  id: MutantElite
+  kinds:
+    NightkinElite:
+    - N14MobNightkinElite
+    SuperMutantButcher:
+    - N14MobSuperMutantButcher
+    SuperMutantEnforcer:
+    - N14MobSuperMutantEnforcer
