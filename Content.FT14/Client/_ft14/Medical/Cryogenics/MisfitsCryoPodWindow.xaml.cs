@@ -62,39 +62,44 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
     {
         HealthPanel.Populate(state.HealthScan);
 
-        TemperatureLabel.Text = $"{state.PatientTemperature:F0}K (target {state.TargetTemperature:F0}K)";
+        TemperatureLabel.Text = Loc.GetString(
+            "ft14-reagent-cryo-pod-window-temperature",
+            ("temp", $"{state.PatientTemperature:F0}"),
+            ("target", $"{state.TargetTemperature:F0}"));
         TemperatureLabel.FontColorOverride = state.PatientTemperature <= state.TargetTemperature + 5f
-            ? UiTheme.Info // #Cythisiax Changed - moved to the shared theme colours
+            ? UiTheme.Info
             : UiTheme.Heading;
 
         _transferAmount = state.TransferAmount;
         _minTransferAmount = state.MinTransferAmount;
         _maxTransferAmount = state.MaxTransferAmount;
-        DosageLabel.Text = $"{state.TransferAmount}u/cycle";
+        DosageLabel.Text = Loc.GetString("ft14-reagent-cryo-pod-window-dosage-rate", ("amount", state.TransferAmount));
 
         PatientReagentContainer.RemoveAllChildren();
         foreach (var reagent in state.PatientReagents)
             PatientReagentContainer.AddChild(BuildReadonlyRow(reagent));
         if (state.PatientReagents.Length == 0)
-            PatientReagentContainer.AddChild(new Label { Text = "Nothing detected." });
+            PatientReagentContainer.AddChild(new Label { Text = Loc.GetString("ft14-reagent-cryo-pod-window-nothing") });
 
         ChamberContainer.RemoveAllChildren();
         foreach (var reagent in state.ChamberReagents)
             ChamberContainer.AddChild(BuildReadonlyRow(reagent));
         if (state.ChamberReagents.Length == 0)
-            ChamberContainer.AddChild(new Label { Text = "Empty." });
+            ChamberContainer.AddChild(new Label { Text = Loc.GetString("ft14-reagent-cryo-pod-window-empty") });
 
-        BeakerNameLabel.Text = state.HasBeaker ? state.BeakerName : "none inserted";
+        BeakerNameLabel.Text = state.HasBeaker
+            ? state.BeakerName
+            : Loc.GetString("ft14-reagent-cryo-pod-window-beaker-none");
         EjectButton.Disabled = !state.HasBeaker;
 
         BeakerContainer.RemoveAllChildren();
         if (!state.HasBeaker)
         {
-            BeakerContainer.AddChild(new Label { Text = "Insert a beaker to deposit reagents." });
+            BeakerContainer.AddChild(new Label { Text = Loc.GetString("ft14-reagent-cryo-pod-window-insert-beaker") });
         }
         else if (state.BeakerReagents.Length == 0)
         {
-            BeakerContainer.AddChild(new Label { Text = "Beaker is empty." });
+            BeakerContainer.AddChild(new Label { Text = Loc.GetString("ft14-reagent-cryo-pod-window-beaker-empty") });
         }
         else
         {
@@ -121,7 +126,7 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
             {
                 marker,
                 new Label { Text = reagent.Name, HorizontalExpand = true },
-                new Label { Text = $"{reagent.Quantity}u" },
+                new Label { Text = Loc.GetString("ft14-reagent-cryo-pod-window-quantity", ("quantity", reagent.Quantity)) },
             },
         };
     }
@@ -135,7 +140,7 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
             PanelOverride = new StyleBoxFlat { BackgroundColor = reagent.Color },
         };
 
-        var button = new Button { Text = "Deposit" };
+        var button = new Button { Text = Loc.GetString("ft14-reagent-cryo-pod-window-deposit") };
         button.OnPressed += _ => OnDeposit?.Invoke(reagent.ReagentId, _selectedAmount);
 
         return new BoxContainer
@@ -147,7 +152,11 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
             {
                 marker,
                 new Label { Text = reagent.Name, HorizontalExpand = true },
-                new Label { Text = $"{reagent.Quantity}u", Margin = new Thickness(6, 0) },
+                new Label
+                {
+                    Text = Loc.GetString("ft14-reagent-cryo-pod-window-quantity", ("quantity", reagent.Quantity)),
+                    Margin = new Thickness(6, 0),
+                },
                 button,
             },
         };

@@ -1,6 +1,8 @@
+// Ported from nuclear-14 PR 1855 (Vixting) and adapted to FT14 / Wizden APIs.
 using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.MedicalScanner;
+using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Maths;
 using Robust.Shared.Serialization;
@@ -8,9 +10,19 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._ft14.Medical.Cryogenics;
 
+/// <summary>
+/// Reagent-driven cryo pod. Occupancy, power, and treatment live on this component;
+/// the pod has no atmos pipes or internal gas mix.
+/// </summary>
 [RegisterComponent, NetworkedComponent]
+[AutoGenerateComponentState, AutoGenerateComponentPause]
 public sealed partial class MisfitsCryoPodComponent : Component
 {
+    /// <summary>
+    /// Container that holds the patient.
+    /// </summary>
+    public const string BodyContainerName = "scanner-body";
+
     [DataField]
     public string SolutionName = "cryoChamber";
 
@@ -27,9 +39,10 @@ public sealed partial class MisfitsCryoPodComponent : Component
     public float TransferTime = 1f;
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer))]
-    public TimeSpan? NextUpdateTime;
+    [AutoPausedField]
+    public TimeSpan NextUpdateTime;
 
-    [DataField]
+    [DataField, AutoNetworkedField]
     public FixedPoint2 TransferAmount = 2;
 
     [DataField]
@@ -49,6 +62,41 @@ public sealed partial class MisfitsCryoPodComponent : Component
 
     [DataField]
     public float MaxCoolingFraction = 0.9f;
+
+    /// <summary>
+    /// Delay applied when inserting a mob into the pod, in seconds.
+    /// </summary>
+    [DataField]
+    public float EntryDelay = 2f;
+
+    /// <summary>
+    /// Container for the patient. Created on init.
+    /// </summary>
+    [ViewVariables]
+    public ContainerSlot BodyContainer = default!;
+}
+
+/// <summary>
+/// Marker for a powered reagent cryo pod that should run treatment cycles.
+/// </summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class MisfitsActiveCryoPodComponent : Component;
+
+/// <summary>
+/// Applied to a mob while it is inside a reagent cryo pod.
+/// </summary>
+[RegisterComponent, NetworkedComponent]
+public sealed partial class MisfitsInsideCryoPodComponent : Component
+{
+    [ViewVariables]
+    public System.Numerics.Vector2 PreviousOffset;
+}
+
+[Serializable, NetSerializable]
+public enum MisfitsCryoPodVisuals : byte
+{
+    Occupied,
+    Powered,
 }
 
 [Serializable, NetSerializable]
@@ -149,3 +197,9 @@ public sealed class MisfitsCryoPodSetTransferAmountMessage : BoundUserInterfaceM
         Amount = amount;
     }
 }
+
+/// <summary>
+/// Raised on the pod after a patient or beaker is inserted or removed so the UI can refresh.
+/// </summary>
+[ByRefEvent]
+public readonly record struct MisfitsCryoPodContentsChangedEvent;

@@ -1,3 +1,4 @@
+# Reagent cryo pod from nuclear-14 PR 1855. Occupancy and treatment are handled by MisfitsCryoPod, not Wizden CryoPod.
 - type: entity
   parent: [BaseStructure, ConstructibleMachine]
   id: MisfitsCryoPod
@@ -11,9 +12,9 @@
       offset: 0, 0.5
       layers:
         - state: pod-open
-          map: ["enum.CryoPodVisualLayers.Base"]
+          map: ["enum.MisfitsCryoPodVisualLayers.Base"]
         - state: cover-on
-          map: ["enum.CryoPodVisualLayers.Cover"]
+          map: ["enum.MisfitsCryoPodVisualLayers.Cover"]
           visible: false
     - type: InteractionOutline
     - type: Transform
@@ -32,7 +33,6 @@
       containers:
         scanner-body: !type:ContainerSlot
           showEnts: true
-        # #Cythisiax Added - the machine and beaker containers spawning creates, declared so a fresh spawn matches
         machine_board: !type:Container
           ents: []
         machine_parts: !type:Container
@@ -44,7 +44,7 @@
     - type: Injurable
       damageContainer: Inorganic
     - type: Destructible
-      f14Thresholds: # #Cythisiax Edited - replaces inherited thresholds, as in the fork
+      f14Thresholds:
         - trigger: !type:DamageTrigger
             damage: 100
           behaviors:
@@ -81,10 +81,13 @@
       radius: 2
       energy: 10
       enabled: false
-    - type: CryoPod
-    - type: Climbable # Fixed - so that ejected bodies don't get stuck (Wizden's cryo pod has it, EjectBody forces them to climb)
-      vaultable: false
     - type: MisfitsCryoPod
-      coolantReagent: Cryzine # as on live
+      coolantReagent: Cryzine
+    - type: Climbable
+      vaultable: false
     - type: ContainerTemperature
       coldDamageThreshold: 10
+    - type: EmptyOnMachineDeconstruct
+      containers:
+        - scanner-body
+        - beaker

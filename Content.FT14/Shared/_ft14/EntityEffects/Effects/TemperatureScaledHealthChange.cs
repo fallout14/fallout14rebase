@@ -32,7 +32,7 @@ public sealed partial class TemperatureScaledHealthChange : EntityEffectBase<Tem
     public float MaxMultiplier = 3f;
 
     [DataField]
-    public float OutsidePodFraction = 0f;
+    public float OutsidePodFraction = 0.05f;
 
     // The fork hid this effect from the guidebook, keep that.
     public override string? EntityEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys) => null;
