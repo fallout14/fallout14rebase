@@ -2482,7 +2482,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -50.5,-46.5
-- proto: M14ExpeditionWeaponLootTier5Guaranteed
+- proto: M14ExpeditionWeaponLootTier4Guaranteed
   entities:
   - uid: 47
     components:
@@ -2583,21 +2583,21 @@ entities:
     - type: Transform
       parent: 1
       pos: -55.5,-12.5
-- proto: M14Tier5WeaponSpawner_Single_EnergyHeavy
+- proto: M14Tier4WeaponSpawner_Single_EnergyHeavy
   entities:
   - uid: 62
     components:
     - type: Transform
       parent: 1
       pos: -78.5,-60.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletLMG
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletLMG
   entities:
   - uid: 63
     components:
     - type: Transform
       parent: 1
       pos: -54.5,-45.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletRifleAuto
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletRifleAuto
   entities:
   - uid: 64
     components:

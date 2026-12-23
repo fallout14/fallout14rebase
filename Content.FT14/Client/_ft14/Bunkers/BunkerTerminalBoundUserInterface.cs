@@ -1,5 +1,6 @@
 // #Cythisiax Added - the bunker terminal window. Only the Bunker screen, showing how many rooms you have, what
 // the next one costs and the Expand Rooms button
+using System.Linq; // #Cythisiax Added
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._ft14.Bunkers;
@@ -36,6 +37,8 @@ public sealed class BunkerTerminalWindow : FancyWindow
     private readonly Label _rooms = new();
     private readonly Label _next = new();
     private readonly Label _caps = new();
+    private readonly Label _items = new(); // #Cythisiax Added
+    private readonly Label _itemsNote = new() { Text = Loc.GetString("bunker-terminal-items-note"), StyleClasses = { "LabelSubText" } }; // #Cythisiax Added
     private readonly Label _floors = new()
     {
         Text = Loc.GetString("bunker-terminal-floors", ("price", BunkerExpansionRules.FloorPrice)),
@@ -57,6 +60,8 @@ public sealed class BunkerTerminalWindow : FancyWindow
         box.AddChild(_next);
         box.AddChild(_floors);
         box.AddChild(_caps);
+        box.AddChild(_items); // #Cythisiax Added
+        box.AddChild(_itemsNote); // #Cythisiax Added
         box.AddChild(_note);
         box.AddChild(Expand);
         ContentsContainer.AddChild(box);
@@ -69,6 +74,11 @@ public sealed class BunkerTerminalWindow : FancyWindow
             ? Loc.GetString("bunker-terminal-next", ("price", price))
             : Loc.GetString("bunker-terminal-maxed");
         _caps.Text = Loc.GetString("bunker-terminal-caps", ("caps", state.Caps));
+        // #Cythisiax Added - how close each floor is to the limit
+        _items.Visible = _itemsNote.Visible = state.Floors.Length > 0;
+        _items.Text = string.Join("\n", state.Floors.Select(floor => Loc.GetString(
+            floor.Depth > 0 ? "bunker-terminal-items-up" : floor.Depth < 0 ? "bunker-terminal-items-down" : "bunker-terminal-items",
+            ("used", floor.Used), ("limit", floor.Limit))));
         _note.Visible = !state.Owner;
         Expand.Disabled = !state.Owner || !state.CanExpand;
     }

@@ -2294,7 +2294,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,-61.5
-- proto: M14ExpeditionWeaponLootTier5Guaranteed
+- proto: M14ExpeditionWeaponLootTier4Guaranteed
   entities:
   - uid: 91
     components:

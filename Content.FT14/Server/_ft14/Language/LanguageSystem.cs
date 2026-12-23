@@ -3,6 +3,7 @@
 // Wizden's ChatSystem and RadioSystem (their edits are marked #Cythisiax).
 
 using System.Linq;
+using Content.Server._ft14.Special.Speech.Components; // #Cythisiax Added
 using Content.Shared._ft14.Language;
 using Robust.Shared.Random;
 using Robust.Shared.Prototypes;
@@ -110,6 +111,24 @@ public sealed class LanguageSystem : SharedLanguageSystem
     }
 
     /// <summary>
+    ///     #Cythisiax Added - a low Intelligence speaker's line as they meant it, when the listener is low Intelligence
+    ///     too. Everyone else gets the mangled line. A wielded megaphone shouts the line after it was mangled.
+    /// </summary>
+    public string HeardFrom(EntityUid? source, EntityUid listener, string message)
+    {
+        if (!TryComp<LowIntelligenceAccentComponent>(source, out var accent)
+            || accent.Spoken is not { } spoken
+            || accent.Meant is not { } meant
+            || !HasComp<LowIntelligenceAccentComponent>(listener))
+            return message;
+
+        if (message == spoken)
+            return meant;
+
+        return message == spoken.ToUpperInvariant() ? meant.ToUpperInvariant() : message;
+    }
+
+    /// <summary>
     ///     Builds each listener's copy of a message through <paramref name="wrap"/> (plain heard text, markup),
     ///     caching by what they hear so a crowd costs a handful of translations.
     /// </summary>
@@ -117,12 +136,13 @@ public sealed class LanguageSystem : SharedLanguageSystem
         string message,
         LanguagePrototype language,
         Func<string, string, string> wrap,
-        bool radio = false)
+        bool radio = false,
+        EntityUid? source = null) // #Cythisiax Added - who said it, for low Intelligence speech
     {
         var cache = new Dictionary<(string, bool), (string, string)>();
         return listener =>
         {
-            var heard = listener is { } who ? Translate(message, language, who) : message;
+            var heard = listener is { } who ? Translate(HeardFrom(source, who, message), language, who) : message; // #Cythisiax Edited
             var tagged = listener is { } l && TryComp<LanguageSpeakerComponent>(l, out var s) && s.CurrentLanguage != language.ID;
             if (cache.TryGetValue((heard, tagged), out var hit))
                 return hit;

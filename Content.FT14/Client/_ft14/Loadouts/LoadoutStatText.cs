@@ -78,12 +78,21 @@ public static class LoadoutStatText
         var factory = entities.ComponentFactory;
         DamageSpecifier? shot = null;
         int? capacity = null;
+        EntProtoId? round = null; // #Cythisiax Added - the ammo it fires, suggestion 186
 
         if (entities.TryGetComponent<BallisticAmmoProviderComponent>(item, out var ballistic))
         {
             // revolvers, shotguns and other guns that load rounds straight in
             capacity = ballistic.Capacity;
+            round = ballistic.Proto; // #Cythisiax Added
             shot = CartridgeDamage(ballistic.Proto, prototypes, factory);
+        }
+        // #Cythisiax Added - Wizden revolvers have their own ammo component
+        else if (entities.TryGetComponent<RevolverAmmoProviderComponent>(item, out var revolver))
+        {
+            capacity = revolver.Capacity;
+            round = revolver.FillPrototype;
+            shot = CartridgeDamage(revolver.FillPrototype, prototypes, factory);
         }
         else if (entities.TryGetComponent<ItemSlotsComponent>(item, out var slots)
                  && ReadSlots(slots).TryGetValue(MagazineSlot, out var slot)
@@ -93,6 +102,7 @@ public static class LoadoutStatText
         {
             // guns that take a magazine, read off the magazine it comes with
             capacity = magazineAmmo.Capacity;
+            round = magazineAmmo.Proto; // #Cythisiax Added
             shot = CartridgeDamage(magazineAmmo.Proto, prototypes, factory);
         }
         else if (entities.TryGetComponent<BatteryAmmoProviderComponent>(item, out var battery))
@@ -101,6 +111,10 @@ public static class LoadoutStatText
             shot = ProjectileDamage(battery.Prototype, prototypes, factory)
                    ?? HitscanDamage(battery.Prototype, prototypes, factory);
         }
+
+        // #Cythisiax Added
+        if (round is { } ammoId && prototypes.TryIndex(ammoId, out var ammo) && ammo.Name.Length > 0)
+            text.Append('\n').Append(Loc.GetString("loadout-stats-ammo", ("ammo", ammo.Name)));
 
         if (capacity is { } rounds)
             text.Append('\n').Append(Loc.GetString("loadout-stats-capacity", ("rounds", rounds)));

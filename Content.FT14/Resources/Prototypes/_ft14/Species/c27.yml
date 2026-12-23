@@ -14,6 +14,7 @@
   - UnisexSilicon
   name: species-name-c27
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 4 # #Misfits Add - sort just after Super Mutant, before Robot variants
   whitelistRequired: true # #Misfits Add - administrative whitelist gate
   restrictedCustomization: true # #Misfits Add - keep marking choices controlled per faction skin
@@ -60,6 +61,7 @@
   - UnisexSilicon
   name: species-name-c27-ncr
   roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the faction robot slot now
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 5
   whitelistRequired: true
   restrictedCustomization: true
@@ -99,6 +101,7 @@
   - UnisexSilicon
   name: species-name-c27-bos
   roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the faction robot slot now
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 6
   whitelistRequired: true
   restrictedCustomization: true
@@ -138,6 +141,7 @@
   - UnisexSilicon
   name: species-name-c27-integrator
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 8
   whitelistRequired: true
   restrictedCustomization: true
@@ -178,6 +182,7 @@
   - UnisexSilicon
   name: species-name-c27-assault
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 9
   whitelistRequired: true
   restrictedCustomization: true
@@ -218,6 +223,7 @@
   - UnisexSilicon
   name: species-name-c27-recon
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 10
   whitelistRequired: true
   restrictedCustomization: true

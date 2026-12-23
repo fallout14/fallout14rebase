@@ -73,7 +73,7 @@
         conditions:
         - !type:MetabolizerTypeCondition
           type: [ Arachnid ]
-        amount: 0.4
+        amount: 0.8 # #Cythisiax Edited - doubled, bodies hold 600 blood now instead of 300
 
 - type: reagent
   id: Fluorine
@@ -161,7 +161,7 @@
         - !type:MetabolizerTypeCondition
           type: [ Arachnid ]
           inverted: true
-        amount: 0.4
+        amount: 0.8 # #Cythisiax Edited - doubled, bodies hold 600 blood now instead of 300
 
 - type: reagent
   id: Lithium

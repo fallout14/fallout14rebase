@@ -104,7 +104,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         // #Cythisiax Added - per-listener copies, cached by what is heard (Content.FT14 RadioSystem.F14.cs)
         var chatMsgFor = escapeMarkup
-            ? CacheRadioCopies(_language.PerListener(message, language, (_, markup) => Wrap(markup), radio: true))
+            ? CacheRadioCopies(_language.PerListener(message, language, (_, markup) => Wrap(markup), radio: true, source: messageSource)) // #Cythisiax Edited - source is for low Intelligence speech
             : null;
 
         var ev = new RadioReceiveEvent(message, messageSource, channel, radioSource, chatMsg, chatMsgFor); // #Cythisiax Edited - added chatMsgFor

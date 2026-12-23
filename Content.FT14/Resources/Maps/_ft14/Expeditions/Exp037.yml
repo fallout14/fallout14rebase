@@ -1926,14 +1926,14 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,37.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletHeavy
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletHeavy
   entities:
   - uid: 96
     components:
     - type: Transform
       parent: 1
       pos: -23.5,69.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletRifleAuto
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletRifleAuto
   entities:
   - uid: 97
     components:

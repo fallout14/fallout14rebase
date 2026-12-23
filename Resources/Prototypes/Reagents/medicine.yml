@@ -730,7 +730,7 @@
           satiationType: Thirst
           factor: 6
         - !type:ModifyBloodLevel
-          amount: 6
+          amount: 12 # #Cythisiax Edited - doubled, bodies hold 600 blood now instead of 300
 
 - type: reagent
   id: Siderlac

@@ -1238,7 +1238,8 @@ public sealed partial class WastelandMapSystem : EntitySystem
     }
 
     // #F14 Add - the factions whose three plus parties show on every major tacmap, Rangers ride with the NCR
-    private static readonly string[] PartyBlipFactions = ["NCR", "Rangers", "CaesarLegion", "BrotherhoodOfSteel", "Enclave"];
+    // #Cythisiax Edited - Enclave parties stay hidden from everyone else, suggestion 220
+    private static readonly string[] PartyBlipFactions = ["NCR", "Rangers", "CaesarLegion", "BrotherhoodOfSteel"];
 
     private static bool SamePartySide(string viewer, string faction)
     {

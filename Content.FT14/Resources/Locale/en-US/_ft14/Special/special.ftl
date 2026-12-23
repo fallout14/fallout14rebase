@@ -17,3 +17,5 @@ clothing-luck-increase-equal-examine = [color=green]increases[/color] [color=yel
 clothing-luck-decrease-equal-examine = [color=red]decreases[/color] [color=yellow]Luck[/color] by [color=red]{ $luck }[/color]
 player-component-not-enough-strength-weild = You need to have { $number } [color=yellow]Strength[/color] to wear this.
 special-lucky-evasion = dodges the bullet
+# #Cythisiax Added - shown to the attacker when Luck lands a critical hit
+special-critical-hit = CRIT!

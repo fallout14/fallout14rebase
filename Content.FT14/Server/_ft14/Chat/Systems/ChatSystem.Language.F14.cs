@@ -54,7 +54,7 @@ public sealed partial class ChatSystem
         string color)
     {
         // #Cythisiax Added - the listener's own copy: language first, then whisper distance
-        var heard = _language.Translate(message, language, listener);
+        var heard = _language.Translate(_language.HeardFrom(source, listener, message), language, listener); // #Cythisiax Edited - low Intelligence speech
         var heardFaint = heard == message ? obfuscatedMessage : ObfuscateMessageReadability(heard, 0.2f);
 
         if (data.Range <= WhisperClearRange) // #Cythisiax Edited - observers handled above

@@ -1882,7 +1882,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -54.5,75.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletLMG
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletLMG
   entities:
   - uid: 68
     components:

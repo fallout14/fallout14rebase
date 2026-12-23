@@ -11,6 +11,11 @@ bunker-terminal-next = Next room costs {$price} caps
 bunker-terminal-maxed = All your rooms are built
 bunker-terminal-floors = Upstairs and downstairs cost {$price} caps each
 bunker-terminal-caps = Caps {$caps}
+# #Cythisiax Added - how full the bunker is
+bunker-terminal-items = Things kept {$used} of {$limit}
+bunker-terminal-items-up = Upstairs {$used} of {$limit}
+bunker-terminal-items-down = Downstairs {$used} of {$limit}
+bunker-terminal-items-note = Walls, furniture and what's inside containers all count.
 bunker-terminal-expand = Expand Rooms
 bunker-terminal-not-owner = Only the owner of this bunker can expand it.
 

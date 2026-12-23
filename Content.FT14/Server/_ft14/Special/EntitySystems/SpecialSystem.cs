@@ -177,7 +177,7 @@ public sealed partial class SpecialSystem : EntitySystem
 
     private void OnSpecialModifiersChanged(EntityUid uid, SpecialComponent component, RefreshSpecialModifiersDoAfterEvent args)
     {
-        if (component.TotalIntelligence < 3)
+        if (component.TotalIntelligence < 2) // #Cythisiax Fixed - was 3, SpecialPenaltySystem uses 2 so 2 Intelligence characters got the speech on and off
         {
             EnsureComp<LowIntelligenceAccentComponent>(uid);
         }

@@ -1802,14 +1802,14 @@ entities:
     - type: Transform
       parent: 1
       pos: -30.5,65.5
-- proto: M14Tier5WeaponSpawner_Single_All
+- proto: M14Tier4WeaponSpawner_Single_All
   entities:
   - uid: 87
     components:
     - type: Transform
       parent: 1
       pos: -43.5,69.5
-- proto: M14Tier5WeaponSpawner_Single_EnergyRifle
+- proto: M14Tier4WeaponSpawner_Single_EnergyRifle
   entities:
   - uid: 88
     components:

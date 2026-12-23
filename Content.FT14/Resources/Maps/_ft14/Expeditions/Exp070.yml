@@ -340,7 +340,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -13.5,0.5
-- proto: M14Tier5WeaponSpawner_Single_EnergyHeavy
+- proto: M14Tier4WeaponSpawner_Single_EnergyHeavy
   entities:
   - uid: 17
     components:
@@ -352,7 +352,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -12.5,-1.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletRifleAuto
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletRifleAuto
   entities:
   - uid: 19
     components:
