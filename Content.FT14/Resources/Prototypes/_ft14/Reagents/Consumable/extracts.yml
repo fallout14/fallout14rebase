@@ -178,7 +178,7 @@
           types:
             Radiation: .2
       - !type:ModifyBloodLevel
-        amount: 0.5 # I think spinnach is good for ur iron not cabbage
+        amount: 1 # I think spinnach is good for ur iron not cabbage # #Cythisiax Edited - doubled, bodies hold 600 blood now instead of 300
 
 - type: reagent
   parent: M14BaseProduceExtract

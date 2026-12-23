@@ -15,6 +15,7 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Client._ft14.Loadouts; // #Cythisiax Added - armor and weapon stats
 using Content.Client._ft14.Paint; // #Cythisiax Added - tint preview
 using Content.Client._ft14.UI;
 using Content.Client.Lobby;
@@ -38,6 +39,7 @@ using Content.Shared.Weapons.Ranged.Components;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
+using Tooltip = Robust.Client.UserInterface.CustomControls.Tooltip; // #Cythisiax Added
 using Robust.Shared.Configuration;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
@@ -139,6 +141,9 @@ public sealed class LoadoutSheet : BoxContainer
 
     private string? _pin;
     private int _selectedIndex;
+
+    // #Cythisiax Added - description and stats per item, so hovering back and forth only spawns each one once
+    private readonly Dictionary<EntProtoId, string> _itemInfo = new();
 
     public LoadoutSheet(
         JobPrototype job,
@@ -820,8 +825,31 @@ public sealed class LoadoutSheet : BoxContainer
             };
         }
 
+        // #Cythisiax Added - the mouse over also gives the description, protection and weapon stats, suggestion 186
+        if (id is { } item && !string.IsNullOrEmpty(item.Id) && _prototypes.HasIndex<EntityPrototype>(item.Id))
+            tile.TooltipSupplier = _ => InfoTooltip(item, tooltip);
+
         tile.OnPressed += _ => onPick();
         return tile;
+    }
+
+    // #Cythisiax Added - the tile's own text, then what the item is and does. Read off a spare copy of the item
+    // that's deleted right after
+    private Control InfoTooltip(EntProtoId id, string? text)
+    {
+        if (!_itemInfo.TryGetValue(id, out var info))
+        {
+            var item = _entities.SpawnEntity(id, MapCoordinates.Nullspace);
+            var description = _entities.GetComponent<MetaDataComponent>(item).EntityDescription;
+            info = (description.Length > 0 ? "\n" + FormattedMessage.EscapeText(description) : string.Empty)
+                   + LoadoutStatText.Build(item, _entities, _prototypes);
+            _entities.DeleteEntity(item);
+            _itemInfo[id] = info;
+        }
+
+        var tooltip = new Tooltip { MaxWidth = 400 };
+        tooltip.SetMessage(FormattedMessage.FromMarkupPermissive((FormattedMessage.EscapeText(text ?? string.Empty) + info).TrimStart('\n')));
+        return tooltip;
     }
 
     #endregion

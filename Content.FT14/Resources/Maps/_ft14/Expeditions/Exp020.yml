@@ -1181,7 +1181,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -27.5,-83.5
-- proto: M14Tier5WeaponSpawner_Single_EnergyRifle
+- proto: M14Tier4WeaponSpawner_Single_EnergyRifle
   entities:
   - uid: 31
     components:

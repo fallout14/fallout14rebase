@@ -72,7 +72,7 @@ public sealed partial class ChatSystem
         var (wrappedMessage, wrap) = BuildSayWrap(source, speech, messageName, message, language);
 
         SendInVoiceRange(ChatChannel.Local, message, wrappedMessage, source, range,
-            perListener: _language.PerListener(message, language, wrap));
+            perListener: _language.PerListener(message, language, wrap, source: source)); // #Cythisiax Edited - source is for low Intelligence speech
 
         var ev = new EntitySpokeEvent(source, message, null, null);
         _language.BeginMessage(source, language, message); // #Cythisiax Fixed - radios, phones and cameras repeating this message keep its language

@@ -1908,7 +1908,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -80.5,-19.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletHeavy
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletHeavy
   entities:
   - uid: 82
     components:

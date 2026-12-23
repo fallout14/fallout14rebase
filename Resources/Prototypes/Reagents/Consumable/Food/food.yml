@@ -72,7 +72,7 @@
         damage:
           Brute: -0.4
       - !type:ModifyBloodLevel
-        amount: 1 # weaker than iron but pretty good all things considered
+        amount: 2 # #Cythisiax Edited - doubled, bodies hold 600 blood now instead of 300
       - !type:Satiate
         satiationType: Hunger
   pricePerUnit: 3

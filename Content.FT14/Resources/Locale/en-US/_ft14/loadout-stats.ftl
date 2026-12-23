@@ -4,6 +4,7 @@ loadout-stats-armor-percent = {$type} {$percent}%
 loadout-stats-armor-flat = {$type} -{$amount} flat
 loadout-stats-gun-header = [bold]Gun[/bold]
 loadout-stats-fire-rate = Fire rate {$rate} shots a second
+loadout-stats-ammo = Fires {$ammo}
 loadout-stats-capacity = Holds {$rounds} rounds
 loadout-stats-shot-damage = Per shot {$damage}
 loadout-stats-melee-header = [bold]Melee[/bold]

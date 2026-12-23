@@ -1759,7 +1759,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -46.5,88.5
-- proto: M14Tier5WeaponSpawner_Single_EnergyRifle
+- proto: M14Tier4WeaponSpawner_Single_EnergyRifle
   entities:
   - uid: 41
     components:

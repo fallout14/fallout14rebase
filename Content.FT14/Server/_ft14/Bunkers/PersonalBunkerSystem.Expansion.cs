@@ -304,8 +304,28 @@ public sealed partial class PersonalBunkerSystem
         var room = RoomOf(terminal);
         var rooms = room == null ? 1 : RoomCount(room.Grid);
         var state = new BunkerTerminalState(rooms, BunkerExpansionRules.MaxRooms, BunkerExpansionRules.NextPrice(rooms),
-            CapsOf(user), room != null && room.Owner == user, room != null && CanExpand(room));
+            CapsOf(user), room != null && room.Owner == user, room != null && CanExpand(room), FloorCounts(room)); // #Cythisiax Edited
         _ui.SetUiState(terminal, BunkerTerminalUiKey.Key, state);
+    }
+
+    // #Cythisiax Added - the same count and limit SaveRooms goes by, so the screen matches what gets kept, suggestion 216
+    private BunkerFloorCount[] FloorCounts(Room? room)
+    {
+        if (room == null)
+            return [];
+
+        var counts = new List<BunkerFloorCount> { Count(0, room.Grid, RoomCount(room.Grid)) };
+        foreach (var (depth, floor) in room.Floors)
+            counts.Add(Count(depth, floor.Grid, 1));
+
+        return counts.ToArray();
+
+        BunkerFloorCount Count(int depth, EntityUid grid, int worth)
+        {
+            var belongings = new List<EntityUid> { grid };
+            CollectRoomEntities(grid, belongings, skipLiving: true);
+            return new BunkerFloorCount(depth, belongings.Count, MaxEntities * worth);
+        }
     }
 
     private void OnExpandStart(Entity<BunkerTerminalComponent> ent, ref BunkerExpandStartMessage args)

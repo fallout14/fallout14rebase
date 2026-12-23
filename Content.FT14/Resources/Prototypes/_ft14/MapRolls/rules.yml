@@ -1,0 +1,78 @@
+# #Cythisiax Added - what the map rolls leave alone, and which ammo goes with which round.
+- type: f14MapRollRules
+  id: Default
+  keepGunsOn: # these belong to the people living there
+  - /Maps/_ft14/Vault.yml
+  - /Maps/_ft14/Enclave.yml
+  jobStartRange: 35 # tiles, guns closer than this to a job start are that faction's own
+  jobsWithoutBase: # wastelanders start all over
+  - Wastelander
+  campRange: 15
+  ammoRange: 2
+  ammo:
+    N14Cartridge545Rifle:
+      boxes:
+      - MagazineBox545
+    N14CartridgePistol22:
+      boxes:
+      - N14AmmoBox22lr
+      - MagazineBox22
+    N14CartridgePistol9:
+      boxes:
+      - N14AmmoBox9mm
+      - MagazineBox9mm
+      loader: SpeedLoader9
+    N14CartridgePistol10:
+      boxes:
+      - N14AmmoBox10mm
+      - MagazineBox10mm
+      loader: SpeedLoader10
+    N14CartridgePistol45:
+      boxes:
+      - N14AmmoBox45
+      - MagazineBox45
+    N14CartridgePistol127:
+      boxes:
+      - N14AmmoBox127
+      - MagazineBox12
+    N14CartridgePistol357:
+      boxes:
+      - N14AmmoBox357
+      loader: N14SpeedLoader357
+    N14Cartridge44Magnum:
+      boxes:
+      - N14AmmoBox44Magnum
+      - MagazineBox44
+      loader: SpeedLoader44
+    N14Cartridge45-70:
+      boxes:
+      - N14AmmoBox45-70
+      - MagazineBox45-70
+      loader: SpeedLoader45-70
+    N14Cartridge556Rifle:
+      boxes:
+      - N14AmmoBox556
+      - MagazineBox556
+    N14Cartridge762Rifle:
+      boxes:
+      - N14AmmoBox762
+      - MagazineBox762
+    N14Cartridge308Rifle:
+      boxes:
+      - N14AmmoBox308
+      - MagazineBox308
+    N14CartridgeOver308Rifle:
+      boxes:
+      - N14AmmoBoxOver308
+      - MagazineBoxOver308
+    N14Cartridge50:
+      boxes:
+      - N14AmmoBox50
+      - MagazineBox50
+    N14ShellShotgun12:
+      boxes:
+      - N14AmmoBox12gauge
+      - MagazineBox12gauge
+    N14ShellShotgun20:
+      boxes:
+      - MagazineBox20gauge

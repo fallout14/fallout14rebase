@@ -3,6 +3,8 @@ using Content.Shared._ft14.Special;
 using Content.Shared._ft14.Special.Components;
 using Content.Shared.Damage;
 using Content.Shared.Item;
+using Content.Shared.Mobs.Components; // #Cythisiax Added
+using Content.Shared.Popups; // #Cythisiax Added
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Melee.Events;
@@ -18,6 +20,7 @@ public sealed partial class SpecialCombatSystem : EntitySystem
 {
     [Dependency] private SharedSpecialSystem _special = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedPopupSystem _popup = default!; // #Cythisiax Added
 
     public override void Initialize()
     {
@@ -68,7 +71,8 @@ public sealed partial class SpecialCombatSystem : EntitySystem
             ApplyStrengthUnarmedModifier(args.User, ref damage, special);
 
         // Melee weapons use the same Luck outcome curve as ranged weapons.
-        TryApplyLuckDamageOutcome(args.User, ref damage, special);
+        if (TryApplyLuckDamageOutcome(args.User, ref damage, special, out var crit) && crit) // #Cythisiax Edited - crit popup, suggestion 149
+            ShowCrit(args.User, args.HitEntities);
 
         // Preserve the original event damage and apply only the SPECIAL delta.
         args.BonusDamage += damage - args.BaseDamage;
@@ -106,25 +110,45 @@ public sealed partial class SpecialCombatSystem : EntitySystem
 
         // Projectile damage is mutable on the hit event, so write back only on Luck outcomes.
         var damage = args.Damage;
-        if (TryApplyLuckDamageOutcome(args.Shooter.Value, ref damage, special, ent.Comp.Weapon))
+        if (TryApplyLuckDamageOutcome(args.Shooter.Value, ref damage, special, out var crit, ent.Comp.Weapon)) // #Cythisiax Edited - crit popup, suggestion 149
+        {
             args.Damage = damage;
+            if (crit)
+                ShowCrit(args.Shooter.Value, [args.Target]);
+        }
     }
 
     private void OnModifyHitscanDamage(Entity<SpecialComponent> ent, ref SpecialModifyHitscanDamageEvent args)
     {
         var damage = args.Damage;
-        if (TryApplyLuckDamageOutcome(ent.Owner, ref damage, ent.Comp, args.Weapon))
+        if (TryApplyLuckDamageOutcome(ent.Owner, ref damage, ent.Comp, out _, args.Weapon))
             args.Damage = damage;
     }
 
-    private bool TryApplyLuckDamageOutcome(EntityUid user, ref DamageSpecifier damage, SpecialComponent special, EntityUid? weapon = null)
+    // #Cythisiax Added - tells only the attacker, over the first living thing they hit, so shooting walls stays quiet
+    private void ShowCrit(EntityUid user, IEnumerable<EntityUid> targets)
     {
+        foreach (var target in targets)
+        {
+            if (target == user || !HasComp<MobStateComponent>(target))
+                continue;
+
+            _popup.PopupEntity(Loc.GetString("special-critical-hit"), target, user, PopupType.Medium);
+            return;
+        }
+    }
+
+    // #Cythisiax Edited - says whether it was a crit, an unlucky weak hit changes the damage too
+    private bool TryApplyLuckDamageOutcome(EntityUid user, ref DamageSpecifier damage, SpecialComponent special, out bool crit, EntityUid? weapon = null)
+    {
+        crit = false;
         var tuning = _special.GetTuning();
         var critChance = GetLuckCriticalChance(user, special, weapon);
 
         if (critChance > 0f && _random.Prob(critChance))
         {
             damage *= tuning.LuckCriticalDamageMultiplier;
+            crit = true; // #Cythisiax Added
             return true;
         }
 

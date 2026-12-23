@@ -177,6 +177,7 @@
     - { id: LuxuryPen, slot: Misc, tier: 2 }
     - { id: BoxFolderClipboard, slot: Misc, tier: 3 }
     - { id: N14Binoculars, slot: Misc, tier: 3 }
+    - { id: SyndicateWhistle, slot: Misc, tier: 2, jobs: [NCRHeavyTrooperLead] } # #Cythisiax Added - goes above the officer one, the first match counts, suggestion 190
     - { id: SyndicateWhistle, slot: Misc, tier: 3 }
     - { id: SprayPaintDesertTan, slot: Misc, tier: 1 } # #Cythisiax Edited - tan paint open to every NCR rank, suggestion 114
     # gear from the old rank kits that the vendors never sold, kept for the jobs that used to get it

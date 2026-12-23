@@ -1805,7 +1805,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -52.5,-40.5
-- proto: M14ExpeditionWeaponLootTier5Guaranteed
+- proto: M14ExpeditionWeaponLootTier4Guaranteed
   entities:
   - uid: 89
     components:
@@ -1897,7 +1897,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -53.5,-41.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletLMG
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletLMG
   entities:
   - uid: 103
     components:

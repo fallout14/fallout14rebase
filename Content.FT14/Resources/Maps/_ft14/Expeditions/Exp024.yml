@@ -2069,7 +2069,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -16.5,70.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletRifleAuto
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletRifleAuto
   entities:
   - uid: 172
     components:

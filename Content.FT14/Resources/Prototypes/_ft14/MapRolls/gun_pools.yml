@@ -1,0 +1,255 @@
+# #Cythisiax Added - which guns can stand in for each other when a mapper placed one on a map. Tiers match the weapon
+# loot tiers. A few guns were in no loot tier, those went in by damage and fire rate. A gun in no pool never changes,
+# so one of a kind guns, launchers, miniguns, anti-materiel rifles and guns placed empty are left out on purpose.
+
+# Tier 1
+- type: f14GunRollPool
+  id: Tier1Sidearm
+  tier: 1
+  guns:
+  - N14WeaponPistol9mm
+  - N14WeaponPistol10mmPipe
+  - N14WeaponPistolWebley
+  - N14WeaponRevolver9mm
+  - N14WeaponRevolver10mm
+
+- type: f14GunRollPool
+  id: Tier1Smg
+  tier: 1
+  guns:
+  - N14WeaponSMG9mm
+  - N14WeaponSMG9mmCanadian
+  - N14WeaponSMG10mmPipe
+  - N14WeaponSMG12mmPipe
+
+- type: f14GunRollPool
+  id: Tier1Rifle
+  tier: 1
+  guns:
+  - N14WeaponRifle556Pipe
+  - N14WeaponRifle10mmM1Carbine
+  - N14WeaponSniper308PipeRifle
+
+- type: f14GunRollPool
+  id: Tier1Shotgun
+  tier: 1
+  guns:
+  - N14WeaponShotgunPipe
+  - N14WeaponShotgunSawedOff
+  - N14WeaponShotgunDoubleBarrel
+
+- type: f14GunRollPool
+  id: Tier1EnergyRifle
+  tier: 1
+  guns:
+  - N14WeaponLaserRifleCrude
+  - N14WeaponLaserRifleMakeshift
+
+# Tier 2
+- type: f14GunRollPool
+  id: Tier2Sidearm
+  tier: 2
+  guns:
+  - N14WeaponPistolM1911
+  - N14WeaponPistol22lr
+  - N14WeaponPistol10mm
+  - N14WeaponRevolver357Detective
+  - N14WeaponRevolver44Tribal
+
+- type: f14GunRollPool
+  id: Tier2Smg
+  tier: 2
+  guns:
+  - N14WeaponSMGGreaseGun
+  - N14WeaponSMG10mm
+  - N14WeaponSMGAmerican180
+
+- type: f14GunRollPool
+  id: Tier2Rifle
+  tier: 2
+  guns:
+  - N14WeaponRifle556CarbineOld
+  - N14WeaponRifle556Butchered
+  - N14WeaponSniperHunting
+  - N14WeaponSniper556VarmintRifle
+
+- type: f14GunRollPool
+  id: Tier2Shotgun
+  tier: 2
+  guns:
+  - N14WeaponShotgunCaravan
+  - N14WeaponShotgunShort
+
+# Tier 3
+- type: f14GunRollPool
+  id: Tier3Sidearm
+  tier: 3
+  guns:
+  - N14WeaponPistol45Colt
+  - N14WeaponPistol9mmChinese
+  - N14WeaponRevolverWebley
+  - N14WeaponRevolver44Magnum
+  - N14WeaponRevolver44TribalUpgraded
+
+- type: f14GunRollPool
+  id: Tier3Smg
+  tier: 3
+  guns:
+  - N14WeaponSMG10mmChinese
+  - N14WeaponSMGPPSh41
+  - N14WeaponSMG45
+
+- type: f14GunRollPool
+  id: Tier3Rifle
+  tier: 3
+  guns:
+  - N14WeaponRifle556Carbine
+  - N14WeaponRifle556R91
+  - N14WeaponRifle556Scout
+  - N14WeaponRifle556EM2
+  - N14WeaponSniper308Tribal
+  - N14WeaponSniperCowboyRepeater
+
+- type: f14GunRollPool
+  id: Tier3Shotgun
+  tier: 3
+  guns:
+  - N14WeaponShotgun
+  - N14WeaponShotgunLever
+  - N14WeaponShotgunTrench
+
+- type: f14GunRollPool
+  id: Tier3EnergyPistol
+  tier: 3
+  guns:
+  - N14WeaponLaserPistol
+  - N14WeaponLaserRevolver
+  - N14WeaponPlasmaPistol
+  - N14WeaponPulsePistol
+
+- type: f14GunRollPool
+  id: Tier3EnergyRifle
+  tier: 3
+  guns:
+  - N14WeaponLaserRifle
+  - N14WeaponLaserRifleAuto
+  - N14WeaponLaserRCW
+  - N14WeaponLaserRifleWattz2000
+  - N14WeaponLaserRifleRecharger
+  - N14WeaponPlasmaRifleCrude
+
+# Tier 4
+- type: f14GunRollPool
+  id: Tier4Sidearm
+  tier: 4
+  guns:
+  - N14WeaponDesertEagle44
+  - N14WeaponPistol12mm
+  - N14WeaponPistolM1911Custom
+  - N14WeaponRevolver44TribalUpgradedExtra
+
+- type: f14GunRollPool
+  id: Tier4Rifle
+  tier: 4
+  guns:
+  - N14WeaponRifle762Fal
+  - N14WeaponRifle762SKS
+  - N14WeaponRifle762Rangemaster
+  - N14WeaponRifle308Battle
+  - N14WeaponRifle308SniperRifle
+  - N14WeaponRifleM1Garand
+  - N14WeaponSniperEnfield
+  - N14WeaponSniper44LeverCarbine
+  - N14WeaponSniper308LeverRifle
+  - N14WeaponSniper50Pipe
+
+- type: f14GunRollPool
+  id: Tier4Shotgun
+  tier: 4
+  guns:
+  - N14WeaponShotgunChinese
+  - N14WeaponShotgunCanadian
+  - N14WeaponShotgunTrench
+
+- type: f14GunRollPool
+  id: Tier4EnergyPistol
+  tier: 4
+  guns:
+  - N14WeaponPlasmaDefender
+  - N14WeaponPlasmaPistol
+  - N14WeaponPulsePistol
+
+- type: f14GunRollPool
+  id: Tier4EnergyRifle
+  tier: 4
+  guns:
+  - N14WeaponPlasmaRifle
+  - N14WeaponPlasmaRifleAuto
+  - N14WeaponPulseCarbine
+  - N14WeaponLaserRifleAER12
+  - N14WeaponLaserRifleWattz3000
+  - MisfitsWeaponLaserRifleTribeam
+
+- type: f14GunRollPool
+  id: Tier4Heavy
+  tier: 4
+  guns:
+  - N14WeaponLMGchinese
+  - N14WeaponRifleAk112pn
+
+# Tier 5
+- type: f14GunRollPool
+  id: Tier5Sidearm
+  tier: 5
+  guns:
+  - N14WeaponPistolT60
+  - N14WeaponLaserdotDesertEagle44
+  - N14WeaponRevolver45-70Hunter
+
+- type: f14GunRollPool
+  id: Tier5Smg
+  tier: 5
+  guns:
+  - N14WeaponSMG12mmAdvanced
+  - N14WeaponSMG12mmAdvancedCanadian
+  - N14WeaponSMG12mmAdvancedChinese
+  - N14WeaponSMGWt550
+
+- type: f14GunRollPool
+  id: Tier5Rifle
+  tier: 5
+  guns:
+  - N14WeaponRifle556Service
+  - N14WeaponRifle556ServiceScoped
+  - N14WeaponRifle762Canadian
+  - N14WeaponRifle762Chinese
+  - N14WeaponRifle762M14
+  - N14WeaponRifle762Marksman
+  - N14WeaponRifle762MarksmanCanadian
+  - N14WeaponRifle762MarksmanChinese
+  - N14WeaponRifleSKS
+  - N14WeaponSniper556Tribal
+  - N14WeaponSniper556TribalUpgraded
+  - N14WeaponSniper308TribalUpgraded
+  - N14WeaponSniper308Canadian
+  - N14WeaponSniper308Ross
+  - N14WeaponSniper44LeverShortCarbine
+  - N14WeaponSniper45-70BrushGun
+
+- type: f14GunRollPool
+  id: Tier5Shotgun
+  tier: 5
+  guns:
+  - N14WeaponShotgunNeostead
+  - N14WeaponShotgunAuto
+  - N14WeaponShotgunBlowback
+  - N14WeaponShotgunRiot
+
+- type: f14GunRollPool
+  id: Tier5Heavy
+  tier: 5
+  guns:
+  - N14WeaponLMGAutoRifle
+  - N14WeaponLMGBren
+  - N14WeaponM60GPMG
+  - N14WeaponRifleBozarGRA

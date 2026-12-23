@@ -2291,7 +2291,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 72.5,18.5
-- proto: M14Tier5WeaponSpawner_Single_EnergyHeavy
+- proto: M14Tier4WeaponSpawner_Single_EnergyHeavy
   entities:
   - uid: 129
     components:

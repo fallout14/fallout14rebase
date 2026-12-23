@@ -147,9 +147,13 @@ public static class BunkerExpansionRules
 public enum BunkerTerminalUiKey : byte { Key }
 
 [Serializable, NetSerializable]
-public sealed class BunkerTerminalState(int rooms, int maxRooms, int? nextCost, int caps, bool owner, bool canExpand)
+public sealed class BunkerTerminalState(int rooms, int maxRooms, int? nextCost, int caps, bool owner, bool canExpand,
+    BunkerFloorCount[] floors) // #Cythisiax Edited - added floors
     : BoundUserInterfaceState
 {
+    /// <summary>#Cythisiax Added - how full each floor is, ground floor first</summary>
+    public readonly BunkerFloorCount[] Floors = floors;
+
     /// <summary>A room or a floor is still left to buy</summary>
     public readonly bool CanExpand = canExpand;
 
@@ -159,6 +163,10 @@ public sealed class BunkerTerminalState(int rooms, int maxRooms, int? nextCost, 
     public readonly int Caps = caps;
     public readonly bool Owner = owner;
 }
+
+/// <summary>#Cythisiax Added - what one floor holds and what a save keeps at most, counted the way the save counts.</summary>
+[Serializable, NetSerializable]
+public sealed record BunkerFloorCount(int Depth, int Used, int Limit);
 
 /// <summary>The Expand Rooms button.</summary>
 [Serializable, NetSerializable]

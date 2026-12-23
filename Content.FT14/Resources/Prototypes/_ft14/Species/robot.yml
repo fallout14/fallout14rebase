@@ -16,6 +16,7 @@
   - UnisexSilicon
   name: species-name-robot-mr-handy
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 10 # #Misfits Change: robots last
   whitelistRequired: false # #Cythisiax Edited - allow profiles for the open non-faction Mr. Handy role.
   restrictedCustomization: true # #Misfits Change
@@ -44,6 +45,7 @@
   - UnisexSilicon
   name: species-name-robot-protectron
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 11 # #Misfits Change: robots last
   whitelistRequired: false # #Cythisiax Edited - allow profiles for the open non-faction Protectron role.
   restrictedCustomization: true # #Misfits Change
@@ -71,6 +73,7 @@
   - UnisexSilicon
   name: species-name-robot-protectron-police
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 14 # #Misfits Add: hidden from main selector, used by Robot Model picker
   whitelistRequired: false # #Cythisiax Fixed - Police chassis follows the open Protectron job, no whitelist needed
   restrictedCustomization: true # #Misfits Add
@@ -98,6 +101,7 @@
   - UnisexSilicon
   name: species-name-robot-protectron-builder
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 15 # #Misfits Add: hidden from main selector, used by Robot Model picker
   whitelistRequired: false # #Cythisiax Fixed - Builder (Constructron) chassis follows the open Protectron job, no whitelist needed
   restrictedCustomization: true # #Misfits Add
@@ -125,6 +129,7 @@
   - UnisexSilicon
   name: species-name-robot-protectron-fire
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 16 # #Misfits Add: hidden from main selector, used by Robot Model picker
   whitelistRequired: false # #Cythisiax Fixed - Firefighter chassis follows the open Protectron job, no whitelist needed
   restrictedCustomization: true # #Misfits Add
@@ -152,6 +157,7 @@
   - UnisexSilicon
   name: species-name-robot-protectron-tribal
   roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the Willowers robot slot now
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 21 # hidden from main selector, used by Robot Model picker
   whitelistRequired: true
   restrictedCustomization: true
@@ -179,6 +185,7 @@
   - UnisexSilicon
   name: species-name-robot-securitron-gray
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 22
   whitelistRequired: true
   restrictedCustomization: true
@@ -206,6 +213,7 @@
   - UnisexSilicon
   name: species-name-robot-securitron-blue
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 23
   whitelistRequired: true
   restrictedCustomization: true
@@ -233,6 +241,7 @@
   - UnisexSilicon
   name: species-name-robot-securitron-brown
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 24
   whitelistRequired: true
   restrictedCustomization: true
@@ -260,6 +269,7 @@
   - UnisexSilicon
   name: species-name-robot-securitron-red
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 25
   whitelistRequired: true
   restrictedCustomization: true
@@ -287,6 +297,7 @@
   - UnisexSilicon
   name: species-name-robot-securitron-yellow
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 26
   whitelistRequired: true
   restrictedCustomization: true
@@ -314,6 +325,7 @@
   - UnisexSilicon
   name: species-name-robot-mr-gutsy
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 12 # #Misfits Change: robots last
   whitelistRequired: true # #Misfits Change
   restrictedCustomization: true # #Misfits Change
@@ -341,6 +353,7 @@
   - UnisexSilicon
   name: species-name-robot-assaultron
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 13 # #Misfits Change: robots last
   whitelistRequired: true # #Misfits Change
   restrictedCustomization: true # #Misfits Change
@@ -368,6 +381,7 @@
   - UnisexSilicon
   name: species-name-robot-assaultron-tesla
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 14 # #Misfits Add: hidden variant, used by Robot Model picker
   whitelistRequired: true
   restrictedCustomization: true
@@ -395,6 +409,7 @@
   - UnisexSilicon
   name: species-name-robot-sentrybot
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 17 # #Misfits Add: sentry bot species
   whitelistRequired: true
   restrictedCustomization: true
@@ -423,6 +438,7 @@
   - UnisexSilicon
   name: species-name-robot-sentrybot-laser
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 18 # #Misfits Add: hidden variant, used by model picker
   whitelistRequired: true
   restrictedCustomization: true
@@ -449,6 +465,7 @@
   - UnisexSilicon
   name: species-name-robot-robobrain
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 19 # #Misfits Add: robobrain species
   whitelistRequired: true
   restrictedCustomization: true
@@ -476,6 +493,7 @@
   - UnisexSilicon
   name: species-name-robot-robobrain-laser
   roundStart: true
+  maxAge: 300 # #Cythisiax Added - robots outlive people, same cap as ghouls and super mutants, suggestion 169
   order: 20 # #Misfits Add: hidden variant, used by model picker
   whitelistRequired: true
   restrictedCustomization: true

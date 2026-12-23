@@ -2,7 +2,7 @@
 using Content.Server.Station.Events;
 using Content.Shared.Station.Events; // #Cythisiax Added - Wizden moved StationPostInitEvent to Content.Shared
 using Content.Server.Station.Systems;
-using Robust.Shared.EntitySerialization;
+using Content.Server._ft14.MapRolls; // #Cythisiax Added
 using Robust.Shared.EntitySerialization.Systems;
 
 namespace Content.Server._ft14.Station;
@@ -11,6 +11,8 @@ public sealed partial class CP14StationAdditionalMapSystem : EntitySystem
 {
     [Dependency] private ServerStationSystem _station = default!;
     [Dependency] private MapLoaderSystem _mapLoader = default!;
+    [Dependency] private MapRollSystem _mapRolls = default!; // #Cythisiax Added - random mobs and guns
+    [Dependency] private SharedMapSystem _map = default!; // #Cythisiax Added
 
     public override void Initialize()
     {
@@ -22,12 +24,16 @@ public sealed partial class CP14StationAdditionalMapSystem : EntitySystem
     {
         foreach (var path in ent.Comp.MapPaths)
         {
-            var options = new DeserializationOptions { InitializeMaps = true };
-            if (!_mapLoader.TryLoadMap(path, out var map, out var grids, options))
+            // #Cythisiax Edited - started by hand further down, so its mobs and guns can be rolled first
+            if (!_mapLoader.TryLoadMap(path, out var map, out var grids))
             {
                 Log.Error($"Failed to load additional station map {path}");
                 continue;
             }
+
+            _mapRolls.RollMap(map.Value.Owner, path);
+            if (!map.Value.Comp.MapInitialized)
+                _map.InitializeMap(map.Value.Comp.MapId);
 
             foreach (var grid in grids)
             {

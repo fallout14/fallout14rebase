@@ -1,4 +1,6 @@
-using Content.Shared.Speech; // #Cythisiax Added - Wizden namespace
+using Content.Server._ft14.Chat.Systems; // #Cythisiax Added
+using Content.Shared.Chat; // #Cythisiax Added
+using Content.Shared.Speech.EntitySystems; // #Cythisiax Edited - for AccentSystem
 using System.Text.RegularExpressions;
 using Content.Server.Speech;
 using Content.Server._ft14.Special.Speech.Components;
@@ -18,7 +20,10 @@ namespace Content.Server._ft14.Special.Speech.EntitySystems
 
         public override void Initialize()
         {
-            SubscribeLocalEvent<LowIntelligenceAccentComponent, AccentGetEvent>(OnAccent);
+            // #Cythisiax Edited - goes last, after every other accent, so what the character meant can be kept next to
+            // what came out. Other low Intelligence characters get the meant line, suggestion 164
+            SubscribeLocalEvent<TransformSpeechEvent>(OnTransformSpeech,
+                before: [typeof(MegaphoneSystem)], after: [typeof(AccentSystem)]);
         }
 
         public string Accentuate(string message)
@@ -36,9 +41,14 @@ namespace Content.Server._ft14.Special.Speech.EntitySystems
             return message;
         }
 
-        private void OnAccent(EntityUid uid, LowIntelligenceAccentComponent component, AccentGetEvent args)
+        private void OnTransformSpeech(TransformSpeechEvent args)
         {
+            if (args.Cancelled || !TryComp<LowIntelligenceAccentComponent>(args.Sender, out var accent))
+                return;
+
+            accent.Meant = args.Message;
             args.Message = Accentuate(args.Message);
+            accent.Spoken = args.Message;
         }
     }
 }

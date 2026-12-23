@@ -1263,14 +1263,14 @@ entities:
     - type: Transform
       parent: 1
       pos: 22.5,-10.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletLMG
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletLMG
   entities:
   - uid: 39
     components:
     - type: Transform
       parent: 1
       pos: -6.5,-47.5
-- proto: M14Tier5WeaponSpawner_Single_GunsBulletRifleAuto
+- proto: M14Tier4WeaponSpawner_Single_GunsBulletRifleAuto
   entities:
   - uid: 40
     components:
