@@ -142,7 +142,7 @@
   name: tower-cap log
   description: It's better than bad, it's good!
   id: N14Log
-  parent: N14ProduceBase
+  parent: [N14ProduceBase, BaseSlicingRefinable]
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/towercap.rsi
@@ -153,14 +153,19 @@
         Blunt: 10
   - type: Produce
     plantId: TowercapPlants
-  - type: Log
-    grinderChoppable: true # Misfits
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialWoodPlank1
+      amount: 2
+  - type: Tag
+    tags:
+    - FT14GrinderChoppable
 
 - type: entity
   name: steel-cap log
   description: Steel doesn't grow on trees! It grows on mushrooms, of course.
   id: N14SteelLog
-  parent: N14ProduceBase
+  parent: [N14ProduceBase, BaseSlicingRefinable]
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/steelcap.rsi
@@ -171,10 +176,12 @@
         Blunt: 12
   - type: Produce
     plantId: SteelcapPlants
-  - type: Log
-    spawnedPrototype: SheetSteel1
-    spawnCount: 1
-    grinderChoppable: true # Misfits
+  - type: ToolRefinable
+    refineResult:
+    - id: SheetSteel1
+  - type: Tag
+    tags:
+    - FT14GrinderChoppable
 
 - type: entity
   name: nettle
@@ -1779,7 +1786,7 @@
   name: cotton boll
   description: Moth people's favorite snack, and just as fluffy as them.
   id: N14CottonBol
-  parent: N14FoodProduceBase
+  parent: [N14FoodProduceBase, BaseSlicingRefinableFood]
   components:
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cotton.rsi
@@ -1793,9 +1800,10 @@
         reagents:
         - ReagentId: Fiber
           Quantity: 10
-  - type: Log
-    spawnedPrototype: MaterialCotton1
-    spawnCount: 2
+  - type: ToolRefinable
+    refineResult:
+    - id: MaterialCotton1
+      amount: 2
   - type: Produce
     plantId: CottonPlants
   - type: Tag
