@@ -1,4 +1,5 @@
-// Ported from nuclear-14 PR 1855 occupancy flow, without Wizden CryoPod or atmos.
+// Ported from nuclear-14 PR 1855 occupancy flow, without Wizden CryoPod or atmos
+// Split from editing base-code components or systems
 using Content.Shared.Administration.Logs;
 using Content.Shared.Climbing.Systems;
 using Content.Shared.Database;
@@ -20,10 +21,10 @@ using Robust.Shared.Timing;
 namespace Content.Shared._ft14.Medical.Cryogenics;
 
 /// <summary>
-/// Handles occupancy, power, and appearance for reagent cryo pods.
-/// Treatment and the reagent UI stay on the server system.
+/// Handles occupancy, power, and appearance for cryo pod
+/// Treatment and the reagent UI stay on the server system
 /// </summary>
-public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
+public sealed partial class SharedFT14CryoPodSystem : EntitySystem
 {
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
     [Dependency] private ClimbSystem _climb = default!;
@@ -41,30 +42,30 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MisfitsCryoPodComponent, ComponentInit>(OnComponentInit);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, CanDropTargetEvent>(OnCanDropTarget);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, DragDropTargetEvent>(OnDragDrop);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, MisfitsCryoPodDragFinished>(OnDragFinished);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerbs);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, ActivatableUIOpenAttemptEvent>(OnActivateUIAttempt);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, EntInsertedIntoContainerMessage>(OnInserted);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, EntRemovedFromContainerMessage>(OnRemoved);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<FT14CryoPodComponent, ComponentInit>(OnComponentInit);
+        SubscribeLocalEvent<FT14CryoPodComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<FT14CryoPodComponent, CanDropTargetEvent>(OnCanDropTarget);
+        SubscribeLocalEvent<FT14CryoPodComponent, DragDropTargetEvent>(OnDragDrop);
+        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodDragFinished>(OnDragFinished);
+        SubscribeLocalEvent<FT14CryoPodComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAlternativeVerbs);
+        SubscribeLocalEvent<FT14CryoPodComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<FT14CryoPodComponent, ActivatableUIOpenAttemptEvent>(OnActivateUIAttempt);
+        SubscribeLocalEvent<FT14CryoPodComponent, EntInsertedIntoContainerMessage>(OnInserted);
+        SubscribeLocalEvent<FT14CryoPodComponent, EntRemovedFromContainerMessage>(OnRemoved);
+        SubscribeLocalEvent<FT14CryoPodComponent, ExaminedEvent>(OnExamined);
 
-        SubscribeLocalEvent<MisfitsInsideCryoPodComponent, EntGotRemovedFromContainerMessage>(OnInsideRemoved);
-        SubscribeLocalEvent<MisfitsInsideCryoPodComponent, DownAttemptEvent>(OnDownAttempt);
-        SubscribeLocalEvent<MisfitsInsideCryoPodComponent, Content.Shared.Temperature.BeforeHeatExchangeEvent>(OnBeforeHeatExchange);
+        SubscribeLocalEvent<FT14InsideCryoPodComponent, EntGotRemovedFromContainerMessage>(OnInsideRemoved);
+        SubscribeLocalEvent<FT14InsideCryoPodComponent, DownAttemptEvent>(OnDownAttempt);
+        SubscribeLocalEvent<FT14InsideCryoPodComponent, Content.Shared.Temperature.BeforeHeatExchangeEvent>(OnBeforeHeatExchange);
     }
 
-    private void OnComponentInit(Entity<MisfitsCryoPodComponent> ent, ref ComponentInit args)
+    private void OnComponentInit(Entity<FT14CryoPodComponent> ent, ref ComponentInit args)
     {
-        ent.Comp.BodyContainer = _container.EnsureContainer<ContainerSlot>(ent, MisfitsCryoPodComponent.BodyContainerName);
+        ent.Comp.BodyContainer = _container.EnsureContainer<ContainerSlot>(ent, FT14CryoPodComponent.BodyContainerName);
         UpdateAppearance(ent);
     }
 
-    private void OnMapInit(Entity<MisfitsCryoPodComponent> ent, ref MapInitEvent args)
+    private void OnMapInit(Entity<FT14CryoPodComponent> ent, ref MapInitEvent args)
     {
         if (_power.IsPowered(ent.Owner))
             SetPowered(ent, true);
@@ -72,7 +73,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
             UpdateAppearance(ent);
     }
 
-    private void OnCanDropTarget(Entity<MisfitsCryoPodComponent> ent, ref CanDropTargetEvent args)
+    private void OnCanDropTarget(Entity<FT14CryoPodComponent> ent, ref CanDropTargetEvent args)
     {
         if (args.Handled)
             return;
@@ -81,7 +82,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnDragDrop(Entity<MisfitsCryoPodComponent> ent, ref DragDropTargetEvent args)
+    private void OnDragDrop(Entity<FT14CryoPodComponent> ent, ref DragDropTargetEvent args)
     {
         if (!CanInsertBody(ent, args.Dragged, quiet: true))
             return;
@@ -90,7 +91,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
             EntityManager,
             args.User,
             ent.Comp.EntryDelay,
-            new MisfitsCryoPodDragFinished(),
+            new FT14CryoPodDragFinished(),
             ent,
             target: args.Dragged,
             used: ent)
@@ -104,7 +105,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnDragFinished(Entity<MisfitsCryoPodComponent> ent, ref MisfitsCryoPodDragFinished args)
+    private void OnDragFinished(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodDragFinished args)
     {
         if (args.Cancelled || args.Handled || args.Args.Target == null)
             return;
@@ -120,7 +121,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnGetAlternativeVerbs(Entity<MisfitsCryoPodComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+    private void OnGetAlternativeVerbs(Entity<FT14CryoPodComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
@@ -138,7 +139,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         });
     }
 
-    private void OnPowerChanged(Entity<MisfitsCryoPodComponent> ent, ref PowerChangedEvent args)
+    private void OnPowerChanged(Entity<FT14CryoPodComponent> ent, ref PowerChangedEvent args)
     {
         if (Terminating(ent))
             return;
@@ -146,7 +147,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         SetPowered(ent, args.Powered);
     }
 
-    private void OnActivateUIAttempt(Entity<MisfitsCryoPodComponent> ent, ref ActivatableUIOpenAttemptEvent args)
+    private void OnActivateUIAttempt(Entity<FT14CryoPodComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
         if (args.Cancelled)
             return;
@@ -155,28 +156,28 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
             args.Cancel();
     }
 
-    private void OnInserted(Entity<MisfitsCryoPodComponent> ent, ref EntInsertedIntoContainerMessage args)
+    private void OnInserted(Entity<FT14CryoPodComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
-        if (args.Container.ID == MisfitsCryoPodComponent.BodyContainerName)
-            _ui.CloseUi(ent.Owner, MisfitsCryoPodUiKey.Key, args.Entity);
+        if (args.Container.ID == FT14CryoPodComponent.BodyContainerName)
+            _ui.CloseUi(ent.Owner, FT14CryoPodUiKey.Key, args.Entity);
 
         RaiseContentsChanged(ent);
     }
 
-    private void OnRemoved(Entity<MisfitsCryoPodComponent> ent, ref EntRemovedFromContainerMessage args)
+    private void OnRemoved(Entity<FT14CryoPodComponent> ent, ref EntRemovedFromContainerMessage args)
     {
-        if (args.Container.ID == MisfitsCryoPodComponent.BodyContainerName)
-            _ui.CloseUi(ent.Owner, MisfitsCryoPodUiKey.Key);
+        if (args.Container.ID == FT14CryoPodComponent.BodyContainerName)
+            _ui.CloseUi(ent.Owner, FT14CryoPodUiKey.Key);
 
         RaiseContentsChanged(ent);
     }
 
-    private void OnExamined(Entity<MisfitsCryoPodComponent> ent, ref ExaminedEvent args)
+    private void OnExamined(Entity<FT14CryoPodComponent> ent, ref ExaminedEvent args)
     {
         if (!args.IsInDetailsRange)
             return;
 
-        using (args.PushGroup(nameof(MisfitsCryoPodComponent)))
+        using (args.PushGroup(nameof(FT14CryoPodComponent)))
         {
             if (ent.Comp.BodyContainer.ContainedEntity is { } patient)
                 args.PushMarkup(Loc.GetString("ft14-reagent-cryo-pod-examine-occupied", ("patient", patient)));
@@ -185,37 +186,37 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         }
     }
 
-    private void OnInsideRemoved(Entity<MisfitsInsideCryoPodComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    private void OnInsideRemoved(Entity<FT14InsideCryoPodComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        RemCompDeferred<MisfitsInsideCryoPodComponent>(ent);
+        RemCompDeferred<FT14InsideCryoPodComponent>(ent);
     }
 
-    private void OnDownAttempt(Entity<MisfitsInsideCryoPodComponent> ent, ref DownAttemptEvent args)
+    private void OnDownAttempt(Entity<FT14InsideCryoPodComponent> ent, ref DownAttemptEvent args)
     {
         if (ent.Comp.LifeStage < ComponentLifeStage.Stopping)
             args.Cancel();
     }
 
-    private void OnBeforeHeatExchange(Entity<MisfitsInsideCryoPodComponent> ent, ref Content.Shared.Temperature.BeforeHeatExchangeEvent args)
+    private void OnBeforeHeatExchange(Entity<FT14InsideCryoPodComponent> ent, ref Content.Shared.Temperature.BeforeHeatExchangeEvent args)
     {
-        // The sealed chamber keeps the patient off the room air. Cooling is applied by the treatment cycle.
+        // Pod is sealed and removes mob from atmos elements. Cooling is applied by the treatment cycle.
         args.HeatTransferModifier = 0f;
     }
 
-    public bool TryInsertBody(Entity<MisfitsCryoPodComponent> ent, EntityUid target, EntityUid? user = null, bool quiet = false)
+    public bool TryInsertBody(Entity<FT14CryoPodComponent> ent, EntityUid target, EntityUid? user = null, bool quiet = false)
     {
         if (!CanInsertBody(ent, target, quiet))
             return false;
 
         var xform = Transform(target);
         _container.Insert((target, xform), ent.Comp.BodyContainer);
-        EnsureComp<MisfitsInsideCryoPodComponent>(target);
+        EnsureComp<FT14InsideCryoPodComponent>(target);
         _standing.Stand(target, force: true);
         UpdateAppearance(ent);
         return true;
     }
 
-    public bool CanInsertBody(Entity<MisfitsCryoPodComponent> ent, EntityUid target, bool quiet = false)
+    public bool CanInsertBody(Entity<FT14CryoPodComponent> ent, EntityUid target, bool quiet = false)
     {
         if (ent.Comp.BodyContainer.ContainedEntity != null)
             return false;
@@ -223,7 +224,7 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         return HasComp<MobStateComponent>(target);
     }
 
-    public bool TryEjectBody(Entity<MisfitsCryoPodComponent> ent, EntityUid? user = null, bool quiet = false)
+    public bool TryEjectBody(Entity<FT14CryoPodComponent> ent, EntityUid? user = null, bool quiet = false)
     {
         if (!CanEjectBody(ent, quiet))
             return false;
@@ -240,15 +241,13 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         return ejected != null;
     }
 
-    public bool CanEjectBody(Entity<MisfitsCryoPodComponent> ent, bool quiet = false)
+    public bool CanEjectBody(Entity<FT14CryoPodComponent> ent, bool quiet = false)
     {
         return ent.Comp.BodyContainer.ContainedEntity is { Valid: true };
     }
 
-    /// <summary>
-    /// Removes the contained patient, if any.
-    /// </summary>
-    public EntityUid? EjectBody(Entity<MisfitsCryoPodComponent> ent)
+    /// Removes the contained patient, if any. gtfo of my pod
+    public EntityUid? EjectBody(Entity<FT14CryoPodComponent> ent)
     {
         if (ent.Comp.BodyContainer.ContainedEntity is not { Valid: true } contained)
             return null;
@@ -265,41 +264,41 @@ public sealed partial class SharedMisfitsCryoPodSystem : EntitySystem
         return contained;
     }
 
-    private void SetPowered(Entity<MisfitsCryoPodComponent> ent, bool powered)
+    private void SetPowered(Entity<FT14CryoPodComponent> ent, bool powered)
     {
         if (powered)
         {
-            EnsureComp<MisfitsActiveCryoPodComponent>(ent);
+            EnsureComp<FT14ActiveCryoPodComponent>(ent);
             ent.Comp.NextUpdateTime = _timing.CurTime + TimeSpan.FromSeconds(ent.Comp.TransferTime);
         }
         else
         {
-            RemComp<MisfitsActiveCryoPodComponent>(ent);
-            _ui.CloseUi(ent.Owner, MisfitsCryoPodUiKey.Key);
+            RemComp<FT14ActiveCryoPodComponent>(ent);
+            _ui.CloseUi(ent.Owner, FT14CryoPodUiKey.Key);
         }
 
         UpdateAppearance(ent);
     }
 
-    public void UpdateAppearance(Entity<MisfitsCryoPodComponent> ent)
+    public void UpdateAppearance(Entity<FT14CryoPodComponent> ent)
     {
         var occupied = ent.Comp.BodyContainer.ContainedEntity != null;
-        var powered = HasComp<MisfitsActiveCryoPodComponent>(ent);
+        var powered = HasComp<FT14ActiveCryoPodComponent>(ent);
 
         if (_light.TryGetLight(ent.Owner, out var light))
             _light.SetEnabled(ent.Owner, powered && occupied, light);
 
-        _appearance.SetData(ent, MisfitsCryoPodVisuals.Occupied, occupied);
-        _appearance.SetData(ent, MisfitsCryoPodVisuals.Powered, powered);
+        _appearance.SetData(ent, FT14CryoPodVisuals.Occupied, occupied);
+        _appearance.SetData(ent, FT14CryoPodVisuals.Powered, powered);
     }
 
-    private void RaiseContentsChanged(Entity<MisfitsCryoPodComponent> ent)
+    private void RaiseContentsChanged(Entity<FT14CryoPodComponent> ent)
     {
-        var ev = new MisfitsCryoPodContentsChangedEvent();
+        var ev = new FT14CryoPodContentsChangedEvent();
         RaiseLocalEvent(ent, ref ev);
         UpdateAppearance(ent);
     }
 
     [Serializable, NetSerializable]
-    public sealed partial class MisfitsCryoPodDragFinished : SimpleDoAfterEvent;
+    public sealed partial class FT14CryoPodDragFinished : SimpleDoAfterEvent;
 }

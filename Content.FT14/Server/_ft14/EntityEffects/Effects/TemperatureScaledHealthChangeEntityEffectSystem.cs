@@ -15,8 +15,8 @@ namespace Content.Server._ft14.EntityEffects.Effects;
 public sealed partial class TemperatureScaledHealthChangeEntityEffectSystem : EntityEffectSystem<DamageableComponent, TemperatureScaledHealthChange>
 {
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private EntityQuery<MisfitsInsideCryoPodComponent> _insideQuery = default!;
-    [Dependency] private EntityQuery<MisfitsCryoPodComponent> _podQuery = default!;
+    [Dependency] private EntityQuery<FT14InsideCryoPodComponent> _insideQuery = default!;
+    [Dependency] private EntityQuery<FT14CryoPodComponent> _podQuery = default!;
     [Dependency] private EntityQuery<TemperatureComponent> _temperatureQuery = default!;
 
     protected override void Effect(Entity<DamageableComponent> ent, ref EntityEffectEvent<TemperatureScaledHealthChange> args)

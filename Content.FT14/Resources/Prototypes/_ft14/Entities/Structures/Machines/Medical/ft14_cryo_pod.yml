@@ -1,9 +1,9 @@
-# Reagent cryo pod from nuclear-14 PR 1855. Occupancy and treatment are handled by MisfitsCryoPod, not Wizden CryoPod.
+# Reagent cryo pod refactored from nuclear-14 PR 1855. No longer latches on or changes base code
 - type: entity
   parent: [BaseStructure, ConstructibleMachine]
-  id: MisfitsCryoPod
+  id: FT14CryoPod
   name: reagent cryo pod
-  description: A Vault 14 cryo pod that has been modified to run off reagents.
+  description: A Vault 14 cryo pod that has been modified with advanced systems.
   components:
     - type: Sprite
       sprite: _ft14/Structures/Machines/cryogenics.rsi
@@ -12,9 +12,9 @@
       offset: 0, 0.5
       layers:
         - state: pod-open
-          map: ["enum.MisfitsCryoPodVisualLayers.Base"]
+          map: ["enum.FT14CryoPodVisualLayers.Base"]
         - state: cover-on
-          map: ["enum.MisfitsCryoPodVisualLayers.Cover"]
+          map: ["enum.FT14CryoPodVisualLayers.Cover"]
           visible: false
     - type: InteractionOutline
     - type: Transform
@@ -70,10 +70,10 @@
               - FitsInDispenser
     - type: UserInterface
       interfaces:
-        enum.MisfitsCryoPodUiKey.Key:
-          type: MisfitsCryoPodBoundUserInterface
+        enum.FT14CryoPodUiKey.Key:
+          type: FT14CryoPodBoundUserInterface
     - type: ActivatableUI
-      key: enum.MisfitsCryoPodUiKey.Key
+      key: enum.FT14CryoPodUiKey.Key
       requiresComplex: false
     - type: ActivatableUIRequiresPower
     - type: PointLight
@@ -81,7 +81,7 @@
       radius: 2
       energy: 10
       enabled: false
-    - type: MisfitsCryoPod
+    - type: FT14CryoPod
       coolantReagent: Cryzine
     - type: Climbable
       vaultable: false

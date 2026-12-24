@@ -1,4 +1,4 @@
-// Ported from nuclear-14 PR 1855 (Vixting) and adapted to FT14 / Wizden APIs.
+// Ported from nuclear-14 PR 1855 (Vixting) and adapted to FT14 / Wizden APIs
 using Content.Shared.Chemistry.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.MedicalScanner;
@@ -11,16 +11,13 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._ft14.Medical.Cryogenics;
 
 /// <summary>
-/// Reagent-driven cryo pod. Occupancy, power, and treatment live on this component;
-/// the pod has no atmos pipes or internal gas mix.
+/// Non-atmos using reagent-driven cryo pod. Occupancy, power, and treatment live on this component;
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState, AutoGenerateComponentPause]
-public sealed partial class MisfitsCryoPodComponent : Component
+public sealed partial class FT14CryoPodComponent : Component
 {
-    /// <summary>
-    /// Container that holds the patient.
-    /// </summary>
+
     public const string BodyContainerName = "scanner-body";
 
     [DataField]
@@ -63,57 +60,49 @@ public sealed partial class MisfitsCryoPodComponent : Component
     [DataField]
     public float MaxCoolingFraction = 0.9f;
 
-    /// <summary>
     /// Delay applied when inserting a mob into the pod, in seconds.
-    /// </summary>
     [DataField]
     public float EntryDelay = 2f;
 
-    /// <summary>
     /// Container for the patient. Created on init.
-    /// </summary>
     [ViewVariables]
     public ContainerSlot BodyContainer = default!;
 }
 
-/// <summary>
-/// Marker for a powered reagent cryo pod that should run treatment cycles.
-/// </summary>
+/// Marker for a powered cryopod 
 [RegisterComponent, NetworkedComponent]
-public sealed partial class MisfitsActiveCryoPodComponent : Component;
+public sealed partial class FT14ActiveCryoPodComponent : Component;
 
-/// <summary>
-/// Applied to a mob while it is inside a reagent cryo pod.
-/// </summary>
+/// Applied to a mob while it is inside the pod
 [RegisterComponent, NetworkedComponent]
-public sealed partial class MisfitsInsideCryoPodComponent : Component
+public sealed partial class FT14InsideCryoPodComponent : Component
 {
     [ViewVariables]
     public System.Numerics.Vector2 PreviousOffset;
 }
 
 [Serializable, NetSerializable]
-public enum MisfitsCryoPodVisuals : byte
+public enum FT14CryoPodVisuals : byte
 {
     Occupied,
     Powered,
 }
 
 [Serializable, NetSerializable]
-public enum MisfitsCryoPodUiKey : byte
+public enum FT14CryoPodUiKey : byte
 {
     Key,
 }
 
 [Serializable, NetSerializable]
-public sealed class MisfitsCryoReagentReadout
+public sealed class FT14CryoReagentReadout
 {
     public readonly string ReagentId;
     public readonly string Name;
     public readonly Color Color;
     public readonly FixedPoint2 Quantity;
 
-    public MisfitsCryoReagentReadout(string reagentId, string name, Color color, FixedPoint2 quantity)
+    public FT14CryoReagentReadout(string reagentId, string name, Color color, FixedPoint2 quantity)
     {
         ReagentId = reagentId;
         Name = name;
@@ -123,37 +112,37 @@ public sealed class MisfitsCryoReagentReadout
 }
 
 [Serializable, NetSerializable]
-public sealed class MisfitsCryoPodBoundUserInterfaceState : BoundUserInterfaceState
+public sealed class FT14CryoPodBoundUserInterfaceState : BoundUserInterfaceState
 {
     public readonly HealthAnalyzerUiState HealthScan;
 
     public readonly float PatientTemperature;
     public readonly float TargetTemperature;
-    public readonly MisfitsCryoReagentReadout[] PatientReagents;
+    public readonly FT14CryoReagentReadout[] PatientReagents;
 
     public readonly FixedPoint2 ChamberMaxVolume;
-    public readonly MisfitsCryoReagentReadout[] ChamberReagents;
+    public readonly FT14CryoReagentReadout[] ChamberReagents;
 
     public readonly bool HasBeaker;
     public readonly string BeakerName;
     public readonly FixedPoint2 BeakerMaxVolume;
-    public readonly MisfitsCryoReagentReadout[] BeakerReagents;
+    public readonly FT14CryoReagentReadout[] BeakerReagents;
 
     public readonly FixedPoint2 TransferAmount;
     public readonly FixedPoint2 MinTransferAmount;
     public readonly FixedPoint2 MaxTransferAmount;
 
-    public MisfitsCryoPodBoundUserInterfaceState(
+    public FT14CryoPodBoundUserInterfaceState(
         HealthAnalyzerUiState healthScan,
         float patientTemperature,
         float targetTemperature,
-        MisfitsCryoReagentReadout[] patientReagents,
+        FT14CryoReagentReadout[] patientReagents,
         FixedPoint2 chamberMaxVolume,
-        MisfitsCryoReagentReadout[] chamberReagents,
+        FT14CryoReagentReadout[] chamberReagents,
         bool hasBeaker,
         string beakerName,
         FixedPoint2 beakerMaxVolume,
-        MisfitsCryoReagentReadout[] beakerReagents,
+        FT14CryoReagentReadout[] beakerReagents,
         FixedPoint2 transferAmount,
         FixedPoint2 minTransferAmount,
         FixedPoint2 maxTransferAmount)
@@ -175,12 +164,12 @@ public sealed class MisfitsCryoPodBoundUserInterfaceState : BoundUserInterfaceSt
 }
 
 [Serializable, NetSerializable]
-public sealed class MisfitsCryoPodDepositReagentMessage : BoundUserInterfaceMessage
+public sealed class FT14CryoPodDepositReagentMessage : BoundUserInterfaceMessage
 {
     public readonly string ReagentId;
     public readonly FixedPoint2 Amount;
 
-    public MisfitsCryoPodDepositReagentMessage(string reagentId, FixedPoint2 amount)
+    public FT14CryoPodDepositReagentMessage(string reagentId, FixedPoint2 amount)
     {
         ReagentId = reagentId;
         Amount = amount;
@@ -188,18 +177,16 @@ public sealed class MisfitsCryoPodDepositReagentMessage : BoundUserInterfaceMess
 }
 
 [Serializable, NetSerializable]
-public sealed class MisfitsCryoPodSetTransferAmountMessage : BoundUserInterfaceMessage
+public sealed class FT14CryoPodSetTransferAmountMessage : BoundUserInterfaceMessage
 {
     public readonly FixedPoint2 Amount;
 
-    public MisfitsCryoPodSetTransferAmountMessage(FixedPoint2 amount)
+    public FT14CryoPodSetTransferAmountMessage(FixedPoint2 amount)
     {
         Amount = amount;
     }
 }
 
-/// <summary>
-/// Raised on the pod after a patient or beaker is inserted or removed so the UI can refresh.
-/// </summary>
+/// Raised on the pod after a patient or beaker is inserted or removed so the UI can refresh properly
 [ByRefEvent]
-public readonly record struct MisfitsCryoPodContentsChangedEvent;
+public readonly record struct FT14CryoPodContentsChangedEvent;

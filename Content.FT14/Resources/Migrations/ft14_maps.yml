@@ -13,6 +13,9 @@ Autodoc:
 
 NanoChatCartridge: PipBoyMessengerCartridge # DeltaV NanoChat, now the Pip-Boy messenger
 
+# new vault cryopod, not misfits but maps still use this for now
+MisfitsCryoPod: FT14CryoPod
+
 # Placed once or twice on the live maps, with no port yet: deleted on load. Take the line out when the thing is ported,
 # or the migration keeps deleting it.
 TeachLessonRandomPersonObjective: # an objective entity saved on Wendover by accident

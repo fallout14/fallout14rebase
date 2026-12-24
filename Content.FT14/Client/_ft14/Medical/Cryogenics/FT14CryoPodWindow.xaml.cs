@@ -12,7 +12,7 @@ using Robust.Shared.Maths;
 namespace Content.Client._ft14.Medical.Cryogenics;
 
 [GenerateTypedNameReferences]
-public sealed partial class MisfitsCryoPodWindow : FancyWindow
+public sealed partial class FT14CryoPodWindow : FancyWindow
 {
     private static readonly (string Label, int Amount)[] AmountOptions =
     {
@@ -31,7 +31,7 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
     private FixedPoint2 _minTransferAmount;
     private FixedPoint2 _maxTransferAmount = FixedPoint2.MaxValue;
 
-    public MisfitsCryoPodWindow()
+    public FT14CryoPodWindow()
     {
         RobustXamlLoader.Load(this);
 
@@ -58,7 +58,7 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
         }
     }
 
-    public void UpdateState(MisfitsCryoPodBoundUserInterfaceState state)
+    public void UpdateState(FT14CryoPodBoundUserInterfaceState state)
     {
         HealthPanel.Populate(state.HealthScan);
 
@@ -108,7 +108,7 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
         }
     }
 
-    private static Control BuildReadonlyRow(MisfitsCryoReagentReadout reagent)
+    private static Control BuildReadonlyRow(FT14CryoReagentReadout reagent)
     {
         var marker = new PanelContainer
         {
@@ -131,7 +131,7 @@ public sealed partial class MisfitsCryoPodWindow : FancyWindow
         };
     }
 
-    private Control BuildDepositRow(MisfitsCryoReagentReadout reagent)
+    private Control BuildDepositRow(FT14CryoReagentReadout reagent)
     {
         var marker = new PanelContainer
         {

@@ -10,9 +10,9 @@ using Robust.Shared.GameObjects;
 
 namespace Content.IntegrationTests.Tests._ft14;
 
-public sealed class MisfitsCryoPodTest : GameTest
+public sealed class FT14CryoPodTest : GameTest
 {
-    [SidedDependency(Side.Server)] private SharedMisfitsCryoPodSystem _pods = default!;
+    [SidedDependency(Side.Server)] private SharedFT14CryoPodSystem _pods = default!;
 
     private EntityUid _pod;
     private EntityUid _patient;
@@ -22,18 +22,18 @@ public sealed class MisfitsCryoPodTest : GameTest
     {
         await Server.WaitAssertion(() =>
         {
-            _pod = SSpawn("MisfitsCryoPod");
+            _pod = SSpawn("FT14CryoPod");
             _patient = SSpawn("MobHuman");
 
-            Assert.That(SEntMan.HasComponent<MisfitsCryoPodComponent>(_pod), Is.True);
+            Assert.That(SEntMan.HasComponent<FT14CryoPodComponent>(_pod), Is.True);
             Assert.That(SEntMan.HasComponent<CryoPodComponent>(_pod), Is.False);
             Assert.That(SEntMan.HasComponent<AtmosDeviceComponent>(_pod), Is.False);
             Assert.That(SEntMan.HasComponent<ContainerAirComponent>(_pod), Is.False);
 
-            var podComp = SEntMan.GetComponent<MisfitsCryoPodComponent>(_pod);
+            var podComp = SEntMan.GetComponent<FT14CryoPodComponent>(_pod);
             Assert.That(_pods.TryInsertBody((_pod, podComp), _patient), Is.True);
             Assert.That(podComp.BodyContainer.ContainedEntity, Is.EqualTo(_patient));
-            Assert.That(SEntMan.HasComponent<MisfitsInsideCryoPodComponent>(_patient), Is.True);
+            Assert.That(SEntMan.HasComponent<FT14InsideCryoPodComponent>(_patient), Is.True);
             Assert.That(SEntMan.HasComponent<InsideCryoPodComponent>(_patient), Is.False);
 
             Assert.That(_pods.TryEjectBody((_pod, podComp)), Is.True);
@@ -44,7 +44,7 @@ public sealed class MisfitsCryoPodTest : GameTest
 
         await Server.WaitAssertion(() =>
         {
-            Assert.That(SEntMan.HasComponent<MisfitsInsideCryoPodComponent>(_patient), Is.False);
+            Assert.That(SEntMan.HasComponent<FT14InsideCryoPodComponent>(_patient), Is.False);
         });
     }
 }

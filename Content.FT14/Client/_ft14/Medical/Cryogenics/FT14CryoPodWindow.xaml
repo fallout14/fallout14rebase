@@ -1,4 +1,4 @@
-<controls:FancyWindow x:Class="Content.Client._ft14.Medical.Cryogenics.MisfitsCryoPodWindow" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="https://spacestation14.io"
+<controls:FancyWindow x:Class="Content.Client._ft14.Medical.Cryogenics.FT14CryoPodWindow" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:healthui="clr-namespace:Content.Client.HealthAnalyzer.UI"
                       Title="{Loc 'ft14-reagent-cryo-pod-window-title'}"

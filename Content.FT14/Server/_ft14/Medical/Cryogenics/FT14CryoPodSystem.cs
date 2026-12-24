@@ -1,4 +1,6 @@
-// Ported from nuclear-14 PR 1855 treatment / UI cycle onto Wizden chemistry and health analyzer APIs.
+// Ported from nuclear-14 PR 1855 treatment / UI cycle onto Wizden chemistry and health analyzer APIs
+// Reagent handling changed to use the new solution system
+
 using Content.Shared._ft14.Medical.Cryogenics;
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Systems;
@@ -18,9 +20,9 @@ using Robust.Shared.Timing;
 namespace Content.Server._ft14.Medical.Cryogenics;
 
 /// <summary>
-/// Runs reagent injection and cooling for occupied reagent cryo pods, and pushes the chamber UI state.
+/// Runs reagent injection and cooling for occupied reagent cryo pods, and pushes the chamber UI state
 /// </summary>
-public sealed partial class MisfitsCryoPodSystem : EntitySystem
+public sealed partial class FT14CryoPodSystem : EntitySystem
 {
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private HealthAnalyzerSystem _healthAnalyzer = default!;
@@ -37,10 +39,10 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<MisfitsCryoPodComponent, AfterActivatableUIOpenEvent>(OnActivateUI);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, MisfitsCryoPodContentsChangedEvent>(OnContentsChanged);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, MisfitsCryoPodDepositReagentMessage>(OnDeposit);
-        SubscribeLocalEvent<MisfitsCryoPodComponent, MisfitsCryoPodSetTransferAmountMessage>(OnSetTransferAmount);
+        SubscribeLocalEvent<FT14CryoPodComponent, AfterActivatableUIOpenEvent>(OnActivateUI);
+        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodContentsChangedEvent>(OnContentsChanged);
+        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodDepositReagentMessage>(OnDeposit);
+        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodSetTransferAmountMessage>(OnSetTransferAmount);
     }
 
     public override void Update(float frameTime)
@@ -49,7 +51,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
 
         var curTime = _timing.CurTime;
         var metaQuery = GetEntityQuery<MetaDataComponent>();
-        var query = EntityQueryEnumerator<MisfitsActiveCryoPodComponent, MisfitsCryoPodComponent>();
+        var query = EntityQueryEnumerator<FT14ActiveCryoPodComponent, FT14CryoPodComponent>();
 
         while (query.MoveNext(out var uid, out _, out var pod))
         {
@@ -63,23 +65,23 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
         }
     }
 
-    private void OnActivateUI(Entity<MisfitsCryoPodComponent> ent, ref AfterActivatableUIOpenEvent args)
+    private void OnActivateUI(Entity<FT14CryoPodComponent> ent, ref AfterActivatableUIOpenEvent args)
     {
         PushState(ent);
     }
 
-    private void OnContentsChanged(Entity<MisfitsCryoPodComponent> ent, ref MisfitsCryoPodContentsChangedEvent args)
+    private void OnContentsChanged(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodContentsChangedEvent args)
     {
         PushState(ent);
     }
 
-    private void OnDeposit(Entity<MisfitsCryoPodComponent> ent, ref MisfitsCryoPodDepositReagentMessage args)
+    private void OnDeposit(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodDepositReagentMessage args)
     {
         if (TryDepositReagent(ent, args.ReagentId, args.Amount))
             PushState(ent);
     }
 
-    private void OnSetTransferAmount(Entity<MisfitsCryoPodComponent> ent, ref MisfitsCryoPodSetTransferAmountMessage args)
+    private void OnSetTransferAmount(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodSetTransferAmountMessage args)
     {
         if (!TrySetTransferAmount(ent, args.Amount))
             return;
@@ -87,7 +89,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
         PushState(ent);
     }
 
-    public bool TryDepositReagent(Entity<MisfitsCryoPodComponent> ent, string reagentId, FixedPoint2 amount)
+    public bool TryDepositReagent(Entity<FT14CryoPodComponent> ent, string reagentId, FixedPoint2 amount)
     {
         if (!CanDepositReagent(ent, reagentId, amount, out var beakerSoln, out var beakerSolution, out var chamberSolution))
             return false;
@@ -103,7 +105,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
     }
 
     public bool CanDepositReagent(
-        Entity<MisfitsCryoPodComponent> ent,
+        Entity<FT14CryoPodComponent> ent,
         string reagentId,
         FixedPoint2 amount,
         out Entity<SolutionComponent> beakerSoln,
@@ -140,7 +142,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
         return true;
     }
 
-    public bool TrySetTransferAmount(Entity<MisfitsCryoPodComponent> ent, FixedPoint2 amount)
+    public bool TrySetTransferAmount(Entity<FT14CryoPodComponent> ent, FixedPoint2 amount)
     {
         if (!CanSetTransferAmount(ent, amount))
             return false;
@@ -154,12 +156,12 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
         return true;
     }
 
-    public bool CanSetTransferAmount(Entity<MisfitsCryoPodComponent> ent, FixedPoint2 amount)
+    public bool CanSetTransferAmount(Entity<FT14CryoPodComponent> ent, FixedPoint2 amount)
     {
         return amount > FixedPoint2.Zero;
     }
 
-    private void ProcessCycle(Entity<MisfitsCryoPodComponent> ent)
+    private void ProcessCycle(Entity<FT14CryoPodComponent> ent)
     {
         var patient = ent.Comp.BodyContainer.ContainedEntity;
         if (patient is not { } patientUid)
@@ -198,9 +200,9 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
             ignoreHeatResistance: true);
     }
 
-    private void PushState(Entity<MisfitsCryoPodComponent> ent)
+    private void PushState(Entity<FT14CryoPodComponent> ent)
     {
-        if (!_ui.IsUiOpen(ent.Owner, MisfitsCryoPodUiKey.Key))
+        if (!_ui.IsUiOpen(ent.Owner, FT14CryoPodUiKey.Key))
             return;
 
         var patient = ent.Comp.BodyContainer.ContainedEntity;
@@ -210,7 +212,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
 
         var healthScan = _healthAnalyzer.GetHealthAnalyzerUiState(patient, true);
 
-        var patientReagents = Array.Empty<MisfitsCryoReagentReadout>();
+        var patientReagents = Array.Empty<FT14CryoReagentReadout>();
         if (patient is { } patientForReagents
             && TryComp<BloodstreamComponent>(patientForReagents, out var patientBloodstream)
             && _solution.TryGetSolution(patientForReagents, patientBloodstream.BloodSolutionName, out _, out var chemSolution))
@@ -231,7 +233,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
         }
 
         var chamberMaxVol = FixedPoint2.Zero;
-        var chamberReagents = Array.Empty<MisfitsCryoReagentReadout>();
+        var chamberReagents = Array.Empty<FT14CryoReagentReadout>();
         if (_solution.ResolveSolution(ent.Owner, ent.Comp.SolutionName, ref ent.Comp.ChamberSolution, out var chamberSolution))
         {
             chamberMaxVol = chamberSolution.MaxVolume;
@@ -241,7 +243,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
         var hasBeaker = false;
         var beakerName = string.Empty;
         var beakerMaxVol = FixedPoint2.Zero;
-        var beakerReagents = Array.Empty<MisfitsCryoReagentReadout>();
+        var beakerReagents = Array.Empty<FT14CryoReagentReadout>();
 
         var beaker = _itemSlots.GetItemOrNull(ent.Owner, ent.Comp.BeakerSlotId);
         if (beaker is { } beakerUid
@@ -253,7 +255,7 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
             beakerReagents = BuildReadouts(beakerSolution);
         }
 
-        var state = new MisfitsCryoPodBoundUserInterfaceState(
+        var state = new FT14CryoPodBoundUserInterfaceState(
             healthScan,
             patientTemp,
             ent.Comp.TargetTemperature,
@@ -268,17 +270,17 @@ public sealed partial class MisfitsCryoPodSystem : EntitySystem
             ent.Comp.MinTransferAmount,
             ent.Comp.MaxTransferAmount);
 
-        _ui.SetUiState(ent.Owner, MisfitsCryoPodUiKey.Key, state);
+        _ui.SetUiState(ent.Owner, FT14CryoPodUiKey.Key, state);
     }
 
-    private MisfitsCryoReagentReadout[] BuildReadouts(Solution solution)
+    private FT14CryoReagentReadout[] BuildReadouts(Solution solution)
     {
-        var readouts = new MisfitsCryoReagentReadout[solution.Contents.Count];
+        var readouts = new FT14CryoReagentReadout[solution.Contents.Count];
         for (var i = 0; i < solution.Contents.Count; i++)
         {
             var (reagentId, quantity) = solution.Contents[i];
             var proto = _prototype.Index<ReagentPrototype>(reagentId.Prototype);
-            readouts[i] = new MisfitsCryoReagentReadout(
+            readouts[i] = new FT14CryoReagentReadout(
                 reagentId.Prototype,
                 proto.LocalizedName,
                 proto.SubstanceColor,

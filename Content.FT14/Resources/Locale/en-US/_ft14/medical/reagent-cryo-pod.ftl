@@ -1,5 +1,5 @@
-ent-MisfitsCryoPod = reagent cryo pod
-    .desc = A Vault 14 cryo pod that has been modified to run off reagents.
+ent-FT14CryoPod = reagent cryo pod
+    .desc = A Vault 14 cryo pod that has been modified with advanced systems.
 
 ft14-reagent-cryo-pod-verb-occupant = Patient
 ft14-reagent-cryo-pod-examine-empty = The chamber is empty.
