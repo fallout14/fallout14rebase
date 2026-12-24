@@ -6,15 +6,11 @@ using Robust.Client.UserInterface;
 namespace Content.Client._ft14.Medical.Cryogenics;
 
 [UsedImplicitly]
-public sealed class FT14CryoPodBoundUserInterface : BoundUserInterface
+public sealed class FT14CryoPodBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     private const string BeakerSlotId = "beaker";
 
     private FT14CryoPodWindow? _window;
-
-    public FT14CryoPodBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-    }
 
     protected override void Open()
     {

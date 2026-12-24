@@ -9,15 +9,7 @@ public sealed partial class FT14CryoPodSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FT14InsideCryoPodComponent, ComponentStartup>(OnInsideStartup);
-        SubscribeLocalEvent<FT14InsideCryoPodComponent, ComponentRemove>(OnInsideRemove);
-        SubscribeLocalEvent<FT14CryoPodComponent, AppearanceChangeEvent>(OnAppearanceChange);
-    }
-
+    [SubscribeLocalEvent]
     private void OnInsideStartup(Entity<FT14InsideCryoPodComponent> ent, ref ComponentStartup args)
     {
         if (!TryComp<SpriteComponent>(ent, out var sprite))
@@ -27,6 +19,7 @@ public sealed partial class FT14CryoPodSystem : EntitySystem
         _sprite.SetOffset((ent, sprite), new Vector2(0, 1));
     }
 
+    [SubscribeLocalEvent]
     private void OnInsideRemove(Entity<FT14InsideCryoPodComponent> ent, ref ComponentRemove args)
     {
         if (!TryComp<SpriteComponent>(ent, out var sprite))
@@ -35,6 +28,7 @@ public sealed partial class FT14CryoPodSystem : EntitySystem
         _sprite.SetOffset((ent, sprite), ent.Comp.PreviousOffset);
     }
 
+    [SubscribeLocalEvent]
     private void OnAppearanceChange(Entity<FT14CryoPodComponent> ent, ref AppearanceChangeEvent args)
     {
         if (args.Sprite == null)

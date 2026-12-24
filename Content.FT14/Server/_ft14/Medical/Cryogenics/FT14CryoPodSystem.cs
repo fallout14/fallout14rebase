@@ -1,5 +1,6 @@
 // Ported from nuclear-14 PR 1855 treatment / UI cycle onto Wizden chemistry and health analyzer APIs
 // Reagent handling changed to use the new solution system
+// Swapped subscriptions to events instead of Initialize() as per new Wizden standards
 
 using Content.Shared._ft14.Medical.Cryogenics;
 using Content.Shared.Body.Components;
@@ -35,16 +36,6 @@ public sealed partial class FT14CryoPodSystem : EntitySystem
     [Dependency] private SharedTemperatureSystem _temperature = default!;
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
 
-    public override void Initialize()
-    {
-        base.Initialize();
-
-        SubscribeLocalEvent<FT14CryoPodComponent, AfterActivatableUIOpenEvent>(OnActivateUI);
-        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodContentsChangedEvent>(OnContentsChanged);
-        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodDepositReagentMessage>(OnDeposit);
-        SubscribeLocalEvent<FT14CryoPodComponent, FT14CryoPodSetTransferAmountMessage>(OnSetTransferAmount);
-    }
-
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -65,22 +56,26 @@ public sealed partial class FT14CryoPodSystem : EntitySystem
         }
     }
 
+    [SubscribeLocalEvent]
     private void OnActivateUI(Entity<FT14CryoPodComponent> ent, ref AfterActivatableUIOpenEvent args)
     {
         PushState(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnContentsChanged(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodContentsChangedEvent args)
     {
         PushState(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnDeposit(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodDepositReagentMessage args)
     {
         if (TryDepositReagent(ent, args.ReagentId, args.Amount))
             PushState(ent);
     }
 
+    [SubscribeLocalEvent]
     private void OnSetTransferAmount(Entity<FT14CryoPodComponent> ent, ref FT14CryoPodSetTransferAmountMessage args)
     {
         if (!TrySetTransferAmount(ent, args.Amount))

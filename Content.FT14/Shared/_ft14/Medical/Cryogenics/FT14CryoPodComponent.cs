@@ -60,20 +60,28 @@ public sealed partial class FT14CryoPodComponent : Component
     [DataField]
     public float MaxCoolingFraction = 0.9f;
 
+    /// <summary>
     /// Delay applied when inserting a mob into the pod, in seconds.
+    /// </summary>
     [DataField]
     public float EntryDelay = 2f;
 
+    /// <summary>
     /// Container for the patient. Created on init.
+    /// </summary>
     [ViewVariables]
     public ContainerSlot BodyContainer = default!;
 }
 
-/// Marker for a powered cryopod 
+/// <summary>
+/// Marker for a powered cryopod
+/// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class FT14ActiveCryoPodComponent : Component;
 
+/// <summary>
 /// Applied to a mob while it is inside the pod
+/// </summary>
 [RegisterComponent, NetworkedComponent]
 public sealed partial class FT14InsideCryoPodComponent : Component
 {
@@ -187,6 +195,8 @@ public sealed class FT14CryoPodSetTransferAmountMessage : BoundUserInterfaceMess
     }
 }
 
+/// <summary>
 /// Raised on the pod after a patient or beaker is inserted or removed so the UI can refresh properly
+/// </summary>
 [ByRefEvent]
 public readonly record struct FT14CryoPodContentsChangedEvent;
