@@ -327,6 +327,12 @@
       - cost: 4000
         stock: 3
         crate: N14CrateRequisitionsEnclaveZuluAdvancedArmor
+      - cost: 1200
+        crate: N14CrateRequistionsEnclaveC27LightArmor
+      - cost: 2400
+        crate: N14CrateRequistionsEnclaveC27MediumArmor
+      - cost: 4000
+        crate: N14CrateRequistionsEnclaveC27HeavyArmor
     - name: n14-requisitions-category-power-armor
       entries:
       - cost: 4000
@@ -1423,6 +1429,57 @@
         children:
         - id: N14ClothingOuterEnclaveZuluAdvancedCombatArmor
         - id: N14ClothingHeadHatEnclaveZuluCombatHelmet
+- type: entity
+  parent: N14CrateRequisitions
+  id: N14CrateRequistionsEnclaveC27LightArmor
+  name: Enclave C-27 Drone Light Armor Crate
+  components:
+  - type: Icon
+    sprite: _ft14/Structures/Storage/Crates/crateenclave.rsi
+  - type: Sprite
+    sprite: _ft14/Structures/Storage/Crates/crateenclave.rsi
+  - type: RequisitionsCrate
+    reward: 50
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingC27ArmorLightEnclave
+        - id: ClothingC27HelmetLightEnclave
+- type: entity
+  parent: N14CrateRequisitions
+  id: N14CrateRequistionsEnclaveC27MediumArmor
+  name: Enclave C-27 Drone Medium Armor Crate
+  components:
+  - type: Icon
+    sprite: _ft14/Structures/Storage/Crates/crateenclave.rsi
+  - type: Sprite
+    sprite: _ft14/Structures/Storage/Crates/crateenclave.rsi
+  - type: RequisitionsCrate
+    reward: 50
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingC27ArmorMediumEnclave
+        - id: ClothingC27HelmetMediumEnclave
+- type: entity
+  parent: N14CrateRequisitions
+  id: N14CrateRequistionsEnclaveC27HeavyArmor
+  name: Enclave C-27 Drone Heavy Armor Crate
+  components:
+  - type: Icon
+    sprite: _ft14/Structures/Storage/Crates/crateenclave.rsi
+  - type: Sprite
+    sprite: _ft14/Structures/Storage/Crates/crateenclave.rsi
+  - type: RequisitionsCrate
+    reward: 50
+  - type: EntityTableContainerFill
+    containers:
+      entity_storage: !type:AllSelector
+        children:
+        - id: ClothingC27ArmorHeavyEnclave
+        - id: ClothingC27HelmetHeavyEnclave
 - type: entity
   parent: N14CrateRequisitions
   id: N14CrateRequisitionsEnclavePowerArmorAPAMK1

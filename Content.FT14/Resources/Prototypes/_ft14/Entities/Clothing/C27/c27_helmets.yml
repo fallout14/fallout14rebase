@@ -124,6 +124,17 @@
   - type: Clothing
     sprite: _ft14/Clothing/Head/Helmets/c27_light_bos.rsi
 
+- type: entity
+  parent: BaseC27HelmetLight
+  id: ClothingC27HelmetLightEnclave
+  name: c-27 light helmet (enclave issue)
+  description: Enclave light helmet for C-27 drones. Covered in multiple advanced Enclave sensors.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/Head/Helmets/c27_light_helmet_enclave.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/Head/Helmets/c27_light_helmet_enclave.rsi
+
 # === Concrete: Medium tier ===
 
 - type: entity
@@ -170,6 +181,17 @@
   - type: Clothing
     sprite: _ft14/Clothing/Head/Helmets/c27_medium_zax.rsi
 
+- type: entity
+  parent: BaseC27HelmetMedium
+  id: ClothingC27HelmetMediumEnclave
+  name: c-27 medium helmet (enclave issue)
+  description: Enclave reinforced helmet for C-27 drones. Adapted from Hellfire PA, made to specifically fit the chassis.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/Head/Helmets/c27_medium_helmet_enclave.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/Head/Helmets/c27_medium_helmet_enclave.rsi
+
 # === Concrete: Heavy tier ===
 
 - type: entity
@@ -204,6 +226,17 @@
     sprite: _ft14/Clothing/Head/Helmets/c27_heavy_bos.rsi
   - type: Clothing
     sprite: _ft14/Clothing/Head/Helmets/c27_heavy_bos.rsi
+
+- type: entity
+  parent: BaseC27HelmetHeavy
+  id: ClothingC27HelmetHeavyEnclave
+  name: c-27 heavy helmet (enclave issue)
+  description: Enclave heavy composite helmet for C-27 drones. Reworked Enclave APA Mark I to fit the C-27 drones.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/Head/Helmets/c27_heavy_helmet_enclave.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/Head/Helmets/c27_heavy_helmet_enclave.rsi
 
 # === Concrete: Combat Set ===
 

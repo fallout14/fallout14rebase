@@ -170,6 +170,17 @@
   - type: Clothing
     sprite: _ft14/Clothing/OuterClothing/Armor/c27_light_bos.rsi
 
+- type: entity
+  parent: BaseC27ArmorLight
+  id: ClothingC27ArmorLightEnclave
+  name: c-27 light armor plating (enclave issue)
+  description: Enclave light armor plates for C-27 drones. Covered in Enclave sensors, and painted.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/OuterClothing/Armor/c27_light_enclave.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/OuterClothing/Armor/c27_light_enclave.rsi
+
 # === Concrete: Medium tier ===
 
 - type: entity
@@ -216,6 +227,17 @@
   - type: Clothing
     sprite: _ft14/Clothing/OuterClothing/Armor/c27_medium_zax.rsi
 
+- type: entity
+  parent: BaseC27ArmorMedium
+  id: ClothingC27ArmorMediumEnclave
+  name: c-27 medium armor plating (enclave issue)
+  description: Enclave reinforced plates for C-27 drones. Adapted from Hellfire PA, made to specifically fit the chassis.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/OuterClothing/Armor/c27_medium_enclave.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/OuterClothing/Armor/c27_medium_enclave.rsi
+
 # === Concrete: Heavy tier (PA-marker) ===
 
 - type: entity
@@ -250,6 +272,17 @@
     sprite: _ft14/Clothing/OuterClothing/Armor/c27_heavy_bos.rsi
   - type: Clothing
     sprite: _ft14/Clothing/OuterClothing/Armor/c27_heavy_bos.rsi
+
+- type: entity
+  parent: BaseC27ArmorHeavy
+  id: ClothingC27ArmorHeavyEnclave
+  name: c-27 heavy armor plating (enclave issue)
+  description: Enclave heavy composite plates for C-27 drones. Reworked Enclave APA Mark I to fit the C-27 drones.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/OuterClothing/Armor/c27_heavy_enclave.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/OuterClothing/Armor/c27_heavy_enclave.rsi
 
 # === Concrete: Combat Set ===
 - type: entity
