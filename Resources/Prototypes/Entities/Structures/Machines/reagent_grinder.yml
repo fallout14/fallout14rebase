@@ -106,12 +106,18 @@
       components:
       - Extractable #same as reagent grinder
     blacklist:
+      components: # FT14 so it doesnt eat what it just made
+      - FT14ReclaimerRefinedOutput
       tags:
       - HighRiskItem #ian meat
     efficiency: 0.9
     reclaimMaterials: false # Materials have ExtractableComponent, which is whitelisted, so we have to avoid infinite recycling loops
     onlyReclaimDrainable: false
     solutionContainerId: solution
+  - type: FT14ReclaimerRefiner # FT14 chops logs into planks & sheets instead of grinding them
+    whitelist:
+      tags:
+      - FT14GrinderChoppable
   - type: Sprite
     sprite: Structures/Machines/industrial_reagent_grinder.rsi
     layers:
