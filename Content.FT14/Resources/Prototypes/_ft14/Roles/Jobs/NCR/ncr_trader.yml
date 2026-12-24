@@ -49,13 +49,14 @@
     id: N14IDNCRPassportTrader
     wallet: N14WalletCash
     pocket1: MisfitsNCRTraderFlatpack
-    pocket2: N14Multitool
+    pocket2: MisfitsNCRBankFlatpack
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
   satchel: N14ClothingBackpackSatchelWastelanderFilled
   duffelbag: N14ClothingBackpackDuffelFilled  # N14TODO: Trader bag
   storage:
     back:
     - N14BoxPlasticFilledWastelander
+    - N14Multitool
 
 - type: playTimeTracker
   id: NCRTrader

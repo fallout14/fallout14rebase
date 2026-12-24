@@ -47,13 +47,14 @@
     id: N14IDLegionaryBadgeTrader
     wallet: N14WalletCash
     pocket1: MisfitsLegionTraderFlatpack
-    pocket2: N14Multitool
+    pocket2: MisfitsLegionBankFlatpack
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
   satchel: N14ClothingBackpackSatchelWastelanderFilled
   duffelbag: N14ClothingBackpackDuffelFilled  # N14TODO: Trader bag
   storage:
     back:
     - N14BoxPlasticFilledWastelander
+    - N14Multitool
 
 
 - type: playTimeTracker

@@ -52,3 +52,57 @@
     - state: icon-default
   - type: StaticPrice
     price: 1500
+
+- type: entity
+  parent: BaseFlatpack
+  id: MisfitsLegionBankFlatpack
+  name: legion ATM flatpack
+  description: turns into a legion ATM upon unpacking. warning - once its placed, theres no moving it.
+  components:
+  - type: Flatpack
+    entity: MisfitsATMLegion
+  - type: Sprite
+    layers:
+    - state: base
+    - state: overlay
+      color: "#d72919"
+      map: ["enum.FlatpackVisualLayers.Overlay"]
+    - state: icon-default
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseFlatpack
+  id: MisfitsNCRBankFlatpack
+  name: NCR ATM flatpack
+  description: turns into an NCR ATM upon unpacking. warning - once its placed, theres no moving it.
+  components:
+  - type: Flatpack
+    entity: MisfitsATMNCR
+  - type: Sprite
+    layers:
+    - state: base
+    - state: overlay
+      color: "#22d719"
+      map: ["enum.FlatpackVisualLayers.Overlay"]
+    - state: icon-default
+  - type: StaticPrice
+    price: 1500
+
+- type: entity
+  parent: BaseFlatpack
+  id: MisfitsWastelandBankFlatpack
+  name: Wasteland ATM flatpack
+  description: turns into a Wasteland ATM upon unpacking. warning - once its placed, theres no moving it.
+  components:
+  - type: Flatpack
+    entity: MisfitsATMWasteland
+  - type: Sprite
+    layers:
+    - state: base
+    - state: overlay
+      color: "#c6eb0f"
+      map: ["enum.FlatpackVisualLayers.Overlay"]
+    - state: icon-default
+  - type: StaticPrice
+    price: 1500
