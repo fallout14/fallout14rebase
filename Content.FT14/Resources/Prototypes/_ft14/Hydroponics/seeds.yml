@@ -18,8 +18,8 @@
     - LimePlants
   - type: Plant
     lifespan: 55
-    maturation: 6
-    production: 6
+    maturation: 5
+    production: 2
     yield: 3
     potency: 10
   - type: PlantHarvest
@@ -55,7 +55,7 @@
   - type: Plant
     lifespan: 75
     maturation: 5
-    production: 5
+    production: 2
     yield: 2
     potency: 10
     growthStages: 3
@@ -88,8 +88,8 @@
     - FoodCoconut
   - type: Plant
     lifespan: 80
-    maturation: 12
-    production: 1
+    maturation: 8
+    production: 3
     yield: 8
     potency: 25
   - type: PlantGrowth
@@ -127,8 +127,8 @@
     - FoodCherryBomb
   - type: Plant
     lifespan: 55
-    maturation: 3
-    production: 3
+    maturation: 4
+    production: 1
     yield: 6
     potency: 10
   - type: PlantHarvest
@@ -159,8 +159,8 @@
     - MisfitsFloraProduceWildKokoa
   - type: Plant
     lifespan: 25
-    maturation: 15
-    production: 1
+    maturation: 8
+    production: 3
     yield: 9
     potency: 20
     growthStages: 5
@@ -192,8 +192,8 @@
     - MisfitsFloraProduceWildZoybeans
   - type: Plant
     lifespan: 30
-    maturation: 20
-    production: 1
+    maturation: 5
+    production: 2
     yield: 3
     potency: 5
     growthStages: 2

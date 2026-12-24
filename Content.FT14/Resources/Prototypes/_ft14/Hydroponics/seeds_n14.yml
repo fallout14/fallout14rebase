@@ -17,8 +17,8 @@
         - N14FloraProduceWildAgave
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 5
       potency: 10
       growthStages: 3
@@ -46,8 +46,8 @@
         - N14FloraProduceWildBananaYucca
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 5
       potency: 10
       growthStages: 4
@@ -75,7 +75,7 @@
         - N14FloraProduceWildBarrelCactusFruit
     - type: Plant
       lifespan: 25
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 5
       potency: 10
@@ -104,7 +104,7 @@
         - N14FloraProduceWildBlackberries
     - type: Plant
       lifespan: 25
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 5
       potency: 10
@@ -133,8 +133,8 @@
         - N14FloraProduceWildBrocFlower
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 5
       potency: 10
       growthStages: 3
@@ -162,8 +162,8 @@
         - N14FloraProduceWildBuffaloGourd
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 5
       potency: 10
       growthStages: 3
@@ -191,7 +191,7 @@
         - N14FloraProduceWildCabbage
     - type: Plant
       lifespan: 25
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 5
       potency: 10
@@ -220,7 +220,7 @@
         - N14FloraProduceWildCarrot
     - type: Plant
       lifespan: 25
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 5
       potency: 10
@@ -249,7 +249,7 @@
         - N14FloraProduceWildCoyoteTobacco
     - type: Plant
       lifespan: 25
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 5
       potency: 10
@@ -278,7 +278,7 @@
         - N14FloraProduceWildCannabis
     - type: Plant
       lifespan: 25
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 5
       potency: 10
@@ -307,8 +307,8 @@
         - N14FloraProduceWildDaturaFlower
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 5
       potency: 10
       growthStages: 3
@@ -336,8 +336,8 @@
         - N14FloraProduceWildGlowpepper
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 5
       potency: 10
       growthStages: 4
@@ -365,8 +365,8 @@
         - N14FloraProduceWildMaize
     - type: Plant
       lifespan: 25
-      maturation: 15
-      production: 1
+      maturation: 4
+      production: 2
       yield: 3
       potency: 20
       growthStages: 3
@@ -403,8 +403,8 @@
         - N14FloraProduceWildMesquitePods
     - type: Plant
       lifespan: 25
-      maturation: 15
-      production: 1
+      maturation: 4
+      production: 2
       yield: 9
       potency: 20
       growthStages: 5
@@ -432,8 +432,8 @@
         - N14FloraProduceWildMutfruit
     - type: Plant
       lifespan: 25
-      maturation: 15
-      production: 1
+      maturation: 4
+      production: 2
       yield: 3
       potency: 20
       growthStages: 4
@@ -461,8 +461,8 @@
         - N14FloraProduceWildNettle
     - type: Plant
       lifespan: 25
-      maturation: 8
-      production: 1
+      maturation: 4
+      production: 2
       yield: 2
       potency: 20
       growthStages: 5
@@ -490,7 +490,7 @@
         - N14FloraProduceWildOnion
     - type: Plant
       lifespan: 30
-      maturation: 15
+      maturation: 5
       production: 1
       yield: 4
       potency: 10
@@ -527,7 +527,7 @@
         - N14FloraProduceWildPinyonNuts
     - type: Plant
       lifespan: 25
-      maturation: 15
+      maturation: 5
       production: 1
       yield: 3
       potency: 20
@@ -560,8 +560,8 @@
         - N14FloraProduceWildPricklyPearFruit
     - type: Plant
       lifespan: 25
-      maturation: 15
-      production: 6
+      maturation: 5
+      production: 2
       yield: 3
       potency: 20
       growthStages: 4
@@ -589,8 +589,8 @@
         - N14FloraProduceWildRazorgrain
     - type: Plant
       lifespan: 25
-      maturation: 6
-      production: 1
+      maturation: 4
+      production: 2
       yield: 4
       potency: 5
       growthStages: 3
@@ -619,8 +619,8 @@
         - N14FloraProduceWildStarlightBerries
     - type: Plant
       lifespan: 30
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 4
       potency: 10
       growthStages: 3
@@ -652,8 +652,8 @@
         - N14FloraProduceWildTarberries
     - type: Plant
       lifespan: 30
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 4
       potency: 10
       growthStages: 3
@@ -681,7 +681,7 @@
         - N14FloraProduceWildTato
     - type: Plant
       lifespan: 30
-      maturation: 20
+      maturation: 4
       production: 1
       yield: 4
       potency: 10
@@ -710,8 +710,8 @@
         - N14FloraProduceWildWhiteHorsenettle
     - type: Plant
       lifespan: 30
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 4
       potency: 10
       growthStages: 3
@@ -739,8 +739,8 @@
         - N14FloraProduceWildXander
     - type: Plant
       lifespan: 30
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 4
       potency: 10
       growthStages: 3
@@ -770,8 +770,8 @@
         - N14WildCaveFungusRadPlants
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 3
       potency: 10
       growthStages: 3
@@ -799,8 +799,8 @@
         - N14FloraProduceWildCaveFungusRad
     - type: Plant
       lifespan: 25
-      maturation: 20
-      production: 1
+      maturation: 5
+      production: 2
       yield: 3
       potency: 10
       growthStages: 3
