@@ -11,7 +11,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 namespace Content.Shared._ft14.Medical.Cryogenics;
 
 /// <summary>
-/// Non-atmos using reagent-driven cryo pod. Occupancy, power, and treatment live on this component;
+/// Non-atmos using reagent-driven cryopod. Occupancy, power, and treatment live on this component
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [AutoGenerateComponentState, AutoGenerateComponentPause]

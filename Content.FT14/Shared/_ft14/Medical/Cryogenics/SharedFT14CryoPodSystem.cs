@@ -144,6 +144,14 @@ public sealed partial class SharedFT14CryoPodSystem : EntitySystem
         if (Terminating(ent))
             return;
 
+        // Newly created client entities apply component state before ComponentInit
+        // Without this, error logs out the wazoo and client side load loops break the game
+        // ApcPowerReceiver HandleState raises this event while BodyContainer is still unset
+        // Appearance and FT14ActiveCryoPod already arrive in the same gamestate
+        // Ghouls be breaking my shit
+        if (_timing.ApplyingState)
+            return;
+
         SetPowered(ent, args.Powered);
     }
 
@@ -246,7 +254,9 @@ public sealed partial class SharedFT14CryoPodSystem : EntitySystem
         return ent.Comp.BodyContainer.ContainedEntity is { Valid: true };
     }
 
+    /// <summary>
     /// Removes the contained patient, if any. gtfo of my pod
+    /// </summary>
     public EntityUid? EjectBody(Entity<FT14CryoPodComponent> ent)
     {
         if (ent.Comp.BodyContainer.ContainedEntity is not { Valid: true } contained)
@@ -282,7 +292,10 @@ public sealed partial class SharedFT14CryoPodSystem : EntitySystem
 
     public void UpdateAppearance(Entity<FT14CryoPodComponent> ent)
     {
-        var occupied = ent.Comp.BodyContainer.ContainedEntity != null;
+        TryAssignBodyContainer(ent);
+
+        // Container state and power events can arrive before ComponentInit assigns BodyContainer
+        var occupied = ent.Comp.BodyContainer?.ContainedEntity != null;
         var powered = HasComp<FT14ActiveCryoPodComponent>(ent);
 
         if (_light.TryGetLight(ent.Owner, out var light))
@@ -290,6 +303,23 @@ public sealed partial class SharedFT14CryoPodSystem : EntitySystem
 
         _appearance.SetData(ent, FT14CryoPodVisuals.Occupied, occupied);
         _appearance.SetData(ent, FT14CryoPodVisuals.Powered, powered);
+    }
+
+    /// <summary>
+    /// Assigns <see cref="FT14CryoPodComponent.BodyContainer"/> if the slot already exists.
+    /// Safe to call before <see cref="ComponentInit"/>, when the prototype container is present
+    /// Client breaks without this when loading in certain use cases
+    /// </summary>
+    private void TryAssignBodyContainer(Entity<FT14CryoPodComponent> ent)
+    {
+        if (ent.Comp.BodyContainer != null)
+            return;
+
+        if (_container.TryGetContainer(ent.Owner, FT14CryoPodComponent.BodyContainerName, out var container)
+            && container is ContainerSlot slot)
+        {
+            ent.Comp.BodyContainer = slot;
+        }
     }
 
     private void RaiseContentsChanged(Entity<FT14CryoPodComponent> ent)
