@@ -6,30 +6,26 @@ using Robust.Client.UserInterface;
 namespace Content.Client._ft14.Medical.Cryogenics;
 
 [UsedImplicitly]
-public sealed class MisfitsCryoPodBoundUserInterface : BoundUserInterface
+public sealed class FT14CryoPodBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     private const string BeakerSlotId = "beaker";
 
-    private MisfitsCryoPodWindow? _window;
-
-    public MisfitsCryoPodBoundUserInterface(EntityUid owner, Enum uiKey) : base(owner, uiKey)
-    {
-    }
+    private FT14CryoPodWindow? _window;
 
     protected override void Open()
     {
         base.Open();
-        _window = this.CreateWindow<MisfitsCryoPodWindow>();
-        _window.OnDeposit += (reagentId, amount) => SendMessage(new MisfitsCryoPodDepositReagentMessage(reagentId, amount));
+        _window = this.CreateWindow<FT14CryoPodWindow>();
+        _window.OnDeposit += (reagentId, amount) => SendMessage(new FT14CryoPodDepositReagentMessage(reagentId, amount));
         _window.OnEject += () => SendMessage(new ItemSlotButtonPressedEvent(BeakerSlotId));
-        _window.OnSetTransferAmount += amount => SendMessage(new MisfitsCryoPodSetTransferAmountMessage(amount));
+        _window.OnSetTransferAmount += amount => SendMessage(new FT14CryoPodSetTransferAmountMessage(amount));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (state is not MisfitsCryoPodBoundUserInterfaceState cryoState)
+        if (state is not FT14CryoPodBoundUserInterfaceState cryoState)
             return;
 
         _window?.UpdateState(cryoState);

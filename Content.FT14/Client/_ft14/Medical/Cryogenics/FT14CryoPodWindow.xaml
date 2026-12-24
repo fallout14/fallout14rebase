@@ -1,34 +1,29 @@
-<controls:FancyWindow x:Class="Content.Client._ft14.Medical.Cryogenics.MisfitsCryoPodWindow" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="https://spacestation14.io"
+<controls:FancyWindow x:Class="Content.Client._ft14.Medical.Cryogenics.FT14CryoPodWindow" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-                      xmlns:cryo="clr-namespace:Content.Client._ft14.Medical.Cryogenics"
                       xmlns:healthui="clr-namespace:Content.Client.HealthAnalyzer.UI"
-                      xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
-                      Title="Cryo Chamber"
+                      Title="{Loc 'ft14-reagent-cryo-pod-window-title'}"
                       Resizable="True"
                       SetSize="1000 720"
                       MinSize="820 560">
     <BoxContainer Orientation="Horizontal" Margin="6" SeparationOverride="6" HorizontalExpand="True" VerticalExpand="True">
 
-        <!-- Left: embedded health analyzer scan (same UI a real scanner shows) -->
-        <!-- #Cythisiax Changed - moved to the shared theme colours -->
         <PanelContainer StyleClasses="ThemeRaised" MinWidth="380" VerticalExpand="True" SizeFlagsStretchRatio="4">
             <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="4" VerticalExpand="True">
                 <BoxContainer Orientation="Horizontal">
-                    <Label Text="HEALTH SCAN" StyleClasses="ThemeHeading" HorizontalExpand="True"/>
+                    <Label Text="{Loc 'ft14-reagent-cryo-pod-window-health-scan'}" StyleClasses="ThemeHeading" HorizontalExpand="True"/>
                     <Label Name="TemperatureLabel" Text="" StyleClasses="LabelSubText"/>
                 </BoxContainer>
                 <healthui:HealthAnalyzerControl Name="HealthPanel" Access="Public" VerticalExpand="True"/>
             </BoxContainer>
         </PanelContainer>
 
-        <!-- Right: chamber + beaker deposit -->
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="6" SizeFlagsStretchRatio="3">
 
             <PanelContainer StyleClasses="ThemeRaised" VerticalExpand="True" SizeFlagsStretchRatio="1">
                 <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
-                    <Label Text="CHAMBER" StyleClasses="ThemeHeading"/>
+                    <Label Text="{Loc 'ft14-reagent-cryo-pod-window-chamber'}" StyleClasses="ThemeHeading"/>
                     <BoxContainer Orientation="Horizontal" Margin="0 4 0 4" VerticalAlignment="Center">
-                        <Label Text="Dosage rate:" Margin="0 0 4 0"/>
+                        <Label Text="{Loc 'ft14-reagent-cryo-pod-window-dosage'}" Margin="0 0 4 0"/>
                         <Button Name="DosageDownButton" Text="-" MinWidth="24"/>
                         <Label Name="DosageLabel" Text="" HorizontalAlignment="Center" MinWidth="70"/>
                         <Button Name="DosageUpButton" Text="+" MinWidth="24"/>
@@ -41,7 +36,7 @@
 
             <PanelContainer StyleClasses="ThemeRaised" VerticalExpand="True" SizeFlagsStretchRatio="1">
                 <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
-                    <Label Text="PATIENT BLOODSTREAM" StyleClasses="ThemeHeading"/>
+                    <Label Text="{Loc 'ft14-reagent-cryo-pod-window-patient'}" StyleClasses="ThemeHeading"/>
                     <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 3 0 0">
                         <BoxContainer Name="PatientReagentContainer" Orientation="Vertical"/>
                     </ScrollContainer>
@@ -51,9 +46,9 @@
             <PanelContainer StyleClasses="ThemeRaised" VerticalExpand="True" SizeFlagsStretchRatio="1">
                 <BoxContainer Orientation="Vertical" Margin="8" VerticalExpand="True">
                     <BoxContainer Orientation="Horizontal">
-                        <Label Text="BEAKER: " StyleClasses="ThemeHeading"/>
-                        <Label Name="BeakerNameLabel" Text="none inserted" HorizontalExpand="True"/>
-                        <Button Name="EjectButton" Text="Eject"/>
+                        <Label Text="{Loc 'ft14-reagent-cryo-pod-window-beaker'}" StyleClasses="ThemeHeading"/>
+                        <Label Name="BeakerNameLabel" Text="{Loc 'ft14-reagent-cryo-pod-window-beaker-none'}" HorizontalExpand="True"/>
+                        <Button Name="EjectButton" Text="{Loc 'ft14-reagent-cryo-pod-window-eject'}"/>
                     </BoxContainer>
                     <BoxContainer Name="AmountRow" Orientation="Horizontal" Margin="0 4 0 4"/>
                     <ScrollContainer HScrollEnabled="False" VerticalExpand="True" Margin="0 3 0 0">
