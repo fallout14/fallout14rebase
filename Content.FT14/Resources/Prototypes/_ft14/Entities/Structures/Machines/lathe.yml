@@ -36,14 +36,14 @@
     - SynthHeart
     - SynthLungs
     - SynthEyes
-# pending-ref:     - SynthLeftLeg
-# pending-ref:     - SynthRightLeg
-# pending-ref:     - SynthLeftFoot
-# pending-ref:     - SynthRightFoot
-# pending-ref:     - SynthLeftArm
-# pending-ref:     - SynthRightArm
-# pending-ref:     - SynthLeftHand
-# pending-ref:     - SynthRightHand
+    - SynthLeftLeg
+    - SynthRightLeg
+    - SynthLeftFoot
+    - SynthRightFoot
+    - SynthLeftArm
+    - SynthRightArm
+    - SynthLeftHand
+    - SynthRightHand
   - type: EmagLatheRecipes
 # pending-ref:     emagStaticRecipes:
     emagStaticPacks: [] # #Cythisiax Fixed - Wizden field is emagStaticPacks (emagStaticRecipes does not exist)
