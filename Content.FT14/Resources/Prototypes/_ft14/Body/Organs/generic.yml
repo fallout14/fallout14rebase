@@ -24,3 +24,51 @@
   id: BioSynthEyes
   name: bio-synthetic eyes
   description: These eyes can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanArmLeft
+  id: BioSynthLeftArm
+  name: bio-synthetic left arm
+  description: This arm can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanHandLeft
+  id: BioSynthLeftHand
+  name: bio-synthetic left hand
+  description: This hand can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanArmRight
+  id: BioSynthRightArm
+  name: bio-synthetic right arm
+  description: This arm can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanHandRight
+  id: BioSynthRightHand
+  name: bio-synthetic right hand
+  description: This hand can be transplanted into any living organism and it will adapt to its recipient.
+  
+- type: entity
+  parent: OrganHumanLegLeft
+  id: BioSynthLeftLeg
+  name: bio-synthetic left leg
+  description: This leg can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanLegRight
+  id: BioSynthRightLeg
+  name: bio-synthetic right leg
+  description: This leg can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanFootLeft
+  id: BioSynthLeftFoot
+  name: bio-synthetic left foot
+  description: This foot can be transplanted into any living organism and it will adapt to its recipient.
+
+- type: entity
+  parent: OrganHumanFootRight
+  id: BioSynthRightFoot
+  name: bio-synthetic right foot
+  description: This foot can be transplanted into any living organism and it will adapt to its recipient.
