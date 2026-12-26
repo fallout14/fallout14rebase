@@ -53,6 +53,10 @@ public abstract partial class SharedMortarSystem : EntitySystem
 
     private static readonly TimeSpan CameraViewTime = TimeSpan.FromSeconds(5);
 
+    /// How long before impact the first shell warning (and travel sound) fires.
+
+    private static readonly TimeSpan FirstWarningLeadTime = TimeSpan.FromSeconds(3);
+
     /// Body drift, in tiles, that counts as walking away from the feed.
 
     private const float CameraViewMoveTolerance = 0.1f;
@@ -289,14 +293,15 @@ public abstract partial class SharedMortarSystem : EntitySystem
             return;
 
         var time = _timing.CurTime;
+        var landAt = time + travelTime + shell.ImpactDelay;
 
         AddComp(shellId,
             new ActiveMortarShellComponent
             {
                 Coordinates = _transform.ToCoordinates(coordinates),
-                WarnAt = time + travelTime,
+                WarnAt = landAt - FirstWarningLeadTime,
                 ImpactWarnAt = time + travelTime + shell.ImpactWarningDelay,
-                LandAt = time + travelTime + shell.ImpactDelay,
+                LandAt = landAt,
             },
             true);
 
