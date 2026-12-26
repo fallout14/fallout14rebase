@@ -4,8 +4,8 @@ meta:
   engineVersion: 299.1.0
   forkId: ""
   forkVersion: ""
-  time: 12/24/2026 02:24:12
-  entityCount: 317299
+  time: 12/26/2026 18:08:41
+  entityCount: 317300
 maps:
 - 1
 grids:
@@ -534946,251 +534946,251 @@ entities:
       markerLayers: []
       loadedMarkers: {}
       entities:
-        -112,144: {}
-        -120,144: {}
-        -112,80: {}
-        -120,80: {}
-        -128,80: {}
-        -128,136: {}
-        -104,144: {}
-        -136,136: {}
-        -104,136: {}
-        -136,80: {}
-        -104,128: {}
-        -144,80: {}
-        -144,136: {}
-        -104,120: {}
-        -128,144: {}
-        -112,88: {}
-        -104,112: {}
-        -112,136: {}
-        -120,88: {}
-        -112,128: {}
-        -152,80: {}
-        -120,136: {}
-        -152,136: {}
-        -128,88: {}
-        -104,104: {}
-        -136,88: {}
-        -160,80: {}
-        -104,96: {}
-        -168,80: {}
-        -112,120: {}
-        -144,88: {}
-        -160,136: {}
-        -136,144: {}
-        -112,112: {}
-        -104,88: {}
-        -104,80: {}
-        -152,88: {}
-        -168,136: {}
-        -112,104: {}
-        -160,88: {}
-        -144,144: {}
-        -152,144: {}
-        -160,144: {}
-        -168,128: {}
-        -120,128: {}
-        -168,144: {}
-        -168,88: {}
-        -112,96: {}
-        -128,128: {}
-        -136,128: {}
-        -128,120: {}
-        -128,112: {}
-        -128,104: {}
-        -136,120: {}
-        -120,120: {}
-        -168,120: {}
-        -144,128: {}
-        -152,128: {}
-        -144,120: {}
-        -128,96: {}
-        -160,128: {}
-        -136,112: {}
-        -144,112: {}
-        -136,104: {}
-        -136,96: {}
-        -120,112: {}
-        -144,104: {}
-        -144,96: {}
-        -152,120: {}
-        -120,104: {}
-        -120,96: {}
-        -168,112: {}
-        -160,120: {}
-        -168,104: {}
-        -168,96: {}
-        -152,112: {}
-        -160,112: {}
-        -152,104: {}
-        -160,104: {}
-        -152,96: {}
-        -160,96: {}
+        208,-40: {}
+        232,-80: {}
+        224,-80: {}
+        216,-40: {}
+        232,-88: {}
+        216,-48: {}
+        224,-88: {}
+        200,-40: {}
+        200,-48: {}
+        240,-56: {}
+        248,-104: {}
+        200,-56: {}
+        200,-64: {}
+        248,-96: {}
+        216,-56: {}
+        240,-96: {}
+        240,-104: {}
+        240,-64: {}
+        240,-72: {}
+        184,-40: {}
+        200,-72: {}
+        232,-56: {}
+        232,-96: {}
+        200,-80: {}
+        232,-104: {}
+        200,-88: {}
+        224,-104: {}
+        248,-56: {}
+        216,-104: {}
+        248,-64: {}
+        224,-96: {}
+        208,-104: {}
+        240,-80: {}
+        184,-48: {}
+        216,-96: {}
+        248,-72: {}
+        184,-56: {}
+        248,-80: {}
+        240,-88: {}
+        208,-96: {}
+        248,-88: {}
+        200,-104: {}
+        208,-48: {}
+        184,-64: {}
+        224,-56: {}
+        232,-72: {}
+        224,-72: {}
+        232,-64: {}
+        200,-96: {}
+        224,-64: {}
+        184,-72: {}
+        248,-48: {}
+        192,-40: {}
+        240,-48: {}
+        208,-56: {}
+        192,-48: {}
+        184,-80: {}
+        192,-56: {}
+        184,-88: {}
+        216,-64: {}
+        192,-64: {}
+        248,-40: {}
+        240,-40: {}
+        192,-96: {}
+        208,-64: {}
+        192,-104: {}
+        232,-48: {}
+        208,-72: {}
+        232,-40: {}
+        216,-72: {}
+        224,-48: {}
+        184,-96: {}
+        192,-72: {}
+        216,-80: {}
+        192,-80: {}
+        208,-80: {}
+        224,-40: {}
+        216,-88: {}
+        192,-88: {}
+        208,-88: {}
+        184,-104: {}
       decals:
-        -112,144: {}
-        -120,144: {}
-        -112,80: {}
-        -120,80: {}
-        -128,80: {}
-        -128,136: {}
-        -104,144: {}
-        -136,136: {}
-        -104,136: {}
-        -136,80: {}
-        -104,128: {}
-        -144,80: {}
-        -144,136: {}
-        -104,120: {}
-        -128,144: {}
-        -112,88: {}
-        -104,112: {}
-        -112,136: {}
-        -120,88: {}
-        -112,128: {}
-        -152,80: {}
-        -120,136: {}
-        -152,136: {}
-        -128,88: {}
-        -104,104: {}
-        -136,88: {}
-        -160,80: {}
-        -104,96: {}
-        -168,80: {}
-        -112,120: {}
-        -144,88: {}
-        -160,136: {}
-        -136,144: {}
-        -112,112: {}
-        -104,88: {}
-        -104,80: {}
-        -152,88: {}
-        -168,136: {}
-        -112,104: {}
-        -160,88: {}
-        -144,144: {}
-        -152,144: {}
-        -160,144: {}
-        -168,128: {}
-        -120,128: {}
-        -168,144: {}
-        -168,88: {}
-        -112,96: {}
-        -128,128: {}
-        -136,128: {}
-        -128,120: {}
-        -128,112: {}
-        -128,104: {}
-        -136,120: {}
-        -120,120: {}
-        -168,120: {}
-        -144,128: {}
-        -152,128: {}
-        -144,120: {}
-        -128,96: {}
-        -160,128: {}
-        -136,112: {}
-        -144,112: {}
-        -136,104: {}
-        -136,96: {}
-        -120,112: {}
-        -144,104: {}
-        -144,96: {}
-        -152,120: {}
-        -120,104: {}
-        -120,96: {}
-        -168,112: {}
-        -160,120: {}
-        -168,104: {}
-        -168,96: {}
-        -152,112: {}
-        -160,112: {}
-        -152,104: {}
-        -160,104: {}
-        -152,96: {}
-        -160,96: {}
+        208,-40: {}
+        232,-80: {}
+        224,-80: {}
+        216,-40: {}
+        232,-88: {}
+        216,-48: {}
+        224,-88: {}
+        200,-40: {}
+        200,-48: {}
+        240,-56: {}
+        248,-104: {}
+        200,-56: {}
+        200,-64: {}
+        248,-96: {}
+        216,-56: {}
+        240,-96: {}
+        240,-104: {}
+        240,-64: {}
+        240,-72: {}
+        184,-40: {}
+        200,-72: {}
+        232,-56: {}
+        232,-96: {}
+        200,-80: {}
+        232,-104: {}
+        200,-88: {}
+        224,-104: {}
+        248,-56: {}
+        216,-104: {}
+        248,-64: {}
+        224,-96: {}
+        208,-104: {}
+        240,-80: {}
+        184,-48: {}
+        216,-96: {}
+        248,-72: {}
+        184,-56: {}
+        248,-80: {}
+        240,-88: {}
+        208,-96: {}
+        248,-88: {}
+        200,-104: {}
+        208,-48: {}
+        184,-64: {}
+        224,-56: {}
+        232,-72: {}
+        224,-72: {}
+        232,-64: {}
+        200,-96: {}
+        224,-64: {}
+        184,-72: {}
+        248,-48: {}
+        192,-40: {}
+        240,-48: {}
+        208,-56: {}
+        192,-48: {}
+        184,-80: {}
+        192,-56: {}
+        184,-88: {}
+        216,-64: {}
+        192,-64: {}
+        248,-40: {}
+        240,-40: {}
+        192,-96: {}
+        208,-64: {}
+        192,-104: {}
+        232,-48: {}
+        208,-72: {}
+        232,-40: {}
+        216,-72: {}
+        224,-48: {}
+        184,-96: {}
+        192,-72: {}
+        216,-80: {}
+        192,-80: {}
+        208,-80: {}
+        224,-40: {}
+        216,-88: {}
+        192,-88: {}
+        208,-88: {}
+        184,-104: {}
       loadedChunks:
-      - -112,144
-      - -120,144
-      - -112,80
-      - -120,80
-      - -128,80
-      - -128,136
-      - -104,144
-      - -136,136
-      - -104,136
-      - -136,80
-      - -104,128
-      - -144,80
-      - -144,136
-      - -104,120
-      - -128,144
-      - -112,88
-      - -104,112
-      - -112,136
-      - -120,88
-      - -112,128
-      - -152,80
-      - -120,136
-      - -152,136
-      - -128,88
-      - -104,104
-      - -136,88
-      - -160,80
-      - -104,96
-      - -168,80
-      - -112,120
-      - -144,88
-      - -160,136
-      - -136,144
-      - -112,112
-      - -104,88
-      - -104,80
-      - -152,88
-      - -168,136
-      - -112,104
-      - -160,88
-      - -144,144
-      - -152,144
-      - -160,144
-      - -168,128
-      - -120,128
-      - -168,144
-      - -168,88
-      - -112,96
-      - -128,128
-      - -136,128
-      - -128,120
-      - -128,112
-      - -128,104
-      - -136,120
-      - -120,120
-      - -168,120
-      - -144,128
-      - -152,128
-      - -144,120
-      - -128,96
-      - -160,128
-      - -136,112
-      - -144,112
-      - -136,104
-      - -136,96
-      - -120,112
-      - -144,104
-      - -144,96
-      - -152,120
-      - -120,104
-      - -120,96
-      - -168,112
-      - -160,120
-      - -168,104
-      - -168,96
-      - -152,112
-      - -160,112
-      - -152,104
-      - -160,104
-      - -152,96
-      - -160,96
+      - 208,-40
+      - 232,-80
+      - 224,-80
+      - 216,-40
+      - 232,-88
+      - 216,-48
+      - 224,-88
+      - 200,-40
+      - 200,-48
+      - 240,-56
+      - 248,-104
+      - 200,-56
+      - 200,-64
+      - 248,-96
+      - 216,-56
+      - 240,-96
+      - 240,-104
+      - 240,-64
+      - 240,-72
+      - 184,-40
+      - 200,-72
+      - 232,-56
+      - 232,-96
+      - 200,-80
+      - 232,-104
+      - 200,-88
+      - 224,-104
+      - 248,-56
+      - 216,-104
+      - 248,-64
+      - 224,-96
+      - 208,-104
+      - 240,-80
+      - 184,-48
+      - 216,-96
+      - 248,-72
+      - 184,-56
+      - 248,-80
+      - 240,-88
+      - 208,-96
+      - 248,-88
+      - 200,-104
+      - 208,-48
+      - 184,-64
+      - 224,-56
+      - 232,-72
+      - 224,-72
+      - 232,-64
+      - 200,-96
+      - 224,-64
+      - 184,-72
+      - 248,-48
+      - 192,-40
+      - 240,-48
+      - 208,-56
+      - 192,-48
+      - 184,-80
+      - 192,-56
+      - 184,-88
+      - 216,-64
+      - 192,-64
+      - 248,-40
+      - 240,-40
+      - 192,-96
+      - 208,-64
+      - 192,-104
+      - 232,-48
+      - 208,-72
+      - 232,-40
+      - 216,-72
+      - 224,-48
+      - 184,-96
+      - 192,-72
+      - 216,-80
+      - 192,-80
+      - 208,-80
+      - 224,-40
+      - 216,-88
+      - 192,-88
+      - 208,-88
+      - 184,-104
       layers:
       - !type:BiomeTileLayer
         tile: FloorWasteland
@@ -1736733,7 +1736733,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3794301.2
+      secondsUntilStateChange: -3794478.8
 - proto: N14DoorBunkerGlass
   entities:
   - uid: 97723
@@ -1736906,7 +1736906,7 @@ entities:
         DoorStatus: True
     - type: Door
       state: Opening
-      secondsUntilStateChange: -782554.94
+      secondsUntilStateChange: -782732.4
 - proto: N14DoorBunkerGlassLockedBoSCommander
   entities:
   - uid: 97733
@@ -1738213,7 +1738213,7 @@ entities:
       pos: -67.5,-134.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3957037
+      secondsUntilStateChange: -3957214.5
 - proto: N14DoorGlassStoreBroken
   entities:
   - uid: 97864
@@ -1738408,7 +1738408,7 @@ entities:
       pos: -77.5,0.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3453765.8
+      secondsUntilStateChange: -3453943.2
 - proto: N14DoorMakeshift
   entities:
   - uid: 97891
@@ -1738613,7 +1738613,7 @@ entities:
       pos: -127.5,-131.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -848210.7
+      secondsUntilStateChange: -848388.1
 - proto: N14DoorMetalBar
   entities:
   - uid: 97917
@@ -1739590,7 +1739590,7 @@ entities:
       pos: 87.5,83.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -1587911
+      secondsUntilStateChange: -1588088.4
 - proto: N14DoorMetalRedSlanted
   entities:
   - uid: 17229
@@ -1739937,7 +1739937,7 @@ entities:
       pos: 358.5,-189.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -1215994.8
+      secondsUntilStateChange: -1216172.1
 - proto: N14DoorMetalSecureBrotherhood
   entities:
   - uid: 98113
@@ -1740002,7 +1740002,7 @@ entities:
       canCollide: False
     - type: Door
       state: Denying
-      secondsUntilStateChange: -267478.4
+      secondsUntilStateChange: -267655.8
     - type: Occluder
       enabled: False
 - proto: N14DoorMetalSecureLockedRedLegionCenturion
@@ -1740308,7 +1740308,7 @@ entities:
       pos: 154.5,-251.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -4239143
+      secondsUntilStateChange: -4239320.5
   - uid: 317812
     components:
     - type: Transform
@@ -1740316,7 +1740316,7 @@ entities:
       pos: 78.5,-64.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3843057
+      secondsUntilStateChange: -3843234.5
 - proto: N14DoorSecretRuin
   entities:
   - uid: 98151
@@ -1740709,7 +1740709,7 @@ entities:
       pos: 50.5,-72.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -4853403
+      secondsUntilStateChange: -4853580.5
 - proto: N14DoorSpikedGate
   entities:
   - uid: 98211
@@ -1741024,7 +1741024,7 @@ entities:
       pos: 199.5,79.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -5855267
+      secondsUntilStateChange: -5855444.5
 - proto: N14DoorTentflap
   entities:
   - uid: 317649
@@ -1741035,7 +1741035,7 @@ entities:
       pos: 95.5,-58.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3840457.8
+      secondsUntilStateChange: -3840635.2
 - proto: N14DoorTentLeatherflap
   entities:
   - uid: 37367
@@ -1741311,7 +1741311,7 @@ entities:
       pos: -64.5,-72.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -4429858
+      secondsUntilStateChange: -4430035.5
   - uid: 317199
     components:
     - type: Transform
@@ -1741320,7 +1741320,7 @@ entities:
       pos: 266.5,43.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -4754762
+      secondsUntilStateChange: -4754939.5
   - uid: 318033
     components:
     - type: Transform
@@ -1741328,7 +1741328,7 @@ entities:
       pos: -62.5,-74.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -4429791.5
+      secondsUntilStateChange: -4429969
 - proto: N14DoorVaultControls
   entities:
   - uid: 98281
@@ -1741890,7 +1741890,7 @@ entities:
       pos: -67.5,-5.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3517106.2
+      secondsUntilStateChange: -3517283.8
 - proto: N14DoorWoodRoomDamaged
   entities:
   - uid: 98351
@@ -1742104,7 +1742104,7 @@ entities:
       pos: -118.5,-258.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -1315602.9
+      secondsUntilStateChange: -1315780.2
 - proto: N14DoorWoodSecureLockedBartender
   entities:
   - uid: 98363
@@ -1742606,7 +1742606,7 @@ entities:
       pos: -114.5,-197.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -239875.67
+      secondsUntilStateChange: -240053.08
       canPry: False
   - uid: 318285
     components:
@@ -1742615,7 +1742615,7 @@ entities:
       pos: -123.5,-247.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -216926.56
+      secondsUntilStateChange: -217103.97
 - proto: N14DoorWoodSecureLockedNCRMedic
   entities:
   - uid: 54348
@@ -1743388,7 +1743388,7 @@ entities:
       pos: 32.5,-58.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -5853917
+      secondsUntilStateChange: -5854094.5
   - uid: 317563
     components:
     - type: Transform
@@ -1743396,7 +1743396,7 @@ entities:
       pos: 139.5,-60.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3947476.2
+      secondsUntilStateChange: -3947653.8
 - proto: N14DoorWoodSlantedLockedBrass
   entities:
   - uid: 98501
@@ -1743543,7 +1743543,7 @@ entities:
       pos: -187.5,-240.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -1036792.5
+      secondsUntilStateChange: -1036969.94
 - proto: N14DoorWoodSlantedLockedSheriff
   entities:
   - uid: 98512
@@ -1935745,7 +1935745,7 @@ entities:
       pos: 163.5,-67.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3929270.8
+      secondsUntilStateChange: -3929448.2
   - uid: 317246
     components:
     - type: Transform
@@ -1935753,7 +1935753,7 @@ entities:
       pos: 163.5,-65.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3929269
+      secondsUntilStateChange: -3929446.5
   - uid: 318208
     components:
     - type: Transform
@@ -1935761,7 +1935761,7 @@ entities:
       pos: 163.5,-66.5
     - type: Door
       state: Opening
-      secondsUntilStateChange: -3929270.2
+      secondsUntilStateChange: -3929447.8
 - proto: N14JunkCurtainOpen
   entities:
   - uid: 11682
@@ -1937178,7 +1937178,7 @@ entities:
       pos: -327.5,-248.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -1120677.5
+      secondsUntilStateChange: -1120854.9
   - uid: 317405
     components:
     - type: Transform
@@ -1937186,7 +1937186,7 @@ entities:
       pos: -327.5,-250.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -1120674.5
+      secondsUntilStateChange: -1120851.9
   - uid: 317409
     components:
     - type: Transform
@@ -1937195,7 +1937195,7 @@ entities:
       pos: -37.5,-186.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -1996283.4
+      secondsUntilStateChange: -1996460.8
   - uid: 317465
     components:
     - type: Transform
@@ -1937203,7 +1937203,7 @@ entities:
       pos: -165.5,14.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -4258940
+      secondsUntilStateChange: -4259117.5
   - uid: 317657
     components:
     - type: Transform
@@ -1937212,7 +1937212,7 @@ entities:
       pos: 282.5,143.5
     - type: Door
       state: Closing
-      secondsUntilStateChange: -4413611
+      secondsUntilStateChange: -4413788.5
 - proto: N14JunkDresser
   entities:
   - uid: 73494
@@ -2369225,6 +2369225,12 @@ entities:
     - type: Transform
       parent: 1
       pos: -183.5,-129.5
+  - uid: 134517
+    components:
+    - type: Transform
+      parent: 1
+      rot: 1.5707963267948966 rad
+      pos: 225.5,-53.5
   - uid: 142171
     components:
     - type: Transform
