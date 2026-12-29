@@ -18,3 +18,13 @@
       visible: false
   - type: InstantAction
     event: !type:SpecialMedicalHudToggleActionEvent
+
+- type: entity
+  id: N14ThermalAwarenessAction
+  parent: ToggleThermalVision
+  name: Thermal Awareness
+  description: Briefly activate thermal vision.
+  components:
+  - type: Action
+    useDelay: 300
+  - type: InstantAction
