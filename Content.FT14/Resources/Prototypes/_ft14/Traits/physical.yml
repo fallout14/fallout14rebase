@@ -189,12 +189,46 @@
     inverted: true
     stat: Endurance
     min: 5
-  specials:
+  - !type:CharacterJobRequirement
+    inverted: true
+    jobs:
+    # Brotherhood of Steel
+    - BoSWestElderCommander
+    - BoSMidPaladinCommander
+    - BoSHeadKnight
+    - BoSWestScribe
+    - BoSArchivist
+    # NCR Command
+    - NCRCommander
+    - NCRDoctor
+    - NCRLTCol
+    - NCRExecutiveOfficer
+    - NCRPlatoonLeader
+    - NCRRO
+    # NCR Rangers
+    - NCRChiefRanger
+    - NCRDagger
+    # NCR Military Police
+    - NCRProvost
+    - NCRMilitaryPoliceCaptain
+    # OSI
+    - OSIChiefScientist
+    # Caesar's Legion
+    - CaesarLegionLegate
+    - CaesarLegionPraetorian
+    - CaesarLegionCenturion
+    - CaesarLegionSpeculatore
+    - CaesarLegionOptio
+    - CaesarLegionPriestessOfMars
+    # Enclave
+    - EnclaveCommander
+  special:
   - !type:AddComponentSpecial
     components:
     - type: Unrevivable
       analyzable: true
-      cloneable: false
+      clonable: false
+    - type: Unclonable
 
 - type: trait
   id: F14BlastResistant
@@ -216,7 +250,7 @@
 
 - type: trait
   id: F14ElectricallyInsulated
-  name: trait-name-N14ElectricallyInsulated
+  name: trait-name-F14ElectricallyInsulated
   description: trait-description-F14ElectricallyInsulated
   cost: -3
   category: Physical
@@ -226,23 +260,23 @@
     - type: Insulated
     removeExisting: false
 
-- type: trait
-  id: F14ThermalAwareness
-  name: trait-name-N14ThermalAwareness
-  description: trait-description-F14ThermalAwareness
-  cost: -8
-  category: Physical
-  requirements:
-  - !type:CharacterSpecialRequirement
-    stat: Perception
-    min: 8
-  specials:
-  - !type:AddComponentSpecial
-    components:
-    - type: ThermalVision
-      pulseTime: 1
-      toggleAction: F14ThermalAwarenessAction
-    removeExisting: false
+#- type: trait
+# id: F14ThermalAwareness
+# name: trait-name-F14ThermalAwareness
+# description: trait-description-F14ThermalAwareness
+# cost: -8
+# category: Physical
+# requirements:
+# - !type:CharacterSpecialRequirement
+#   stat: Perception
+#   min: 8
+# specials:
+# - !type:AddComponentSpecial
+#   components:
+#   - type: ThermalVision
+#     pulseTime: 2.5
+#     toggleAction: F14ThermalAwarenessAction
+#   removeExisting: false
 
 - type: trait
   id: F14NightOwl
