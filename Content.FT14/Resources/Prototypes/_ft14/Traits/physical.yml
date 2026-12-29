@@ -278,21 +278,21 @@
 #     toggleAction: F14ThermalAwarenessAction
 #   removeExisting: false
 
-- type: trait
-  id: F14NightOwl
-  name: trait-name-F14NightOwl
-  description: trait-description-F14NightOwl
-  cost: -5
-  category: Physical
-  requirements:
-  - !type:CharacterSpecialRequirement
-    stat: Perception
-    min: 7
-  specials:
-  - !type:AddComponentSpecial
-    components:
-    - type: SwitchableNightVision
-    removeExisting: false
+#- type: trait
+# id: F14NightOwl
+# name: trait-name-F14NightOwl
+# description: trait-description-F14NightOwl
+# cost: -5
+# category: Physical
+# requirements:
+# - !type:CharacterSpecialRequirement
+#   stat: Perception
+#   min: 7
+# specials:
+# - !type:AddComponentSpecial
+#   components:
+#   - type: SwitchableNightVision
+#   removeExisting: false
 
 - type: trait
   id: F14TemperatureRegulated
