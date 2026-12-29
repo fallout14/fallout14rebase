@@ -15,7 +15,7 @@ public sealed class TraitBudgetCVars : CVars
 {
     /// <summary>How many non-pet traits a character can have at most.</summary>
     public static readonly CVarDef<int> TraitsMax =
-        CVarDef.Create("game.traits_max", 14, CVar.REPLICATED);
+        CVarDef.Create("game.traits_max", 18, CVar.REPLICATED);
 
     /// <summary>Perk points a character starts with.</summary>
     public static readonly CVarDef<int> TraitsDefaultPoints =

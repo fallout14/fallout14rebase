@@ -174,7 +174,7 @@ trait-name-N14RadioAnnouncerAccent = Radio Announcer
 trait-description-N14RadioAnnouncerAccent =
     You've got a voice made for radio, and you know it. Every sentence sounds like it's going out live to the whole wasteland, folks.
 
-trait-name-N14LegionLatinAccent = Legion Latin
+trait-name-N14LegionLatinAccent = Legion Accent
 trait-description-N14LegionLatinAccent =
     True to Caesar! Your speech is peppered with the Legion's classical Latin. Ave, amice.
 

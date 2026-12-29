@@ -26,12 +26,6 @@
 
   category: Physical
   requirements:
-    - !type:CharacterJobRequirement
-      inverted: true
-      jobs:
-        - FollowerHead
-        - FollowerDoctor
-        - FollowerVolunteer
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
@@ -129,15 +123,8 @@
   name: trait-name-N14Blitz
   description: trait-description-N14Blitz
   cost: -2
-
   category: Physical
   requirements:
-    - !type:CharacterJobRequirement
-      inverted: true
-      jobs:
-        - FollowerHead
-        - FollowerDoctor
-        - FollowerVolunteer
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
@@ -244,12 +231,6 @@
 
   category: Physical
   requirements:
-    - !type:CharacterJobRequirement
-      inverted: true
-      jobs:
-        - FollowerHead
-        - FollowerDoctor
-        - FollowerVolunteer
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
@@ -346,15 +327,7 @@
 
       removeExisting: false
   cost: -6
-
   category: Physical
-  requirements:
-    - !type:CharacterJobRequirement
-      inverted: true
-      jobs:
-        - FollowerHead
-        - FollowerDoctor
-        - FollowerVolunteer
 
 - type: trait
   id: N14SittingDuck  # #Cythisiax Edited - charlayer.py: EE trait converted to Wizden trait format
@@ -367,16 +340,15 @@
           sprintModifier: 0.9
           walkModifier: 0.9
           requiredTriggeredSpeedModifier: 0.9
-
       removeExisting: false
   cost: 4
-
   category: Physical
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
         - N14MovingAsset
+        - F14OldKneeInjury
 
 - type: trait
   id: N14MovingAsset  # #Cythisiax Edited - charlayer.py: EE trait converted to Wizden trait format
@@ -389,16 +361,18 @@
           sprintModifier: 1.05
           walkModifier: 1.05
           requiredTriggeredSpeedModifier: 1.05
-
       removeExisting: false
   cost: -2
-
   category: Physical
   requirements:
     - !type:CharacterTraitRequirement
       inverted: true
       traits:
         - N14SittingDuck
+        - F14OldKneeInjury
+    - !type:CharacterSpecialRequirement
+      stat: Agility
+      min: 6
 
 - type: trait
   id: N14StiffJoints  # #Cythisiax Edited - charlayer.py: EE trait converted to Wizden trait format
@@ -454,15 +428,11 @@
 
       removeExisting: false
   cost: -3
-
   category: Physical
   requirements:
     - !type:CharacterJobRequirement
       inverted: true
       jobs:
-        - FollowerHead
-        - FollowerDoctor
-        - FollowerVolunteer
         - CaesarLegionSlave
         - NCRPrisoner
 

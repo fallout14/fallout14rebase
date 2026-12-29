@@ -52,3 +52,227 @@
   - !type:CharacterSpecialRequirement
     stat: Strength
     min: 8
+
+- type: trait
+  id: F14BadCirculation
+  name: trait-name-F14BadCirculation
+  description: trait-description-F14BadCirculation
+  cost: 2
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: F14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - F14TraitStatusEffectBadCirculation
+
+- type: trait
+  id: F14HeatIntolerance
+  name: trait-name-F14HeatIntolerance
+  description: trait-description-F14HeatIntolerance
+  cost: 3
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: F14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - F14TraitStatusEffectHeatIntolerance
+
+- type: trait
+  id: F14PaperSkin
+  name: trait-name-F14PaperSkin
+  description: trait-description-F14PaperSkin
+  cost: 6
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: F14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - F14TraitStatusEffectPaperSkin
+
+- type: trait
+  id: F14PoorClotting
+  name: trait-name-F14PoorClotting
+  description: trait-description-F14PoorClotting
+  cost: 3
+  category: Physical
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - F14TraitStatusEffectPoorClotting
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - F14ImpairedHematopoiesis
+
+- type: trait
+  id: F14ImpairedHematopoiesis
+  name: trait-name-F14ImpairedHematopoiesis
+  description: trait-description-F14ImpairedHematopoiesis
+  cost: 4
+  category: Physical
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Bloodstream
+      bloodlossDamage:
+        types:
+          Bloodloss: 0.5
+      bloodlossHealDamage:
+        types:
+          Bloodloss: -0.25
+      bloodRefreshAmount: 0
+    removeExisting: false
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - F14PoorClotting
+
+- type: trait
+  id: F14WeakImmuneSystem
+  name: trait-name-F14WeakImmuneSystem
+  description: trait-description-F14WeakImmuneSystem
+  cost: 3
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: F14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - F14TraitStatusEffectWeakImmuneSystem
+
+- type: trait
+  id: F14OldKneeInjury
+  name: trait-name-F14OldKneeInjury
+  description: trait-description-F14OldKneeInjury
+  cost: 5
+  category: Physical
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - N14SittingDuck
+    - N14MovingAsset
+  - !type:CharacterSpecialRequirement
+    inverted: true
+    stat: Agility
+    min: 6
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: TraitSpeedModifier
+      walkModifier: 0.65
+      sprintModifier: 0.65
+      requiredTriggeredSpeedModifier: 0.65
+    removeExisting: false
+
+- type: trait
+  id: F14Unrevivable
+  name: trait-name-F14Unrevivable
+  description: trait-description-F14Unrevivable
+  cost: 0
+  category: Physical
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - N14LifeGiver
+  - !type:CharacterSpecialRequirement
+    inverted: true
+    stat: Endurance
+    min: 5
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Unrevivable
+      analyzable: true
+      cloneable: false
+
+- type: trait
+  id: F14BlastResistant
+  name: trait-name-F14BlastResistant
+  description: trait-description-F14BlastResistant
+  cost: -4
+  category: Physical
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Endurance
+    min: 7
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: ExplosionResistance
+      damageCoefficient: 0.8
+      worn: false
+    removeExisting: false
+
+- type: trait
+  id: F14ElectricallyInsulated
+  name: trait-name-N14ElectricallyInsulated
+  description: trait-description-F14ElectricallyInsulated
+  cost: -3
+  category: Physical
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Insulated
+    removeExisting: false
+
+- type: trait
+  id: F14ThermalAwareness
+  name: trait-name-N14ThermalAwareness
+  description: trait-description-F14ThermalAwareness
+  cost: -8
+  category: Physical
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Perception
+    min: 8
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: ThermalVision
+      pulseTime: 1
+      toggleAction: F14ThermalAwarenessAction
+    removeExisting: false
+
+- type: trait
+  id: F14NightOwl
+  name: trait-name-F14NightOwl
+  description: trait-description-F14NightOwl
+  cost: -5
+  category: Physical
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Perception
+    min: 7
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: SwitchableNightVision
+    removeExisting: false
+
+- type: trait
+  id: F14TemperatureRegulated
+  name: trait-name-F14TemperatureRegulated
+  description: trait-description-F14TemperatureRegulated
+  cost: -3
+  category: Physical
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Endurance
+    min: 6
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: TemperatureProtection
+      coefficient: 0.8
+    removeExisting: false
