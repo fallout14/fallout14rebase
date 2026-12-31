@@ -1,4 +1,6 @@
 // #Cythisiax Added - live fork aggro: packmates join in, hits with no origin get blamed, recent attackers are preferred
+using System.Linq; // #Astra Added
+using Content.Server._ft14.NPC; // #Astra Added - pack assist settings and the attacker memory
 using Content.Server.NPC.Components;
 using Content.Server.NPC.HTN;
 using Content.Shared._ft14.PowerArmor.Frame;
@@ -6,6 +8,8 @@ using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
+using Robust.Shared.Configuration; // #Astra Added
+using Robust.Shared.Player; // #Astra Added
 
 namespace Content.Server.NPC.Components
 {
@@ -41,10 +45,19 @@ namespace Content.Server.NPC.Systems
         [Dependency] private HTNSystem _htn = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
         [Dependency] private PowerArmorTargetSystem _powerArmor = default!;
+        // #Astra Added - pack assist looks up the mob's own faction itself
+        [Dependency] private IConfigurationManager _config = default!;
+        [Dependency] private AwarenessNPCSystem _awareness = default!;
+        [Dependency] private EntityLookupSystem _lookup = default!;
+        [Dependency] private MobStateSystem _mobState = default!;
 
         private const float NoOriginBlameRange = 7f;
         private const float NoOriginMinDamage = 2f;
-        private const float DefaultAssistRange = 14f;
+        // #Astra Removed - DefaultAssistRange, the range is the npc.assist_range setting now (AwarenessCVars)
+
+        // #Astra Added - reused by ProvokeNearbyFriendlies
+        private readonly HashSet<Entity<NpcFactionMemberComponent>> _assistNearby = new();
+        private readonly List<(EntityUid Uid, float Distance)> _assistResponders = new();
 
         public bool IsRecentAttacker(EntityUid npc, EntityUid target)
         {
@@ -97,23 +110,76 @@ namespace Content.Server.NPC.Systems
             return best;
         }
 
+        // #Astra Edited - packmates really join in now. This used GetNearbyFriendlies, which only finds mobs of
+        // factions listed as friendly, and no faction lists itself, so a raider never called another raider.
+        // Now it is the nearest few living AI mobs of the victim's own or friendly factions. Each is woken, told
+        // where the attacker is, and made hostile to it if it can retaliate.
+        // The range was the victim's AggroVisionRadius, it is one setting for every mob now.
         private void ProvokeNearbyFriendlies(EntityUid victim, EntityUid attacker)
         {
             if (!TryComp<NpcFactionMemberComponent>(victim, out var faction))
                 return;
 
-            var range = DefaultAssistRange;
+            var range = _config.GetCVar(AwarenessCVars.AssistRange);
+            var max = _config.GetCVar(AwarenessCVars.AssistMaxResponders);
 
-            if (TryComp<HTNComponent>(victim, out var htn) &&
-                htn.Blackboard.GetValueOrDefault<float>("AggroVisionRadius", EntityManager) is var aggro and > 0f)
+            if (range <= 0f || max <= 0)
+                return;
+
+            var xform = Transform(victim);
+
+            if (xform.MapID == Robust.Shared.Map.MapId.Nullspace)
+                return;
+
+            attacker = _powerArmor.Occupant(attacker);
+
+            var center = _transform.GetMapCoordinates(victim, xform);
+            _assistNearby.Clear();
+            _lookup.GetEntitiesInRange(center, range, _assistNearby);
+            _assistResponders.Clear();
+
+            foreach (var other in _assistNearby)
             {
-                range = aggro;
+                if (other.Owner == victim || other.Owner == attacker)
+                    continue;
+
+                if (!HasComp<HTNComponent>(other.Owner) || HasComp<ActorComponent>(other.Owner))
+                    continue;
+
+                if (!_npcFaction.IsEntityFriendly((victim, faction), (other.Owner, other.Comp)) || !_mobState.IsAlive(other.Owner))
+                    continue;
+
+                // #Astra Added - only mobs that can do something about it take up a place among the responders
+                if (!_awareness.IsAware(other.Owner) && !HasComp<NPCRetaliationComponent>(other.Owner))
+                    continue;
+
+                var distance = (_transform.GetWorldPosition(other.Owner) - center.Position).LengthSquared();
+                _assistResponders.Add((other.Owner, distance));
             }
 
-            foreach (var friendly in _npcFaction.GetNearbyFriendlies((victim, faction), range))
+            _assistResponders.Sort(static (a, b) => a.Distance.CompareTo(b.Distance));
+
+            for (var i = 0; i < _assistResponders.Count && i < max; i++)
             {
-                if (TryComp<NPCRetaliationComponent>(friendly, out var retaliation))
-                    TryRetaliate((friendly, retaliation), attacker);
+                var friendly = _assistResponders[i].Uid;
+
+                _awareness.NoteAttacker(friendly, attacker);
+
+                if (!TryComp<NPCRetaliationComponent>(friendly, out var retaliation))
+                    continue;
+
+                // #Astra Added - already after this attacker: keep the grudge fresh and leave its plan alone.
+                // TryRetaliate asks for a new plan every time, and this runs for every hit on every packmate.
+                if (_npcFaction.GetHostiles(friendly).Contains(attacker))
+                {
+                    if (retaliation.AttackMemoryLength is { } memoryLength)
+                        retaliation.AttackMemories[attacker] = _timing.CurTime + memoryLength;
+
+                    retaliation.LastAttacker = attacker;
+                    continue;
+                }
+
+                TryRetaliate((friendly, retaliation), attacker);
             }
         }
     }

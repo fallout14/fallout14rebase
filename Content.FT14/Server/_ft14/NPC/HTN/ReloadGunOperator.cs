@@ -3,6 +3,7 @@ using Content.Server.NPC;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.HTN.Preconditions;
 using Content.Server.NPC.HTN.PrimitiveTasks;
+using Content.Server.NPC.Systems; // #Astra Added
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Weapons.Ranged.Systems;
@@ -18,8 +19,9 @@ namespace Content.Server._ft14.NPC.HTN;
 /// <summary>
 /// #Cythisiax Added - the mob stops and reloads its empty gun. Takes ReloadTime seconds from the blackboard.
 /// Works for guns that hold their own rounds and for guns with a magazine in them.
-/// It fails right away for self charging guns, energy guns and anything else it doesn't know how to reload,
+/// It fails right away for energy guns and anything else it doesn't know how to reload,
 /// so the plan falls through to the next branch (melee or running away).
+/// #Astra Changed - a mob's built-in self charging gun is waited on until it is full (see NPCCombatSystem.MagazineReloading).
 /// Set ReloadTime to 0 on a mob to stop it from ever reloading.
 /// </summary>
 public sealed partial class ReloadGunOperator : HTNOperator
@@ -40,6 +42,15 @@ public sealed partial class ReloadGunOperator : HTNOperator
 
         if (blackboard.GetValueOrDefault<float>(TimeKey, _entManager) <= 0f)
             return (false, null);
+
+        // #Astra Added - C1: Update gives up when any enemy is close, so don't plan a reload that would fail at once.
+        // The branch's own check only looks at the one target.
+        if (HostileTooClose(blackboard, owner))
+            return (false, null);
+
+        // #Astra Added - C1 (FLOW-05): a built-in self charging gun that ran dry. Nothing to load, we wait for it to fill
+        if (_entManager.System<NPCCombatSystem>().MagazineReloading(owner))
+            return (true, null);
 
         if (!_entManager.System<GunSystem>().TryGetGun(owner, out var gun))
             return (false, null);
@@ -70,10 +81,16 @@ public sealed partial class ReloadGunOperator : HTNOperator
         var gunUid = gun.Owner;
 
         // Someone got close so stop reloading and let the plan fall through to melee
-        var safeRange = blackboard.GetValueOrDefault<float>("HealSafeRange", _entManager);
-
-        if (safeRange > 0f && NpcHelpers.AnyLivingHostile(_entManager, owner, safeRange))
+        if (HostileTooClose(blackboard, owner)) // #Astra Changed - shared with Plan
             return HTNOperatorStatus.Failed;
+
+        // #Astra Added - C1: a self charging gun is done when it is full, however long that takes
+        if (_entManager.HasComponent<RechargeBasicEntityAmmoComponent>(gunUid))
+        {
+            return _entManager.System<NPCCombatSystem>().MagazineReloading(owner)
+                ? HTNOperatorStatus.Continuing
+                : HTNOperatorStatus.Finished;
+        }
 
         if (_timing.CurTime < end)
             return HTNOperatorStatus.Continuing;
@@ -85,6 +102,13 @@ public sealed partial class ReloadGunOperator : HTNOperator
     {
         base.TaskShutdown(blackboard, status);
         blackboard.Remove<TimeSpan>(ReloadEndKey);
+    }
+
+    // #Astra Added - the check Update had, moved here so Plan asks the same question
+    private bool HostileTooClose(NPCBlackboard blackboard, EntityUid owner)
+    {
+        var safeRange = blackboard.GetValueOrDefault<float>("HealSafeRange", _entManager);
+        return safeRange > 0f && NpcHelpers.AnyLivingHostile(_entManager, owner, safeRange);
     }
 
     private bool CanReload(EntityUid gunUid)

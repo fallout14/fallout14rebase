@@ -37,6 +37,10 @@ public sealed partial class GunAmmoPrecondition : HTNPrecondition
 
         percent = System.Math.Clamp(percent, 0f, 1f);
 
+        // #Astra Added - a built-in gun that is refilling counts as empty until it is full; a gun whose shots keep failing has no ammo to offer
+        if (!_entManager.System<Content.Server.NPC.Systems.NPCCombatSystem>().AdjustAmmoPercent(owner, gun, ammoEv.Count, ammoEv.Capacity, MinPercent, ref percent))
+            return false;
+
         if (MaxPercent < percent)
             return false;
 

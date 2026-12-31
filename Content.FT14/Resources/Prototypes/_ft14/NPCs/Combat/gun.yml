@@ -103,7 +103,35 @@
           targetKey: Target
           opaqueKey: false # #Cythisiax Fixed - as live, windows and fences block this check
           rangeKey: RangedMaxRange
+        # #Astra Added - not a good spot if our bullets would hit a crate or machine on the way, fall through and move in
+        - !type:NpcCombatFireLineClearPrecondition
       tasks:
+        - !type:HTNPrimitiveTask
+          preconditions:
+            - !type:KeyExistsPrecondition
+              key: Target
+          operator: !type:GunOperator
+            targetKey: Target
+          services:
+            - !type:UtilityService
+              id: RangedService
+              proto: N14NearbyGunTargets
+              key: Target
+    # #Astra Added - we can see them but our bullets can't reach them, so walk toward them. The mob holds fire while
+    # it walks and the path stays blocked. Once the path is clear the check clears itself after about a second and
+    # the planner swaps back to the branch above. If the walk ends and it is still blocked the mob shoots the obstacle.
+    - preconditions:
+        - !type:NpcCombatFireLineClearPrecondition
+          invert: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            shutdownState: PlanFinished
+            pathfindInPlanning: false
+            removeKeyOnFinish: false
+            targetKey: TargetCoordinates
+            pathfindKey: TargetPathfind
+            rangeKey: MeleeRange
         - !type:HTNPrimitiveTask
           preconditions:
             - !type:KeyExistsPrecondition
@@ -228,7 +256,33 @@
           targetKey: Target
           opaqueKey: false # #Cythisiax Fixed - as live, windows and fences block this check
           rangeKey: RangedMaxRange
+        # #Astra Added - same as the normal engage compound
+        - !type:NpcCombatFireLineClearPrecondition
       tasks:
+        - !type:HTNPrimitiveTask
+          preconditions:
+            - !type:KeyExistsPrecondition
+              key: Target
+          operator: !type:GunOperator
+            targetKey: Target
+          services:
+            - !type:UtilityService
+              id: RangedService
+              proto: OrderedTargets
+              key: Target
+    # #Astra Added - same as the normal engage compound: bullets can't reach them, walk toward them
+    - preconditions:
+        - !type:NpcCombatFireLineClearPrecondition
+          invert: true
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            shutdownState: PlanFinished
+            pathfindInPlanning: false
+            removeKeyOnFinish: false
+            targetKey: TargetCoordinates
+            pathfindKey: TargetPathfind
+            rangeKey: MeleeRange
         - !type:HTNPrimitiveTask
           preconditions:
             - !type:KeyExistsPrecondition

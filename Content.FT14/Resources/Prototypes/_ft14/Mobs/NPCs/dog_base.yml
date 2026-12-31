@@ -11,6 +11,7 @@
   description: A loyal wasteland canine.
   categories: [ HideSpawnMenu ]
   components:
+  - type: NPCNoPost # #Astra Added - a dog stays where its owner leaves it, it does not walk back to where it was spawned
   # #Cythisiax Added - dogs can lie down with R and sit, showing their own sit and lay sprites
   - type: Crawler
   # #Cythisiax Added - dogs keep upright when lying, the lay sprite is swapped in instead of tipping the sprite over

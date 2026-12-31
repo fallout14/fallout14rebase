@@ -84,14 +84,23 @@
     - tasks:
         - !type:HTNCompoundTask
           task: N14MeleeCombatCompound
+    # #Astra Added - hit by someone it can't see: walk to where the hit came from. Below fighting, so a target in sight always wins.
+    - tasks:
+        - !type:HTNCompoundTask
+          task: NPCGoToAttackerCompound
     # #Cythisiax Added - march along a waypoint route when there's nobody to fight
     - tasks:
         - !type:HTNCompoundTask
           task: NPCRouteMarchCompound
+    # #Astra Added - nothing else to do: walk back to the post it spawned at and stand there. It never wanders.
+    # This branch always gives a plan, keep it last.
+    - tasks:
+        - !type:HTNCompoundTask
+          task: NPCReturnToPostCompound
     #- tasks:
     #    - !type:HTNCompoundTask
     #      task: IdleCompound
-    
+
 # Whole point of making this was to ensure mobs don't roam around freely across the map when they have no targets. Don't change that.
 # re-added that above incase someone wanna use, right now they will break wall if they stuck or cant go past it.
 - type: htnCompound
@@ -157,3 +166,52 @@
     - tasks:
         - !type:HTNCompoundTask
           task: IdleCompound
+
+# #Astra Added - shared by the hostile roots here and in mob.yml.
+# AwarenessNPCSystem writes AttackerCoordinates when the mob is hit and HomeCoordinates when it is map initialised.
+
+# Walk to where the last hit came from. The memory is ended when this plan ends, however it ends, so this runs once per memory.
+# The memory also runs out on its own after npc.attacker_memory seconds.
+# Never remove AttackerCoordinates (removeKeyOnFinish stays false): a plan made a moment earlier can still start
+# after the walk has ended, and MoveToOperator throws when its key is gone. The precondition decides if the spot still counts.
+- type: htnCompound
+  id: NPCGoToAttackerCompound
+  branches:
+    - preconditions:
+        - !type:AttackerRememberedPrecondition
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+            removeKeyOnFinish: false
+            targetKey: AttackerCoordinates
+            rangeKey: MovementRange
+        - !type:HTNPrimitiveTask
+          operator: !type:EndAttackerMemoryOperator
+
+# Walk back to the post if away from it, otherwise stand still for a few seconds. The second branch has nothing
+# that can fail, so a root that ends with this compound always has a plan.
+- type: htnCompound
+  id: NPCReturnToPostCompound
+  branches:
+    - preconditions:
+        - !type:AwayFromPostPrecondition
+      tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:MoveToOperator
+            pathfindInPlanning: false
+            removeKeyOnFinish: false
+            targetKey: HomeCoordinates
+            rangeKey: MovementRange
+    - tasks:
+        - !type:HTNPrimitiveTask
+          operator: !type:RandomOperator
+            targetKey: IdleTime
+            minKey: MinimumIdleTime
+            maxKey: MaximumIdleTime
+        - !type:HTNPrimitiveTask
+          preconditions:
+            - !type:KeyExistsPrecondition
+              key: IdleTime
+          operator: !type:WaitOperator
+            key: IdleTime

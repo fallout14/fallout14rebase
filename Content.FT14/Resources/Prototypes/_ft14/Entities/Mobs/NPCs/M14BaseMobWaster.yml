@@ -49,6 +49,7 @@
   - type: MobMover
   - type: ProximityNPC   # Misfits Add — sleep distant NPCs to reduce tick load
   - type: NPCRetaliation   # Aggro on the attacker when damaged from any range
+  - type: NPCDownedTargetGrace # #Astra Added - guards, faction soldiers and mercs leave someone they downed alone for a while after they get back up, same as raiders
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound

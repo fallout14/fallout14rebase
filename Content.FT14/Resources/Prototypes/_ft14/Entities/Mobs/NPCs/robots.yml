@@ -14,11 +14,20 @@
     - HostileRobot
   #- type: MobRobotAggro #Misfits Change — removed: NPC hostile robots should be hostile to player robots, not neutral.
   - type: ProximityNPC # Misfits Add — sleep distant NPCs to reduce tick load
+  - type: NPCRetaliation # #Astra Added - robots never turned on whoever shot them from out of sight, same as raiders
+  - type: NPCDownedTargetGrace # #Astra Added - leaves a player it downed alone for a while after they get back up
+  - type: ComplexInteraction # #Astra Added - fork doors only open on a click, and a click from a mob without this does nothing
   - type: HTN
     rootTask:
       task: N14HostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - robots open doors instead of only breaking them, and see further than the default 10
+      # tiles (they wake at 20). Every robot below with its own blackboard has to repeat these three keys.
+      # Vision 12 / aggro 16 after playtest: 13.5 / 18 spotted players well past the top and bottom screen edge.
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: Sprite
     drawdepth: Mobs
   - type: Physics
@@ -158,6 +167,10 @@
     blackboard:
       NavClimb: !type:Bool true
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -313,6 +326,10 @@
       task: N14HostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: AggroSound #Misfits Change
     sound:
       collection: N14ProtectronAttack
@@ -449,6 +466,10 @@
       task: N14RangedHostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   # Misfits Add - robot/broadcast languages when player-controlled.
   - type: LanguageKnowledge
     speaks:
@@ -763,11 +784,25 @@
   - type: Loadout
     prototypes:
     - RaiderPistol1Gear
+  # #Astra Added - this one had a gun and nothing to hit with, so its melee fallback did nothing. An arm bash, as weak as the claw
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      collection: N14HandyAttack
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 5
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: AggroSound #Misfits Change
     sound:
       collection: N14HandyAttack
@@ -848,11 +883,25 @@
     rechargeCooldown: 2
     rechargeSound:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  # #Astra Added - this one had a gun and nothing to hit with, so its melee fallback did nothing. An arm bash, as weak as the Handy claw
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      collection: N14GutsyAttack
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 5
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: AggroSound #Misfits Change
     sound:
       collection: N14GutsyAttack
@@ -923,11 +972,25 @@
     rechargeCooldown: 2
     rechargeSound:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  # #Astra Added - this one had a gun and nothing to hit with, so its melee fallback did nothing. An arm swing, as weak as the base robot punch
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      path: /Audio/Effects/metal_thud1.ogg
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 5
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: AggroSound #Misfits Change
     sound:
       collection: N14ProtectronAttack
@@ -990,11 +1053,25 @@
     rechargeCooldown: 2
     rechargeSound:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  # #Astra Added - an Eyebot has no arms, but with no melee weapon at all its melee fallback did nothing. It rams, weaker than any other robot
+  - type: MeleeWeapon
+    hidden: true
+    soundHit:
+      path: /Audio/Effects/metal_thud1.ogg
+    angle: 0
+    animation: WeaponArcPunch
+    damage:
+      types:
+        Blunt: 3
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound
     blackboard:
       NavSmash: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: Destructible # Misfits Change - Eyebot specific death sound
     f14Thresholds: # #Cythisiax Edited - replaces inherited thresholds, as in the fork
     - trigger: !type:DamageTrigger
@@ -1200,6 +1277,10 @@
     blackboard:
       NavSmash: !type:Bool true
       NavClimb: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: TriggerOnMobstateChange
     mobState:
     - Dead
@@ -1395,6 +1476,10 @@
     blackboard:
       NavSmash: !type:Bool true
       NavClimb: !type:Bool true
+      # #Astra Added - a child blackboard replaces the parent one, so the base robot keys are copied here
+      NavInteract: !type:Bool true
+      VisionRadius: !type:Single 12.0
+      AggroVisionRadius: !type:Single 16.0
   - type: TriggerOnMobstateChange
     mobState:
     - Dead
@@ -1455,4 +1540,3 @@
     - English
     - Latin
     - Chinese
-

@@ -31,10 +31,19 @@
     - tasks:
         - !type:HTNCompoundTask
           task: N14MeleeCombatCompound
+    # #Astra Added - hit by someone it can't see: walk to where the hit came from. Below fighting, so a target in sight always wins.
+    - tasks:
+        - !type:HTNCompoundTask
+          task: NPCGoToAttackerCompound
     # #Cythisiax Added - march along a waypoint route when there's nobody to fight
     - tasks:
         - !type:HTNCompoundTask
           task: NPCRouteMarchCompound
+    # #Astra Added - nothing else to do: walk back to the post it spawned at and stand there. It never wanders.
+    # The two compounds are in root.yml. This branch always gives a plan, keep it last.
+    - tasks:
+        - !type:HTNCompoundTask
+          task: NPCReturnToPostCompound
 # Same as the base version, but without idle walking around & about
 
 - type: htnCompound

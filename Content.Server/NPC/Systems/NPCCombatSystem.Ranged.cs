@@ -32,6 +32,7 @@ public sealed partial class NPCCombatSystem
     {
         SubscribeLocalEvent<NPCRangedCombatComponent, ComponentStartup>(OnRangedStartup);
         SubscribeLocalEvent<NPCRangedCombatComponent, ComponentShutdown>(OnRangedShutdown);
+        InitializeRangedF14(); // #Astra Added - settings for the fork's ranged checks
     }
 
     private void OnRangedStartup(EntityUid uid, NPCRangedCombatComponent component, ComponentStartup args)
@@ -52,6 +53,8 @@ public sealed partial class NPCCombatSystem
         {
             _combat.SetInCombatMode(uid, false, combat);
         }
+
+        EndSidestep(uid); // #Astra Added - don't leave a sidestep's steering behind
     }
 
     private void UpdateRanged(float frameTime)
@@ -96,6 +99,10 @@ public sealed partial class NPCCombatSystem
 
             var ammoEv = new GetAmmoCountEvent();
             RaiseLocalEvent(gun, ref ammoEv);
+
+            // #Astra Added - a built-in gun that ran dry stays shut until it is full again, instead of one shot per recharged round
+            if (HoldFire(uid, comp, gun, ammoEv.Count, ammoEv.Capacity))
+                continue;
 
             if (ammoEv.Count == 0)
             {
@@ -212,10 +219,12 @@ public sealed partial class NPCCombatSystem
             }
 
             // #Cythisiax Added - hold fire if one of our own is standing in the way of the shot
-            if (FriendlyInTheWay(uid, comp.Target, xform, worldPos, targetSpot))
+            // #Astra Changed - also hold for anything the bullet would hit, and step aside from a friend instead of waiting forever
+            if (!FireLineClear(uid, comp, gun, xform, worldPos, targetPos, targetSpot))
                 continue;
 
-            _gun.AttemptShoot(uid, gun, targetCordinates, comp.Target);
+            // #Astra Changed - the result was thrown away, so a gun that can't fire left the mob aiming forever
+            AfterShotAttempt(uid, comp, gun, _gun.AttemptShoot(uid, gun, targetCordinates, comp.Target));
         }
     }
 }

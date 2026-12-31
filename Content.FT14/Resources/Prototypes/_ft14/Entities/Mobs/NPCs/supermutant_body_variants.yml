@@ -36,6 +36,7 @@
   - type: CombatMode
   - type: ProximityNPC
   - type: NPCRetaliation
+  - type: NPCDownedTargetGrace # #Astra Added - leaves a player it downed alone for a while after they get back up
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound

@@ -301,6 +301,7 @@
 - type: npcFaction
   id: Zetan
   hostile:
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
   - Wastelander
   - BrotherhoodOfSteel
   - BrotherhoodOfSteelSecureArea
@@ -350,6 +351,7 @@
   - EnclaveSecureArea
   - Feral
   - CaesarLegion #Corvax-Legion
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
 
 - type: npcFaction
   id: Feral
@@ -378,6 +380,7 @@
   - EnclaveSecureArea
   - Raider
   - CaesarLegion #Corvax-Legion
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
 
 - type: npcFaction
   id: WastelandAnimal
@@ -405,6 +408,7 @@
   - EnclaveSecureArea
   - Feral
   - CaesarLegion #Corvax-Legion
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
 
 - type: npcFaction
   id: WastelandInsect
@@ -432,6 +436,7 @@
   - EnclaveSecureArea
   - Feral
   - CaesarLegion #Corvax-Legion
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
 
 - type: npcFaction
   id: HostileRobot
@@ -461,6 +466,7 @@
   - Enclave
   - EnclaveSecureArea
   - CaesarLegion #Corvax-Legion
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
 
 # Misfits Change - Super Mutant hostile NPC faction. Hostile to ALL factions except other Super Mutants.
 # Misfits Tweak - Added Raider, Enclave, Zetan so mutants attack every mob without exception (except own faction).
@@ -491,3 +497,4 @@
   - HostileRobot
   - Feral
   - CaesarLegion #Corvax-Legion
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit

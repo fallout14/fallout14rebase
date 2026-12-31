@@ -1,5 +1,6 @@
 // #Cythisiax Added - ported from fork Content.Server/_Misfits/NPC/Systems/PathfindingSystem.AStarCustom.cs
 using Content.Server._ft14.NPC.Components;
+using Content.Shared._ft14.CCVar; // #Astra Added - NPCPathMaxExpansions, NPCPathSmashCostFloor
 using Content.Shared.NPC;
 using Robust.Shared.Utility;
 
@@ -45,6 +46,11 @@ public sealed partial class PathfindingSystem
         AStarCustomizablePathing(ref request, ref currentNode, ref startNode, ref endNode,
                                 out bool arrived, out bool timeOut);
 
+
+        // #Astra Added - give up once the whole request has checked too many tiles. Without this a target
+        // that can't be reached kept returning Continuing until the search had covered the whole grid.
+        if (!arrived && request.MaxExpansions > 0 && request.Expansions >= request.MaxExpansions)
+            return PathResult.NoPath;
 
         if (timeOut || (!arrived && request.Frontier.Count > 0))
             return PathResult.Continuing;
@@ -100,6 +106,9 @@ public sealed partial class PathfindingSystem
             // from its in-progress state instead of repeatedly restarting from the start node.
             request.Frontier = new PriorityQueue<(float, PathPoly)>(PathPolyComparer);
             request.Started = true;
+            // #Astra Added - read the settings once per request, not once per tile
+            request.MaxExpansions = _cfg.GetCVar(PerformanceCVars.NPCPathMaxExpansions);
+            request.SmashCostFloor = _cfg.GetCVar(PerformanceCVars.NPCPathSmashCostFloor);
         }
         // Re-validate nodes
         else
@@ -147,6 +156,10 @@ public sealed partial class PathfindingSystem
 
         while (request.Frontier.Count > 0 && count < request.Comp.NodeLimit)
         {
+            // #Astra Added - stop at the total cap, the caller turns this into NoPath
+            if (request.MaxExpansions > 0 && request.Expansions >= request.MaxExpansions)
+                return;
+
             // Handle whether we need to pause if we've taken too long
             if (count % 20 == 0 && count > 0 && request.Stopwatch.Elapsed > PathTime)
             {
@@ -157,6 +170,7 @@ public sealed partial class PathfindingSystem
             }
 
             count++;
+            request.Expansions++; // #Astra Added - total across time slices, count is only this slice
 
             // Actual pathfinding here
             (_, currentNode) = request.Frontier.Take();
@@ -241,7 +255,9 @@ public sealed partial class PathfindingSystem
             }
             else if ((request.Flags & PathFlags.Smashing) != 0x0 && end.Data.Damage > 0f)
             {
-                baseModifier += end.Data.Damage / custValues.WallSmashCostDivisor;
+                // #Astra Edited - cost floor, smashing something weak was nearly free so mobs went through
+                // tables and fences instead of around them
+                baseModifier += MathF.Max(end.Data.Damage / custValues.WallSmashCostDivisor, request.SmashCostFloor);
             }
             else if (isClimb && (request.Flags & PathFlags.Climbing) != 0x0)
             {
@@ -256,5 +272,3 @@ public sealed partial class PathfindingSystem
         return baseModifier * OctileDistance(end, start);
     }
 }
-
-

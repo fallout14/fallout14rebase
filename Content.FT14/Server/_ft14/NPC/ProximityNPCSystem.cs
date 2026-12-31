@@ -14,6 +14,7 @@ using Content.Shared._ft14.CCVar;
 using Content.Shared._ft14.NPC;
 using Content.Shared._ft14.Mountable.Components;
 using Content.Shared.NPC; // #Cythisiax Added - ActiveNPCComponent lives here on Wizden
+using Content.Shared.Mind.Components; // #Astra Added
 using Content.Shared.Movement.Components;
 /// Misfit Change: sound handling moved to NPCSystem wake and sleep methods
 // using Content.Shared.Audio;
@@ -61,6 +62,7 @@ public sealed partial class ProximityNPCSystem : EntitySystem
     // [Dependency] private SharedAmbientSoundSystem _ambient = default!;
     // [Dependency] private SharedEmitSoundSystem _emitSound = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private AwarenessNPCSystem _awareness = default!; // #Astra Added - post, attack memory, wake on damage
 
     private float _accumulator;
     private float _checkInterval;
@@ -99,7 +101,11 @@ public sealed partial class ProximityNPCSystem : EntitySystem
 
     private void OnMapInit(Entity<ProximityNPCComponent> ent, ref MapInitEvent args)
     {
-        if (ent.Comp.StartAsleep)
+        // #Astra Added - AI mobs remember this spot as their post, see AwarenessNPCSystem
+        _awareness.SetUp(ent.Owner);
+
+        // #Astra Edited - a mob spawned with a player already in wake range starts awake, it used to stand asleep until the next sweep
+        if (ent.Comp.StartAsleep && !PlayerInWakeRange(ent))
             _npc.SleepNPC(ent);
         /// Misfit Change: moved redundancy to <see cref="NPCSystem.SleepNPC"/>
     }
@@ -113,9 +119,41 @@ public sealed partial class ProximityNPCSystem : EntitySystem
         EnsureComp<InputMoverComponent>(ent);
     }
 
+    // #Astra Added - true when a player is close enough to wake this mob right now
+    private bool PlayerInWakeRange(Entity<ProximityNPCComponent> ent)
+    {
+        if (!_xformQuery.TryGetComponent(ent.Owner, out var xform) || xform.MapID == MapId.Nullspace)
+            return false;
+
+        return AnyPlayerWithin(_transform.GetMapCoordinates(ent.Owner, xform), ent.Comp.WakeRange * _wakeRangeScale);
+    }
+
+    // #Astra Added - wakes a sleeping mob that was just attacked. The same mobs the sweep leaves alone are left alone here.
+    public void WakeForThreat(EntityUid uid)
+    {
+        if (HasComp<ActiveNPCComponent>(uid) || HasComp<ActorComponent>(uid))
+            return;
+
+        if (!TryComp(uid, out MobStateComponent? state) || state.CurrentState != MobState.Alive)
+            return;
+
+        if (TryComp<MountableComponent>(uid, out var mountable) && mountable.Rider != null && mountable.RiderControlsMovement)
+            return;
+
+        // A mob a player has left for a moment keeps waiting for them
+        if (TryComp<MindContainerComponent>(uid, out var mind) && mind.HasMind)
+            return;
+
+        _npc.WakeNPC(uid);
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        // #Astra Edited - the timer keeps running during a sweep. It used to stop, so each mob was looked at
+        // every two intervals (about 4 seconds) and not every interval.
+        _accumulator += frameTime;
 
         // If pending work remains from a previous snapshot, keep processing.
         if (_pendingIndex < _pending.Count)
@@ -125,10 +163,10 @@ public sealed partial class ProximityNPCSystem : EntitySystem
         }
 
         // No pending work — wait for the next check interval.
-        _accumulator += frameTime;
         if (_accumulator < _checkInterval)
             return;
-        _accumulator -= _checkInterval;
+        // #Astra Edited - never carry more than one interval over, a slow sweep must not start a run of back to back sweeps
+        _accumulator = MathF.Min(_accumulator - _checkInterval, _checkInterval);
 
         // Take a new snapshot of all proximity NPCs to spread across coming ticks.
         _pending.Clear();
@@ -192,8 +230,12 @@ public sealed partial class ProximityNPCSystem : EntitySystem
             var range = (awake ? MathF.Max(prox.SleepRange, prox.WakeRange) : prox.WakeRange) * _wakeRangeScale;
             bool inRange = AnyPlayerWithin(mapPos, range);
 
+            // #Astra Added - a mob that was attacked a moment ago stays awake, and one its commander let go keeps its new post
+            var recruited = HasComp<RecruitedFollowerComponent>(uid);
+            var attacked = _awareness.SweepCheck(uid, recruited);
+
             // Recruited followers and mobs marching a route stay awake with no players around.
-            if (awake && !inRange && !HasComp<RecruitedFollowerComponent>(uid) && !_routes.WantsAwake(uid))
+            if (awake && !inRange && !recruited && !attacked && !_routes.WantsAwake(uid)) // #Astra Edited
             {
                 _npc.SleepNPC(uid);
             }

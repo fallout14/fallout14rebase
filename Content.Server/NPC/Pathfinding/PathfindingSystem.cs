@@ -118,6 +118,14 @@ namespace Content.Server.NPC.Pathfinding
 
             Parallel.For(0, amount, options, i =>
             {
+                // #Astra Added - ECS-04: a cancelled request ends here with NoPath and is removed below.
+                // Checked before the time limit so it never waits for, or uses, search time.
+                if (_pathRequests[i].CancelToken.IsCancellationRequested)
+                {
+                    results[i] = PathResult.NoPath;
+                    return;
+                }
+
                 // If we're over the limit (either time-sliced or hard cap).
                 if (_stopwatch.Elapsed >= PathTime)
                 {

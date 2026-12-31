@@ -146,26 +146,17 @@ public sealed partial class NPCSteeringSystem
         // Grab the target position, either the next path node or our end goal..
         var targetCoordinates = GetTargetCoordinates(steering);
 
-        if (!targetCoordinates.IsValid(EntityManager))
+        var needsPath = false;
+
+        // #Astra Edited - FLOW-11: an invalidated next node (the nav graph was rebuilt under us) used to fail the move
+        // outright, because the check that failed it sat above this block and made it dead code. Now the stale path is
+        // dropped, the mob heads for the destination and a new path is requested. Only a bad destination fails here.
+        // The stuck timer is left alone, so stuck detection and the failed-path limit can still end the move.
+        if (!targetCoordinates.IsValid(EntityManager) &&
+            !TryRecoverInvalidNode(steering, ref targetCoordinates, ref needsPath))
         {
             steering.Status = SteeringStatus.NoPath;
             return false;
-        }
-
-        var needsPath = false;
-
-        // If the next node is invalid then get new ones
-        if (!targetCoordinates.IsValid(EntityManager))
-        {
-            if (steering.CurrentPath.TryPeek(out var poly) &&
-                (poly.Data.Flags & PathfindingBreadcrumbFlag.Invalid) != 0x0)
-            {
-                steering.CurrentPath.Dequeue();
-                // Try to get the next node temporarily.
-                targetCoordinates = GetTargetCoordinates(steering);
-                needsPath = true;
-                ResetStuck(steering, ourCoordinates);
-            }
         }
 
         // Check if mapids match.
@@ -246,7 +237,9 @@ public sealed partial class NPCSteeringSystem
                 // TODO: If it's the last node just grab the target instead.
                 targetCoordinates = GetTargetCoordinates(steering);
 
-                if (!targetCoordinates.IsValid(EntityManager))
+                // #Astra Edited - FLOW-11: same repath as above when the node after this one has been invalidated
+                if (!targetCoordinates.IsValid(EntityManager) &&
+                    !TryRecoverInvalidNode(steering, ref targetCoordinates, ref needsPath))
                 {
                     SetDirection(uid, mover, steering, Vector2.Zero);
                     steering.Status = SteeringStatus.NoPath;
@@ -351,6 +344,26 @@ public sealed partial class NPCSteeringSystem
             ApplySeek(interest, norm, sameDirectionWeight);
         }
 
+        return true;
+    }
+
+    /// <summary>
+    /// #Astra Added - FLOW-11: if the next path node has been invalidated, drops the whole path (the rest of it
+    /// comes from the same out-of-date graph), aims at the destination and asks for a new path.
+    /// </summary>
+    /// <returns>False if the path was not the problem or the destination itself is invalid; the caller fails the move.</returns>
+    private bool TryRecoverInvalidNode(NPCSteeringComponent steering, ref EntityCoordinates targetCoordinates, ref bool needsPath)
+    {
+        if (!steering.CurrentPath.TryPeek(out var poly) || poly.IsValid())
+            return false;
+
+        steering.CurrentPath.Clear();
+
+        if (!steering.Coordinates.IsValid(EntityManager))
+            return false;
+
+        targetCoordinates = steering.Coordinates;
+        needsPath = true;
         return true;
     }
 

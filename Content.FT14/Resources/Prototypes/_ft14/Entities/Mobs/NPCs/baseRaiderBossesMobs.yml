@@ -36,6 +36,8 @@
   - type: MobMover
   - type: Tool
   - type: ProximityNPC   # Misfits Add — sleep distant NPCs to reduce tick load
+  - type: NPCRetaliation # #Astra Added - bosses never turned on whoever shot them from out of sight, same as N14BaseMobRaider
+  - type: NPCDownedTargetGrace # #Astra Added - leaves a player it downed alone for a while after they get back up
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound
@@ -44,8 +46,8 @@
       NavClimb: !type:Bool true
       NavPry: !type:Bool false # #Cythisiax Edited - owner: raiders never pry doors
       NavSmash: !type:Bool true # #Cythisiax Edited - owner: raiders smash doors, barricades and obstacles
-      AggroVisionRadius: !type:Single 14.0 # #Cythisiax Fixed - live fork default, Wizden's is 10
-      VisionRadius: !type:Single 11.0
+      AggroVisionRadius: !type:Single 16.0 # #Cythisiax Fixed - live fork default, Wizden's is 10 #Astra Edited - was 14, mobs are awake out to 20 tiles but stood and took hits past 14. 18 chased too far in playtest
+      VisionRadius: !type:Single 12.5 # #Astra Edited - was 11, bosses keep half a tile over their raiders
       MeleeRange: !type:Single 1.5
     # #Cythisiax Removed - Prying component, it let raiders pry a door just by activating it
   - type: MeleeWeapon

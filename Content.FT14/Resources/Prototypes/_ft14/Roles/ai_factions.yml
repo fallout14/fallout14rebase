@@ -244,6 +244,7 @@
   - SuperMutant
   - Enclave
   - EnclaveSecureArea
+  - PlayerRobot # #Astra Added - player robots were in nobody's hostile list, mobs ignored them until hit
 
 # #Cythisiax Added - marks Great Khans so territory and faction systems can tell them apart
 - type: npcFaction

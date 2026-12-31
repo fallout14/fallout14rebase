@@ -23,6 +23,11 @@ public sealed partial class NPCJukeSystem : EntitySystem
     [Dependency] private EntityQuery<NPCRangedCombatComponent> _npcRangedQuery = default!;
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
+    /// <summary>
+    /// #Astra Added - a melee NPC only strafes inside this share of its weapon's range, the rest is room to stop in.
+    /// </summary>
+    private const float JukeReachFraction = 0.85f;
+
     public override void Initialize()
     {
         base.Initialize();
@@ -50,10 +55,16 @@ public sealed partial class NPCJukeSystem : EntitySystem
             // #Cythisiax Added - fork behaviour: melee NPCs only strafe once inside melee envelope, not while closing in.
             if (_npcMeleeQuery.TryGetComponent(uid, out var meleeNpc))
             {
+                // #Astra Changed - the limit was Range + 0.5 and only stopped a strafe from starting, so the mob walked out of
+                // its own reach and stood there between swings. Now a strafe ends as soon as it would leave reach.
                 if (!_melee.TryGetWeapon(uid, out _, out var meleeWeaponAdj) ||
                     !meleeNpc.Target.IsValid() ||
-                    (_transform.GetWorldPosition(meleeNpc.Target) - args.WorldPosition).Length() > meleeWeaponAdj.Range + 0.5f)
+                    (_transform.GetWorldPosition(meleeNpc.Target) - args.WorldPosition).Length() > meleeWeaponAdj.Range * JukeReachFraction)
                 {
+                    // #Astra Added - wait before the next strafe, or it starts another one every tick at the edge of reach
+                    if (component.TargetTile != null)
+                        component.NextJuke = _timing.CurTime + TimeSpan.FromSeconds(component.JukeDuration);
+
                     component.TargetTile = null;
                     return;
                 }

@@ -290,6 +290,7 @@
       NavSmash: !type:Bool true
       MeleeRange: !type:Single 1.5
       FleeHealthFraction: !type:Single 0.25
+  - type: NPCDownedTargetGrace # #Astra Added - leaves a player it downed alone for a while after they get back up
   - type: Damageable
   - type: Injurable
     damageContainer: MisfitsNPCBiological
@@ -403,6 +404,7 @@
   - type: NpcFactionMember
     factions:
     - SuperMutant
+  - type: NPCDownedTargetGrace # #Astra Added - leaves a player it downed alone for a while after they get back up
   - type: HTN
     rootTask:
       task: N14RangedHostileCompound
@@ -468,6 +470,7 @@
   components:
   - type: ProximityNPC # Misfits Tweak — wave mobs inherit ProximityNPC from their hostile parent; override to stay awake so they rush immediately
     startAsleep: false
+  - type: NPCNoPost # #Astra Added - wave attackers are spawned away from what they attack, they must not walk back there when nobody is left to fight
   - type: HTN
     rootTask:
       task: N14HostileCompound

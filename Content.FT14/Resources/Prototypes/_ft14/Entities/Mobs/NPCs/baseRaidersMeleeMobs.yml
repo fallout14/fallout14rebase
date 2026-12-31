@@ -7,4 +7,7 @@
   components:
     - type: HTN
       rootTask:
-        task: RuminantHostileCompound  #Wassuy, this allow them to roams whenever players had enter their ranges and activated their AI, think of it as the raider heard someone.
+        # #Astra Edited - was RuminantHostileCompound (fight, eat, wander). That root has no walk to an unseen attacker and
+        # no return to post, and it wandered around the body of a player it had downed. N14HostileCompound is the fork's
+        # melee root: the same fighting, then go to where a hit came from, then back to the post. They no longer roam or eat.
+        task: N14HostileCompound

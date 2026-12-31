@@ -19,6 +19,24 @@ public sealed class AStarCustomPathRequest : PathRequest
     // Misfit Change: comp
     // further custom stuff can be added here
     public PathfindingCustomizableComponent Comp;
+
+    // #Astra Added - running totals and settings for the total expansion cap and the smashing cost floor.
+    // The settings are copied from the CVars once, when the request first runs.
+    /// <summary>
+    /// How many tiles this request has checked across all of its time slices.
+    /// </summary>
+    public int Expansions;
+
+    /// <summary>
+    /// The request returns NoPath once <see cref="Expansions"/> reaches this. 0 means no limit.
+    /// </summary>
+    public int MaxExpansions;
+
+    /// <summary>
+    /// The least that breaking through an obstacle adds to a tile's cost.
+    /// </summary>
+    public float SmashCostFloor;
+
     public AStarCustomPathRequest(
         EntityCoordinates start,
         EntityCoordinates end,

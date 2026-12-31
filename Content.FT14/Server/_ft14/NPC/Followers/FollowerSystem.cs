@@ -55,6 +55,7 @@ public sealed partial class FollowerSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSpecialSystem _special = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private AwarenessNPCSystem _awareness = default!; // #Astra Added - a released follower's post is where it was released
 
     private const string IdleTimeKey = "IdleTime";
     private const string FollowIdleTargetKey = "FollowIdleTarget";
@@ -383,7 +384,8 @@ public sealed partial class FollowerSystem : EntitySystem
         SetCoFollowerIgnores(target, user, false);
         _npcFaction.UnignoreEntity(target, user);
         RemComp<RecruitedFollowerComponent>(target);
-        _htn.Replan(htn);
+        _awareness.SetHome(target, htn); // #Astra Added - stay here. Without this it set off for where it was recruited until the next sleep sweep noticed.
+        _htn.ForceReplan(htn); // #Astra Edited - the root changed, a plan made from the old root must not keep running
         _npc.WakeNPC(target, htn);
         _popup.PopupEntity(Loc.GetString("npc-order-stopped-following-neutral"), target, user, PopupType.Small);
     }
@@ -473,7 +475,7 @@ public sealed partial class FollowerSystem : EntitySystem
         else
             htn.Blackboard.Remove<EntityCoordinates>(NPCBlackboard.FollowTarget);
 
-        _htn.Replan(htn);
+        _htn.ForceReplan(htn); // #Astra Edited - the root changed, a plan made from the old root must not keep running
         EnsureComp<InputMoverComponent>(target);
 
         // A ridden mount is steered by its rider, not its brain.

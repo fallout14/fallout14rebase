@@ -22,7 +22,8 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
 
         var dmg = ent.Comp.Damage * _damage.UniversalHitscanDamageModifier;
 
-        if(!_damage.TryChangeDamage(args.Data.HitEntity.Value, dmg, out var damageDealt, origin: args.Data.Gun))
+        // #Astra Edited - the origin is whoever fired, as with projectiles and hitscan stamina damage. It was the gun, so AI mobs never knew who shot them with a laser.
+        if(!_damage.TryChangeDamage(args.Data.HitEntity.Value, dmg, out var damageDealt, origin: args.Data.Shooter ?? args.Data.Gun))
             return;
 
         var damageEvent = new HitscanDamageDealtEvent

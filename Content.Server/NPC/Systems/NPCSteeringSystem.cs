@@ -441,7 +441,9 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             return;
         }
 
-        steering.PathfindToken = new CancellationTokenSource();
+        // #Astra Edited - keep our own token so a cancelled request cannot clobber the newer one
+        var pathToken = new CancellationTokenSource();
+        steering.PathfindToken = pathToken;
 
         var flags = _pathfindingSystem.GetFlags(uid);
 
@@ -450,10 +452,15 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
             xform.Coordinates,
             steering.Coordinates,
             steering.Range,
-            steering.PathfindToken.Token,
+            pathToken.Token,
             flags);
 
-        steering.PathfindToken = null;
+        // #Astra Added - a cancelled request now returns NoPath at once; it must not count as a failed path
+        if (pathToken.IsCancellationRequested)
+            return;
+
+        if (steering.PathfindToken == pathToken)
+            steering.PathfindToken = null;
 
         if (result.Result == PathResult.NoPath)
         {

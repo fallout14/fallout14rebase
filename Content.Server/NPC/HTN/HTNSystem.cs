@@ -176,6 +176,10 @@ public sealed partial class HTNSystem : EntitySystem
     /// <summary>
     /// Forces the NPC to replan.
     /// </summary>
+    /// <remarks>
+    /// #Astra Added - this only lets the next plan start early; a running plan stays unless the new one ranks higher.
+    /// To drop the running plan as well, use ForceReplan (Content.FT14/Server/_ft14/NPC/HTNSystem.Astra.cs).
+    /// </remarks>
     [PublicAPI]
     public void Replan(HTNComponent component)
     {
@@ -206,8 +210,16 @@ public sealed partial class HTNSystem : EntitySystem
                 return;
             }
 
+            // #Astra Added - the cursor counts every entry looked at, not just the ones updated. NPCs skipped below
+            // (disabled, plan job still running) used to leave it short, so the next tick re-ran NPCs it had already done.
+            // Counting before the work also means an NPC that throws cannot pin the cursor on itself (FLOW-13).
+            count++;
+
             if (!comp.Enabled)
+            {
+                comp.LastUpdateTime = default; // #Astra Added - time spent disabled is not time owed to its timers
                 continue;
+            }
 
             if (comp.PlanningJob != null)
             {
@@ -217,7 +229,15 @@ public sealed partial class HTNSystem : EntitySystem
                     _npc.SleepNPC(uid);
                     var exc = comp.PlanningJob.Exception;
                     RemComp<HTNComponent>(uid);
+                    // #Astra Edited - FLOW-13: release builds drop this one NPC and carry on with the rest.
+                    // Debug and test builds still throw, same as every other EXCEPTION_TOLERANCE site.
+#if EXCEPTION_TOLERANCE
+                    Log.Error($"Removed HTN from {ToPrettyString(uid)} after its planning job threw: {exc}");
+                    count--; // it has left the query, so everything after it moved up one
+                    continue;
+#else
                     throw exc;
+#endif
                 }
 
                 // If a new planning job has finished then handle it.
@@ -229,21 +249,20 @@ public sealed partial class HTNSystem : EntitySystem
                 // If old traversal is better than new traversal then ignore the new plan
                 if (comp.Plan != null && comp.PlanningJob.Result != null)
                 {
-                    var oldMtr = comp.Plan.BranchTraversalRecord;
-                    var mtr = comp.PlanningJob.Result.BranchTraversalRecord;
-
-                    for (var i = 0; i < oldMtr.Count; i++)
-                    {
-                        if (i < mtr.Count && oldMtr[i] > mtr[i])
-                        {
-                            newPlanBetter = true;
-                            break;
-                        }
-                    }
+                    // #Astra Edited - FLOW-03: the first branch index that differs decides, see IsBetterPlan.
+                    // Before, any lower index at any depth won, so [1,0] replaced [0,2].
+                    newPlanBetter = IsBetterPlan(comp.Plan.BranchTraversalRecord, comp.PlanningJob.Result.BranchTraversalRecord);
                 }
 
                 if (comp.Plan == null || newPlanBetter)
                 {
+                    // #Astra Added - FLOW-13: swapping plans runs operator shutdown and startup code too, so it gets the
+                    // same isolation as the update, and ForceReplan from inside it waits until the swap is done.
+                    _updating = comp;
+                    // #Astra Edited - C8: the try is there in every build so the finally below always clears _updating.
+                    // Debug and test builds have no catch and a throw left it set for the rest of the run.
+                    try
+                    {
                     comp.CheckServices = false;
 
                     if (comp.Plan != null)
@@ -258,6 +277,25 @@ public sealed partial class HTNSystem : EntitySystem
                     if (comp.Plan != null)
                     {
                         StartupTask(comp.Plan.Tasks[comp.Plan.Index], comp.Blackboard, comp.Plan.Effects[comp.Plan.Index]);
+                    }
+                    // #Astra Added - FLOW-12: remember that the planner found nothing to do
+                    else
+                    {
+                        RecordFailure(comp, HTNFailureKind.NoValidBranch, null);
+                    }
+                    }
+#if EXCEPTION_TOLERANCE
+                    catch (Exception e)
+                    {
+                        DropPlanAfterException(uid, comp, e);
+                        comp.PlanningJob = null;
+                        comp.PlanningToken = null;
+                        continue;
+                    }
+#endif
+                    finally
+                    {
+                        _updating = null; // #Astra Edited - C8: was cleared on the normal path and in the catch only
                     }
 
                     // Send debug info
@@ -274,6 +312,8 @@ public sealed partial class HTNSystem : EntitySystem
                             var level = -1;
                             AppendDebugText(root, text, comp.Plan.BranchTraversalRecord, btr, ref level);
                         }
+
+                        AppendFailureTrace(comp, text); // #Astra Added - FLOW-12: showhtn says why the last plan ended
 
                         RaiseNetworkEvent(new HTNMessage()
                         {
@@ -292,8 +332,9 @@ public sealed partial class HTNSystem : EntitySystem
                 comp.PlanningToken = null;
             }
 
-            Update(comp, frameTime);
-            count++;
+            // #Astra Edited - FLOW-04 and FLOW-13: the NPC gets the time since it last ran, not one tick's worth,
+            // and in release builds an operator that throws only costs that NPC its plan. count++ moved to the top of the loop.
+            UpdateIsolated(uid, comp, frameTime);
             updates++;
         }
 
@@ -392,8 +433,10 @@ public sealed partial class HTNSystem : EntitySystem
                 case HTNOperatorStatus.Continuing:
                     break;
                 case HTNOperatorStatus.Failed:
+                    RecordFailure(component, HTNFailureKind.OperatorFailed, currentTask); // #Astra Added - FLOW-12
                     ShutdownTask(currentOperator, blackboard, status);
                     ShutdownPlan(component);
+                    PlanEnded(component, true); // #Astra Added - replan after a short floor, not a full cooldown
                     break;
                 // Operator completed so go to the next one.
                 case HTNOperatorStatus.Finished:
@@ -404,6 +447,7 @@ public sealed partial class HTNSystem : EntitySystem
                     if (component.Plan.Tasks.Count <= component.Plan.Index)
                     {
                         ShutdownPlan(component);
+                        PlanEnded(component, false); // #Astra Added - replan on the next update, not after a full cooldown
                         break;
                     }
 

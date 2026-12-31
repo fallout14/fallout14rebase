@@ -5,6 +5,7 @@
   categories: [ HideSpawnMenu ]
   description: Why are you even reading this?
   components:
+  - type: NPCNoPost # #Astra Added - a pet stays where its owner leaves it, it does not walk back to where it was spawned
   - type: NpcFactionMember
     factions:
       - SimpleNeutral

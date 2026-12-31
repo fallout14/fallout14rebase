@@ -101,22 +101,22 @@ public sealed class PerformanceCVars : CVars
     public static readonly CVarDef<float> HTNReplanRate =
         CVarDef.Create("misfits.htn_replan_rate", 5f, CVar.SERVERONLY);
 
-    // #Cythisiax Added - NPCs take turns thinking on different ticks
-    // turn off to make them all think on the same tick again
-    public static readonly CVarDef<bool> HTNStagger =
-        CVarDef.Create("misfits.htn_stagger", true, CVar.SERVERONLY);
-
-    // #Cythisiax Added - how many seconds an NPC with nothing to do waits before planning again
-    // picked at random between min and max, set max to 0 to turn it off
-    public static readonly CVarDef<float> HTNIdleReplanMin =
-        CVarDef.Create("misfits.htn_idle_replan_min", 0.5f, CVar.SERVERONLY); // #Cythisiax Changed - was 1, idle mobs look around a bit more often
-
-    public static readonly CVarDef<float> HTNIdleReplanMax =
-        CVarDef.Create("misfits.htn_idle_replan_max", 1f, CVar.SERVERONLY); // #Cythisiax Changed - was 2, idle mobs look around a bit more often
+    // #Astra Removed - HTNStagger, HTNIdleReplanMin and HTNIdleReplanMax (misfits.htn_stagger,
+    // misfits.htn_idle_replan_min/max). Nothing read them and the behaviour they described does not exist here.
 
     // #Cythisiax Added - a path search gives up after checking this many tiles, 0 means no limit
+    // #Astra Edited - now read by the customizable A* (PathfindingSystem.AStarCustom.cs) as a total across all
+    // of a request's time slices; it used to be read nowhere. Default was 8192, now 2048: four times Wizden's
+    // 512, enough for a detour of about 50 tiles to a target 18 tiles away, and a search that hits it at the
+    // animals' 225 tiles per tick gives up in about 9 ticks instead of flooding the whole grid.
     public static readonly CVarDef<int> NPCPathMaxExpansions =
-        CVarDef.Create("misfits.npc_path_max_expansions", 8192, CVar.SERVERONLY);
+        CVarDef.Create("misfits.npc_path_max_expansions", 2048, CVar.SERVERONLY);
+
+    // #Astra Added - in the customizable A*, breaking through something costs at least this many tiles of
+    // walking, so mobs only smash tables, fences and doors when the way around is longer than that.
+    // 10 is the flat cost Wizden's pathfinder adds for smashing. 0 gives the old behaviour.
+    public static readonly CVarDef<float> NPCPathSmashCostFloor =
+        CVarDef.Create("misfits.npc_path_smash_cost_floor", 10f, CVar.SERVERONLY);
 
     // #Cythisiax Added - bullets draw a line from where they were to where they are each tick and hit the first
     // thing on it, so fast bullets can't skip past people between physics steps. Turn off if it misbehaves.

@@ -38,13 +38,20 @@ public abstract class PathRequest
 
     #endregion
 
+    // #Astra Added - ECS-04: the caller's token, read by PathfindingSystem.Update to drop a cancelled request
+    public readonly CancellationToken CancelToken;
+
     public PathRequest(EntityCoordinates start, PathFlags flags, int layer, int mask, CancellationToken cancelToken)
     {
         Start = start;
         Flags = flags;
         CollisionLayer = layer;
         CollisionMask = mask;
-        Tcs = new TaskCompletionSource<PathResult>(cancelToken);
+        // #Astra Edited - ECS-04: the token was passed here as the task's state object, which does nothing, so no request
+        // was ever cancelled. The task is deliberately not moved to Canceled: every caller awaits it, some from async void,
+        // and would throw. A cancelled request ends with NoPath instead.
+        CancelToken = cancelToken;
+        Tcs = new TaskCompletionSource<PathResult>();
     }
 }
 

@@ -428,6 +428,16 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 3
     baseSprintSpeed : 5 #Misfits Tweak - reduced from 6, cazadors were too fast to outrun
+  # #Astra Added - cazadors spot players 1.5 tiles later than the default 10, playtest found Caz Valley too much
+  # with packs joining in. Once fighting they still chase to 10. A child blackboard replaces the parent one,
+  # so the insect base keys are copied here.
+  - type: HTN
+    blackboard:
+      NavSmash: !type:Bool true
+      MeleeRange: !type:Single 1.5
+      FleeHealthFraction: !type:Single 0.25
+      VisionRadius: !type:Single 8.5
+      AggroVisionRadius: !type:Single 10.0
   - type: Sprite
     drawdepth: Mobs
     layers:
