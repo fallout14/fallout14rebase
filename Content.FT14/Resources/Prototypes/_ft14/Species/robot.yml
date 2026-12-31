@@ -8,12 +8,12 @@
 - type: species
   id: RobotMrHandy
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-mr-handy
   roundStart: true
   order: 10 # #Misfits Change: robots last
@@ -36,12 +36,12 @@
 - type: species
   id: RobotProtectron
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-protectron
   roundStart: true
   order: 11 # #Misfits Change: robots last
@@ -63,12 +63,12 @@
 - type: species
   id: RobotProtectronPolice
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-protectron-police
   roundStart: true
   order: 14 # #Misfits Add: hidden from main selector, used by Robot Model picker
@@ -90,12 +90,12 @@
 - type: species
   id: RobotProtectronBuilder
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-protectron-builder
   roundStart: true
   order: 15 # #Misfits Add: hidden from main selector, used by Robot Model picker
@@ -117,12 +117,12 @@
 - type: species
   id: RobotProtectronFire
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-protectron-fire
   roundStart: true
   order: 16 # #Misfits Add: hidden from main selector, used by Robot Model picker
@@ -144,12 +144,12 @@
 - type: species
   id: RobotProtectronTribal
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-protectron-tribal
   roundStart: false # #Cythisiax Edited - faction robots lose their personal look, this body is only picked inside the Willowers robot slot now
   order: 21 # hidden from main selector, used by Robot Model picker
@@ -171,12 +171,12 @@
 - type: species
   id: RobotSecuritron
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-securitron-gray
   roundStart: true
   order: 22
@@ -198,12 +198,12 @@
 - type: species
   id: RobotSecuritronBlue
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-securitron-blue
   roundStart: true
   order: 23
@@ -225,12 +225,12 @@
 - type: species
   id: RobotSecuritronBrown
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-securitron-brown
   roundStart: true
   order: 24
@@ -252,12 +252,12 @@
 - type: species
   id: RobotSecuritronRed
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-securitron-red
   roundStart: true
   order: 25
@@ -279,12 +279,12 @@
 - type: species
   id: RobotSecuritronYellow
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-securitron-yellow
   roundStart: true
   order: 26
@@ -306,12 +306,12 @@
 - type: species
   id: RobotMrGutsy
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-mr-gutsy
   roundStart: true
   order: 12 # #Misfits Change: robots last
@@ -333,12 +333,12 @@
 - type: species
   id: RobotAssaultron
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-assaultron
   roundStart: true
   order: 13 # #Misfits Change: robots last
@@ -360,12 +360,12 @@
 - type: species
   id: RobotAssaultronTesla
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-assaultron-tesla
   roundStart: true
   order: 14 # #Misfits Add: hidden variant, used by Robot Model picker
@@ -387,12 +387,12 @@
 - type: species
   id: RobotSentryBot
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-sentrybot
   roundStart: true
   order: 17 # #Misfits Add: sentry bot species
@@ -415,12 +415,12 @@
 - type: species
   id: RobotSentryBotLaser
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-sentrybot-laser
   roundStart: true
   order: 18 # #Misfits Add: hidden variant, used by model picker
@@ -441,12 +441,12 @@
 - type: species
   id: RobotRobobrain
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-robobrain
   roundStart: true
   order: 19 # #Misfits Add: robobrain species
@@ -468,12 +468,12 @@
 - type: species
   id: RobotRobobrainLaser
   # #Cythisiax Fixed - without these the character voice defaults to MaleHuman and replaces the mob's own emote sounds
-  defaultSoundsBySex:
-  - UnisexSilicon
-  - UnisexSilicon
-  - UnisexSilicon
+  defaultSoundsBySex: # #OperatorExi Fixed - fork robot voice set; Wizden's UnisexSilicon has no laugh, sigh, cry, whistle, boop or whirr
+  - N14Robot
+  - N14Robot
+  - N14Robot
   voices:
-  - UnisexSilicon
+  - N14Robot
   name: species-name-robot-robobrain-laser
   roundStart: true
   order: 20 # #Misfits Add: hidden variant, used by model picker

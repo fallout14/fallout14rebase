@@ -10,8 +10,8 @@
     - type: InitialBody
       organs:
         Head: MisfitsHeadC27
-        Brain: OrganHumanBrain
-        Eyes: OrganHumanEyes
+        Brain: F14OrganPositronicBrain # #OperatorExi Fixed - was OrganHumanBrain; a gibbed C-27 dropped an organic brain
+        Eyes: F14OrganC27Eyes # #OperatorExi Fixed - was OrganHumanEyes
         Torso: MisfitsTorsoC27
         ArmRight: MisfitsRightArmC27
         ArmLeft: MisfitsLeftArmC27
@@ -31,8 +31,8 @@
     - type: InitialBody
       organs:
         Head: MisfitsHeadC27
-        Brain: OrganHumanBrain
-        Eyes: OrganHumanEyes
+        Brain: F14OrganPositronicBrain # #OperatorExi Fixed - was OrganHumanBrain; a gibbed C-27 dropped an organic brain
+        Eyes: F14OrganC27Eyes # #OperatorExi Fixed - was OrganHumanEyes
         Torso: MisfitsTorsoC27
         ArmRight: MisfitsRightArmC27
         ArmLeft: MisfitsLeftArmC27
@@ -52,8 +52,8 @@
     - type: InitialBody
       organs:
         Head: MisfitsHeadC27
-        Brain: OrganHumanBrain
-        Eyes: OrganHumanEyes
+        Brain: F14OrganPositronicBrain # #OperatorExi Fixed - was OrganHumanBrain; a gibbed C-27 dropped an organic brain
+        Eyes: F14OrganC27Eyes # #OperatorExi Fixed - was OrganHumanEyes
         Torso: MisfitsTorsoC27
         Heart: OrganHumanHeart
         Stomach: MisfitsOrganC27IntegratorStomach
@@ -75,8 +75,8 @@
     - type: InitialBody
       organs:
         Head: MisfitsHeadC27
-        Brain: OrganHumanBrain
-        Eyes: OrganHumanEyes
+        Brain: F14OrganPositronicBrain # #OperatorExi Fixed - was OrganHumanBrain; a gibbed C-27 dropped an organic brain
+        Eyes: F14OrganC27Eyes # #OperatorExi Fixed - was OrganHumanEyes
         Torso: MisfitsTorsoC27
         ArmRight: MisfitsRightArmC27
         ArmLeft: MisfitsLeftArmC27

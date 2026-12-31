@@ -13,6 +13,7 @@
   - type: ClothingSpeedModifier
     walkModifier: 1
     sprintModifier: 0.9
+  - type: StrengthIgnoreClothingSlowdown # #OperatorExi Fixed - enough Strength ignores duffel slowdown, as before the rebase
   - type: HeldSpeedModifier
 
 - type: entity

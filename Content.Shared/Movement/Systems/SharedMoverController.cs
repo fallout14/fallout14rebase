@@ -578,6 +578,10 @@ public abstract partial class SharedMoverController : VirtualController
             return sound != null;
         }
 
+        // #OperatorExi Fixed - armor footsteps and barefoot-silent species, see SharedMoverController.F14.cs
+        if (TryGetF14FootstepSound(uid, out sound))
+            return sound != null;
+
         if (_inventory.TryGetSlotEntity(uid, "shoes", out var shoes) &&
             FootstepModifierQuery.TryComp(shoes, out var modifier))
         {

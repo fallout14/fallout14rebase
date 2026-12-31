@@ -2,7 +2,7 @@
 # carries a brain (to hold the mind) and eyes; the fork's micro pump had no metabolizer and the IPC organ sprites were
 # not carried over, so the human organ sprites stand in.
 - type: entity
-  parent: OrganHumanBrain
+  parent: F14OrganPositronicBrain # #OperatorExi Fixed - was OrganHumanBrain, an edible organic brain
   id: F14OrganIPCBrain
   name: positronic brain
   suffix: ipc

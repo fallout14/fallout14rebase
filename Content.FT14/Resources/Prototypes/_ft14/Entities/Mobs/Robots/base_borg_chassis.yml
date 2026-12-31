@@ -154,6 +154,7 @@
   - type: Speech
     speechVerb: Robotic
     speechSounds: Pai
+    allowedEmotes: [ Laugh, Sigh, Whistle, Crying ] # #OperatorExi Fixed - Wizden blocks these for SiliconEmotes; fork robots had them
   - type: Vocal # #Misfits Change: fallback robot emotes for chassis that do not override a model-specific profile
     emoteSounds: N14Robot
   - type: UnblockableSpeech

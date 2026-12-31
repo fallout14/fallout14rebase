@@ -96,10 +96,11 @@
     autoRot: true
     offset: "0, 0.4" # shine from the top, not bottom of the computer
     castShadows: false
-# pending-ref:   - type: EmitSoundOnUIOpen
-# pending-ref:     sound:
-# pending-ref:       # #Misfits Change: Swap the generic keyboard collection for imported Fallout terminal taps.
-# pending-ref:       collection: N14TerminalKeyboard
+  # #OperatorExi Fixed - restored terminal key tap sounds (N14TerminalKeyboard now defined in SoundCollections/ambience_ft14.yml)
+  - type: EmitSoundOnUIOpen
+    sound:
+      # #Misfits Change: Swap the generic keyboard collection for imported Fallout terminal taps.
+      collection: N14TerminalKeyboard
   - type: Appearance
   - type: GenericVisualizer
     visuals:

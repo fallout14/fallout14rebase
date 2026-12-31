@@ -13,3 +13,38 @@
     specialDigestible:
       components:
       - Edible
+
+# #OperatorExi Added - robot brain and eyes. The C-27 and IPC bodies carried OrganHumanBrain / OrganHumanEyes, so a
+# gibbed robot dropped an edible human brain. These are built on the non-organic organ bases: no Edible, no meat
+# solution, no brain burger. The brain keeps what holds the mind (Brain, ghost input), as OrganBaseBrain does.
+- type: entity
+  parent: [ OrganBase, OrganBaseChildInternal ]
+  id: F14OrganPositronicBrain
+  name: positronic brain
+  description: An artificial brain from a robot chassis. Whoever ran the frame is still in there.
+  components:
+  - type: GibbableOrgan
+  - type: Organ
+    category: Brain
+  - type: Sprite
+    sprite: Objects/Specific/Robotics/mmi.rsi
+    state: posibrain
+  - type: Input
+    context: "ghost"
+  - type: Brain
+  - type: InputMover
+  - type: Examiner
+  - type: BlockMovement
+
+- type: entity
+  parent: OrganBaseEyes
+  id: F14OrganC27Eyes
+  name: optical sensors
+  description: A matched pair of robot eyes.
+  components:
+  - type: Sprite
+    sprite: Mobs/Species/Human/organs.rsi # no robot eye sprite exists; the eyeball states stand in
+  - type: Appearance
+  - type: VisualOrganMarkings
+    markingData:
+      group: Human # same group the body had through OrganHumanEyes, so saved characters keep their eye markings

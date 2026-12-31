@@ -62,11 +62,12 @@
       400: Dead
     allowRevives: true # #Misfits Add (Phase F) - auto-revive when healed below crit per spec
   - type: Physics
-  # #Cythisiax Removed - TraitSpeedModifier .4 stacked on the base speed and made C27 crawl; fork speed came from leg MovementBodyPart (3.125/5.625)
+  # #Cythisiax Removed - TraitSpeedModifier .4 stacked on the base speed and made C27 crawl
+  # #OperatorExi Edited - the old 0.4 is folded into the base speed below; before the rebase it multiplied the summed leg speed (3.125/5.625 per leg)
   # - type: TraitSpeedModifier
   - type: MovementSpeedModifier
-    baseWalkSpeed: 3.125 # #Cythisiax Edited - fork leg speed (Wizden has no leg speed)
-    baseSprintSpeed: 5.625 # #Cythisiax Edited - fork leg speed
+    baseWalkSpeed: 2.5 # #OperatorExi Fixed - old effective speed (2 legs x 3.125 x 0.4 trait modifier)
+    baseSprintSpeed: 4.5 # #OperatorExi Fixed - old effective speed (2 legs x 5.625 x 0.4 trait modifier)
   - type: SlowOnDamage # #Cythisiax Added - same damage slowdown as live
     speedModifierThresholds:
       60: 0.75
@@ -89,7 +90,7 @@
     speechSounds: Pai
   - type: Vocal # Misfit change, robotic scream
     wilhelm: "/Audio/_ft14/Voice/IPC/wilhelm.ogg"
-    emoteSounds: UnisexSilicon # #Cythisiax Edited - Wizden's silicon emote set; the fork's EE UnisexIPC set also carried cat sounds
+    emoteSounds: N14Robot # #OperatorExi Fixed - fork robot set (the fork's EE UnisexIPC set also carried cat sounds; N14Robot does not)
   - type: TypingIndicator
     proto: robot
   - type: LanguageKnowledge # #Misfits Fix - use N14 language IDs (TauCetiBasic/RobotTalk are SS14 upstream only)
@@ -120,7 +121,38 @@
   # #Misfits Add (Phase F) - Glass-shard immunity. C-27 frames don't have proper shoes; spec
   # explicitly waives the broken-glass stun penalty for them.
   - type: ProtectedFromStepTriggers
-  - type: Repairable
+  - type: Repairable # #OperatorExi Fixed - a bare Repairable cleared all damage in one weld; old welder values back
+    damage:
+      types:
+        Blunt: -15
+        Slash: -15
+        Piercing: -15
+    doAfterDelay: 3
+    fuelCost: 5
+    autoDoAfter: false
+  - type: Destructible # #OperatorExi Fixed - C-27 lost the gib and ash thresholds it inherited before the rebase
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 1000
+      behaviors:
+      - !type:GibBehavior { }
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 1500
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawnInContainer: true
+        spawn:
+          Ash:
+            min: 1
+            max: 1
+      - !type:BurnBodyBehavior
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MeatLaserImpact
    # #Misfits Adds natural welding protection.
   - type: EyeProtection
   # #Misfits Add (Phase F) - Sleep self-repair / passive maintenance protocols. Heals all

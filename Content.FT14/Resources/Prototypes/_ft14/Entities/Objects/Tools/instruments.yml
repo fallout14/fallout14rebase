@@ -223,5 +223,9 @@
     - back
     - suitStorage # #Cythisiax Fixed - guitars also go in the gun (suit storage) slot, as on the Wizden base
     sprite: Objects/Fun/Instruments/rockguitar.rsi
+  # #OperatorExi Fixed - restored the guitar hit sound (merges into the MeleeWeapon inherited from RockGuitarInstrument)
+  - type: MeleeWeapon
+    soundHit:
+      path: /Audio/_ft14/Weapons/Melee/electricguitarhit.ogg
   - type: StaticPrice # Forge-Add
     price: 15

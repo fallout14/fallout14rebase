@@ -26,7 +26,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Popups;
-using Content.Shared.StatusEffect; // #Cythisiax Added - to take the surrender freeze back off
+using Content.Shared.StatusEffectNew; // #OperatorExi Fixed - the surrender stun is a new-style status effect, the old system could not remove it
 using Content.Shared.Standing;
 using Content.Shared.Stunnable;
 using Content.Shared.Verbs;
@@ -1212,7 +1212,7 @@ public sealed partial class FactionWarSystem : EntitySystem
 
         war.Participants[joinerNetEntity] = invite.Side;
         _warParticipants[joinerNetEntity] = (invite.WarKey, invite.Side);
-        _surrenderedParticipants.Remove(joinerNetEntity);
+        ReleaseSurrender(joinerNetEntity); // #OperatorExi Fixed - leaving the surrendered list also lifts the stun
         _observerParticipants.Remove(joinerNetEntity);
 
         war.History.Add(new WarHistoryEvent
@@ -1506,7 +1506,7 @@ public sealed partial class FactionWarSystem : EntitySystem
 
         war.Participants[targetNetEntity] = side;
         _warParticipants[targetNetEntity] = (war.WarKey, side);
-        _surrenderedParticipants.Remove(targetNetEntity);
+        ReleaseSurrender(targetNetEntity); // #OperatorExi Fixed - leaving the surrendered list also lifts the stun
 
         war.History.Add(new WarHistoryEvent
         {
@@ -1598,7 +1598,7 @@ public sealed partial class FactionWarSystem : EntitySystem
         war.Participants[observerNetEntity] = side;
         _warParticipants[observerNetEntity] = (war.WarKey, side);
         _observerParticipants.Add(observerNetEntity);
-        _surrenderedParticipants.Remove(observerNetEntity);
+        ReleaseSurrender(observerNetEntity); // #OperatorExi Fixed - leaving the surrendered list also lifts the stun
 
         war.History.Add(new WarHistoryEvent
         {
@@ -1757,7 +1757,7 @@ public sealed partial class FactionWarSystem : EntitySystem
         war.Participants[obsNetEntity] = side;
         _warParticipants[obsNetEntity] = (war.WarKey, side);
         _observerParticipants.Add(obsNetEntity);
-        _surrenderedParticipants.Remove(obsNetEntity);
+        ReleaseSurrender(obsNetEntity); // #OperatorExi Fixed - leaving the surrendered list also lifts the stun
 
         war.History.Add(new WarHistoryEvent
         {
@@ -2035,6 +2035,13 @@ public sealed partial class FactionWarSystem : EntitySystem
             || session.Status == SessionStatus.Disconnected;
     }
 
+    // #OperatorExi Added - one place that takes a player off the surrendered list and lifts the surrender stun
+    private void ReleaseSurrender(NetEntity participant)
+    {
+        if (_surrenderedParticipants.Remove(participant) && TryGetEntity(participant, out var entity))
+            _statusEffects.TryRemoveStatusEffect(entity.Value, SharedStunSystem.StunId);
+    }
+
     private void RemoveWar(PlayerWarEntry war)
     {
         _activeWars.Remove(war.WarKey);
@@ -2060,8 +2067,7 @@ public sealed partial class FactionWarSystem : EntitySystem
 
             // #Cythisiax Fixed - surrendering froze you for 15 minutes and the war ending never undid it,
             // so people stayed stuck after the war was over. Now they get let go when the war ends
-            if (_surrenderedParticipants.Remove(entity) && TryGetEntity(entity, out var surrendered))
-                _statusEffects.TryRemoveStatusEffect(surrendered.Value, "Stun");
+            ReleaseSurrender(entity); // #OperatorExi Fixed - removed "Stun" from the old status system, which never held it
 
             _observerParticipants.Remove(entity); // #Misfits Add - clean up observer tracking
         }

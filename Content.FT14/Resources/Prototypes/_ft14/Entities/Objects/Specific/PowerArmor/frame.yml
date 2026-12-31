@@ -21,8 +21,11 @@
   - type: Vehicle
     canAttack: true
     transferDamage: false
+    # #OperatorExi Fixed - restored the old power armor enter sound (was the generic mech "nominal" voice line)
     entrySuccessSound: !type:SoundPathSpecifier
-      path: /Audio/Mecha/nominal.ogg
+      path: /Audio/_ft14/Effects/PowerArmor/PowerArmor_Enter_01.ogg
+      params:
+        volume: -12
     operatorWhitelist:
       components:
       - HumanoidProfile

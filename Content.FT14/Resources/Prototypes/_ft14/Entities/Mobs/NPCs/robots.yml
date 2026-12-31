@@ -1019,11 +1019,12 @@
           path: /Audio/_ft14/Mobs/Eyebot/robo_death.ogg
       - !type:DoActsBehavior
         acts: ["Destruction"]
-# pending-ref:   - type: AmbientSound
-# pending-ref:     range: 6
-# pending-ref:     volume: -3
-# pending-ref:     sound:
-# pending-ref:       collection: AmbienceEyebot
+  # #OperatorExi Fixed - restored Eyebot patriotic music loop (AmbienceEyebot now defined in SoundCollections/ambience_ft14.yml)
+  - type: AmbientSound
+    range: 6
+    volume: -3
+    sound:
+      collection: AmbienceEyebot
   - type: IdleSound #Misfits Change - layer in the dedicated Eyebot chatter set alongside the ambient music loop
   - type: SpamEmitSound #Misfits Change - periodic Eyebot beeps and announcements
     minInterval: 10

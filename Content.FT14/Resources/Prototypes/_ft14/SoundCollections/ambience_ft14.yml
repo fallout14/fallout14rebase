@@ -1,0 +1,114 @@
+# #OperatorExi Fixed - restored fork sound collections and localized area music that were lost in the rebase
+# (previously only present, unloaded, under F14Pending). The area music uses the Wizden `conditions`
+# (NearbyTilesPercentCondition) in place of the old `rules` prototypes.
+
+# #OperatorExi Fixed - terminal key taps (used by N14ComputerTerminalBasePowered EmitSoundOnUIOpen)
+- type: soundCollection
+  id: N14TerminalKeyboard
+  files:
+    - /Audio/_ft14/Machines/terminalkeytap01.ogg
+    - /Audio/_ft14/Machines/terminalmenuenter.ogg
+    - /Audio/_ft14/Machines/terminalmenucancel.ogg
+
+# #OperatorExi Fixed - Eyebot patriotic music loop (used by N14MobRobotEyebot AmbientSound)
+- type: soundCollection
+  id: AmbienceEyebot
+  files:
+    - /Audio/_ft14/Music/MUS_Patriotic_America.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_BattleHymn.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_BattleHymn_mono.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_Dixie.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_Montezuma.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_Presidential.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_Stars.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_Washington.ogg
+    - /Audio/_ft14/Music/MUS_Patriotic_Yankee.ogg
+
+# #OperatorExi Fixed - localized area ambience collections
+- type: soundCollection
+  id: N14AmbienceWastelandLocalized
+  files:
+    - /Audio/_ft14/Ambience/wasteland.ogg
+    - /Audio/_ft14/Ambience/bird_1.ogg
+    - /Audio/_ft14/Ambience/bird_2.ogg
+    - /Audio/_ft14/Ambience/bird_3.ogg
+    - /Audio/_ft14/Ambience/bird_4.ogg
+    - /Audio/_ft14/Ambience/bird_5.ogg
+    - /Audio/_ft14/Ambience/bird_6.ogg
+    - /Audio/_ft14/Ambience/bird_7.ogg
+    - /Audio/_ft14/Ambience/bird_8.ogg
+
+- type: soundCollection
+  id: N14AmbienceShackLocalized
+  files:
+    - /Audio/_ft14/Ambience/shack.ogg
+    - /Audio/_ft14/Ambience/building.ogg
+
+- type: soundCollection
+  id: N14AmbienceCaveLocalized
+  files:
+    - /Audio/_ft14/Ambience/cave.ogg
+
+- type: soundCollection
+  id: N14AmbienceVaultLocalized
+  files:
+    - /Audio/_ft14/Ambience/enclave_vault.ogg
+    - /Audio/_ft14/Ambience/vaulttec_vault.ogg
+
+# #OperatorExi Fixed - localized area music, ported from `rules: Near*` to inline conditions
+- type: ambientMusic
+  id: N14LocalizedWasteland
+  sound:
+    params:
+      volume: -12
+    collection: N14AmbienceWastelandLocalized
+  priority: 2
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    percent: 0.25
+    tiles:
+    - FloorWasteland
+    range: 3
+
+- type: ambientMusic
+  id: N14LocalizedShack
+  sound:
+    params:
+      volume: -11
+    collection: N14AmbienceShackLocalized
+  priority: 3
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    percent: 0.35
+    tiles:
+    - FloorDirtIndoors
+    range: 3
+
+- type: ambientMusic
+  id: N14LocalizedCave
+  sound:
+    params:
+      volume: -10
+    collection: N14AmbienceCaveLocalized
+  priority: 4
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    percent: 0.25
+    tiles:
+    - FloorCave
+    - FloorCaveDrought
+    range: 3
+
+- type: ambientMusic
+  id: N14LocalizedVault
+  sound:
+    params:
+      volume: -10
+    collection: N14AmbienceVaultLocalized
+  priority: 5
+  conditions:
+  - !type:NearbyTilesPercentCondition
+    percent: 0.25
+    tiles:
+    - FloorRockVault
+    range: 3

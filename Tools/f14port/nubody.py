@@ -74,7 +74,7 @@ DOLL_BASES = {"MobHumanDummy", "BaseSpeciesDummy"}
 PART_DROP = {"BodyPart", "MovementBodyPart", "Gibbable", "Ungibbable"}
 ORGAN_DROP = {"Organ", "Eyes", "Heart", "Liver", "Kidneys", "Lungs", "Ears", "Gibbable"}
 # Wizden entities the fork used as organs that are no organs on Wizden
-ORGAN_SWAPS = {"PositronicBrain": "OrganHumanBrain"}
+ORGAN_SWAPS = {"PositronicBrain": "F14OrganPositronicBrain"}  # a robot brain organ, not the edible human one
 # EE organ components (no Wizden component of that name) -> the organ's category
 EE_ORGAN_COMPONENTS = {"Eyes": "Eyes", "Heart": "Heart", "Liver": "Liver", "Kidneys": "Kidneys", "Ears": "Ears"}
 # EE organ bases -> Wizden

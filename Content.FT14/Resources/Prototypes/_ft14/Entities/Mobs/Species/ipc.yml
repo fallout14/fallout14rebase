@@ -66,7 +66,15 @@
   - type: ActiveRadio
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
-  - type: Repairable
+  - type: Repairable # #OperatorExi Fixed - a bare Repairable cleared all damage in one weld; old welder values back
+    damage:
+      types:
+        Blunt: -15
+        Slash: -15
+        Piercing: -15
+    doAfterDelay: 3
+    fuelCost: 5
+    autoDoAfter: false
   - type: ZombieImmune
   - type: ProtectedFromStepTriggers
   - type: Deathgasp
