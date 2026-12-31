@@ -52,3 +52,267 @@
   - !type:CharacterSpecialRequirement
     stat: Strength
     min: 8
+
+- type: trait
+  id: FT14BadCirculation
+  name: trait-name-FT14BadCirculation
+  description: trait-description-FT14BadCirculation
+  cost: 2
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: FT14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectBadCirculation
+
+- type: trait
+  id: FT14HeatIntolerance
+  name: trait-name-FT14HeatIntolerance
+  description: trait-description-FT14HeatIntolerance
+  cost: 3
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: FT14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectHeatIntolerance
+
+- type: trait
+  id: FT14PaperSkin
+  name: trait-name-FT14PaperSkin
+  description: trait-description-FT14PaperSkin
+  cost: 6
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: FT14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectPaperSkin
+
+- type: trait
+  id: FT14PoorClotting
+  name: trait-name-FT14PoorClotting
+  description: trait-description-FT14PoorClotting
+  cost: 2
+  category: Physical
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectPoorClotting
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - FT14ImpairedHematopoiesis
+
+- type: trait
+  id: FT14ImpairedHematopoiesis
+  name: trait-name-FT14ImpairedHematopoiesis
+  description: trait-description-FT14ImpairedHematopoiesis
+  cost: 4
+  category: Physical
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Bloodstream
+      bloodlossDamage:
+        types:
+          Bloodloss: 0.5
+      bloodlossHealDamage:
+        types:
+          Bloodloss: -0.25
+      bloodRefreshAmount: 0
+    removeExisting: false
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - FT14PoorClotting
+
+- type: trait
+  id: FT14WeakImmuneSystem
+  name: trait-name-FT14WeakImmuneSystem
+  description: trait-description-FT14WeakImmuneSystem
+  cost: 3
+  category: Physical
+  requirements:
+  - !type:CharacterItemGroupRequirement
+    group: FT14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectWeakImmuneSystem
+
+- type: trait
+  id: FT14OldKneeInjury
+  name: trait-name-FT14OldKneeInjury
+  description: trait-description-FT14OldKneeInjury
+  cost: 4
+  category: Physical
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - N14SittingDuck
+    - N14MovingAsset
+  - !type:CharacterSpecialRequirement
+    inverted: true
+    stat: Agility
+    min: 6
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: TraitSpeedModifier
+      walkModifier: 0.65
+      sprintModifier: 0.65
+      requiredTriggeredSpeedModifier: 0.65
+    removeExisting: false
+
+- type: trait
+  id: FT14Unrevivable
+  name: trait-name-FT14Unrevivable
+  description: trait-description-FT14Unrevivable
+  cost: 0
+  category: Physical
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - N14LifeGiver
+  - !type:CharacterSpecialRequirement
+    inverted: true
+    stat: Endurance
+    min: 5
+  - !type:CharacterJobRequirement
+    inverted: true
+    jobs:
+    # Brotherhood of Steel
+    - BoSWestElderCommander
+    - BoSMidPaladinCommander
+    - BoSHeadKnight
+    - BoSWestScribe
+    - BoSArchivist
+    # NCR Command
+    - NCRCommander
+    - NCRDoctor
+    - NCRLTCol
+    - NCRExecutiveOfficer
+    - NCRPlatoonLeader
+    - NCRRO
+    # NCR Rangers
+    - NCRChiefRanger
+    - NCRDagger
+    # NCR Military Police
+    - NCRProvost
+    - NCRMilitaryPoliceCaptain
+    # OSI
+    - OSIChiefScientist
+    # Caesar's Legion
+    - CaesarLegionLegate
+    - CaesarLegionPraetorian
+    - CaesarLegionCenturion
+    - CaesarLegionSpeculatore
+    - CaesarLegionOptio
+    - CaesarLegionPriestessOfMars
+    # Enclave
+    - EnclaveCommander
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: Unrevivable
+      analyzable: true
+      clonable: false
+    - type: Unclonable
+
+- type: trait
+  id: FT14BlastResistant
+  name: trait-name-FT14BlastResistant
+  description: trait-description-FT14BlastResistant
+  cost: -4
+  category: Physical
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Endurance
+    min: 7
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: ExplosionResistance
+      damageCoefficient: 0.8
+      worn: false
+    removeExisting: false
+
+- type: trait
+  id: FT14ElectricallyInsulated
+  name: trait-name-FT14ElectricallyInsulated
+  description: trait-description-FT14ElectricallyInsulated
+  cost: -3
+  category: Physical
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: Insulated
+    removeExisting: false
+  - !type:CharacterItemGroupRequirement
+    group: FT14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectElectricallyInsulated
+
+#- type: trait
+# id: FT14ThermalAwareness
+# name: trait-name-FT14ThermalAwareness
+# description: trait-description-FT14ThermalAwareness
+# cost: -8
+# category: Physical
+# requirements:
+# - !type:CharacterSpecialRequirement
+#   stat: Perception
+#   min: 8
+# specials:
+# - !type:AddComponentSpecial
+#   components:
+#   - type: ThermalVision
+#     pulseTime: 2.5
+#     toggleAction: FT14ThermalAwarenessAction
+#   removeExisting: false
+
+#- type: trait
+# id: FT14NightOwl
+# name: trait-name-FT14NightOwl
+# description: trait-description-FT14NightOwl
+# cost: -5
+# category: Physical
+# requirements:
+# - !type:CharacterSpecialRequirement
+#   stat: Perception
+#   min: 7
+# specials:
+# - !type:AddComponentSpecial
+#   components:
+#   - type: SwitchableNightVision
+#   removeExisting: false
+
+- type: trait
+  id: FT14TemperatureRegulated
+  name: trait-name-FT14TemperatureRegulated
+  description: trait-description-FT14TemperatureRegulated
+  cost: -1
+  category: Physical
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Endurance
+    min: 6
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: TemperatureProtection
+      coefficient: 0.8
+    removeExisting: false

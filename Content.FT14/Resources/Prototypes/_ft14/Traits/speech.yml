@@ -191,30 +191,29 @@
     - type: ReplacementAccent
       accent: n14RadioAnnouncer
 
-# Misfits - disabled for now, uncomment here and in CharacterItemGroups/speech.yml to re-enable.
-#- type: trait
-#  id: N14LegionLatinAccent
-#  category: Speech
-#  points: 1
-#  requirements:
-#  - !type:CharacterItemGroupRequirement
-#    group: N14SpeechAccents
-#  - !type:CharacterDepartmentRequirement
-#    departments:
-#    - CaesarLegion
-#  functions:
-#  - !type:TraitAddComponent
-#    components:
-#    - type: ReplacementAccent
-#      accent: n14LegionLatin
-
-    removeExisting: false
+- type: trait
+  id: N14LegionLatinAccent
+  name: trait-name-N14LegionLatinAccent
+  description: trait-description-N14LegionLatinAccent
   cost: 1
-
   category: Speech
   requirements:
   - !type:CharacterItemGroupRequirement
     group: N14SpeechAccents
+  - !type:CharacterLogicOrRequirement
+    requirements:
+    - !type:CharacterTraitRequirement
+      traits:
+      - LanguageNerd
+    - !type:CharacterTraitRequirement
+      traits:
+      - LanguageLatin
+  specials:
+  - !type:AddComponentSpecial
+    components:
+    - type: ReplacementAccent
+      accent: latin
+    removeExisting: false
 
 - type: trait
   id: N14GhoulRaspAccent  # #Cythisiax Edited - charlayer.py: EE trait converted to Wizden trait format
@@ -296,3 +295,27 @@
   requirements:
   - !type:CharacterItemGroupRequirement
     group: N14SpeechAccents
+
+- type: trait
+  id: FT14MutedSignLanguage
+  name: trait-name-FT14MutedSignLanguage
+  description: trait-description-FT14MutedSignLanguage
+  cost: 4
+  category: Speech
+  requirements:
+  - !type:CharacterTraitRequirement
+    inverted: true
+    traits:
+    - N14Muted
+    - N14SignLanguage
+  - !type:CharacterItemGroupRequirement
+    group: N14SpeechAccents
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - TraitStatusEffectMuted
+  - !type:TraitModifyLanguages
+    languagesSpoken:
+    - Sign
+    languagesUnderstood:
+    - Sign

@@ -21,3 +21,14 @@
     - N14OldTimerAccent
     - N14MisterHandyAccent
     - N14GermanAccent
+    - N14LegionLatinAccent
+
+- type: characterItemGroup
+  id: FT14DamageVulnerabilities
+  maxItems: 1
+  items:
+  - FT14BadCirculation
+  - FT14HeatIntolerance
+  - FT14WeakImmuneSystem
+  - FT14PaperSkin
+  - FT14ElectricallyInsulated
