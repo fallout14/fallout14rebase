@@ -20,7 +20,7 @@
     event: !type:SpecialMedicalHudToggleActionEvent
 
 - type: entity
-  id: F14ThermalAwarenessAction
+  id: FT14ThermalAwarenessAction
   parent: ToggleThermalVision
   name: Thermal Awareness
   description: Briefly activate thermal vision.

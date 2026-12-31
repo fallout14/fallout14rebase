@@ -24,10 +24,11 @@
     - N14LegionLatinAccent
 
 - type: characterItemGroup
-  id: F14DamageVulnerabilities
+  id: FT14DamageVulnerabilities
   maxItems: 1
   items:
-  - F14BadCirculation
-  - F14HeatIntolerance
-  - F14WeakImmuneSystem
-  - F14PaperSkin
+  - FT14BadCirculation
+  - FT14HeatIntolerance
+  - FT14WeakImmuneSystem
+  - FT14PaperSkin
+  - FT14ElectricallyInsulated

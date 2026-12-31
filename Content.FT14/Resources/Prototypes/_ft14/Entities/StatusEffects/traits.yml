@@ -1,15 +1,15 @@
 - type: entity
   parent: [ StatusEffectDamageModifierBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
-  id: F14TraitStatusEffectBadCirculation
+  id: FT14TraitStatusEffectBadCirculation
   components:
   - type: DamageModifierStatusEffect
     modifiers:
       coefficients:
-        Cold: 1.5
+        Cold: 2
 
 - type: entity
   parent: [ StatusEffectDamageModifierBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
-  id: F14TraitStatusEffectHeatIntolerance
+  id: FT14TraitStatusEffectHeatIntolerance
   components:
   - type: DamageModifierStatusEffect
     modifiers:
@@ -18,7 +18,7 @@
 
 - type: entity
   parent: [ StatusEffectDamageModifierBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
-  id: F14TraitStatusEffectPaperSkin
+  id: FT14TraitStatusEffectPaperSkin
   components:
   - type: DamageModifierStatusEffect
     modifiers:
@@ -29,7 +29,7 @@
 
 - type: entity
   parent: [ BloodstreamStatusEffectBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
-  id: F14TraitStatusEffectPoorClotting
+  id: FT14TraitStatusEffectPoorClotting
   components:
   - type: HemophiliaStatusEffect
     bleedReductionMultiplier: 0.5
@@ -37,7 +37,7 @@
 
 - type: entity
   parent: [ StatusEffectDamageModifierBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
-  id: F14TraitStatusEffectWeakImmuneSystem
+  id: FT14TraitStatusEffectWeakImmuneSystem
   components:
   - type: DamageModifierStatusEffect
     modifiers:
@@ -45,3 +45,12 @@
         Poison: 1.3
         Cellular: 1.3
         Caustic: 1.3
+
+- type: entity
+  parent: [ StatusEffectDamageModifierBase, TraitStatusEffectBase, ChangelingStatusEffectBase ]
+  id: FT14TraitStatusEffectElectricallyInsulated
+  components:
+  - type: DamageModifierStatusEffect
+    modifiers:
+      coefficients:
+        Shock: 0.5

@@ -375,72 +375,72 @@ trait-name-N14SpecialLuck = Luck
 trait-description-N14SpecialLuck =
     Deal slightly more ranged and melee damage, but lose a little stamina resilience.
 
-trait-name-F14BadCirculation = Bad Circulation
-trait-description-F14BadCirculation =
+trait-name-FT14BadCirculation = Bad Circulation
+trait-description-FT14BadCirculation =
     Your blood circulation is poor, leaving your extremities especially vulnerable to cold.
-    You take [color=red]50% more Cold damage[/color].
+    You take [color=red]double Cold damage[/color].
 
-trait-name-F14HeatIntolerance = Heat Intolerance
-trait-description-F14HeatIntolerance =
+trait-name-FT14HeatIntolerance = Heat Intolerance
+trait-description-FT14HeatIntolerance =
     Your body struggles to regulate its temperature.
     You take [color=red]50% more Heat damage[/color].
 
-trait-name-F14PaperSkin = Paper Skin
-trait-description-F14PaperSkin =
+trait-name-FT14PaperSkin = Paper Skin
+trait-description-FT14PaperSkin =
     Your skin bruises and tears far more easily than normal, offering little protection against physical trauma.
     You take [color=red]30% more Blunt, Slash and Piercing damage[/color].
 
-trait-name-F14PoorClotting = Poor Clotting
-trait-description-F14PoorClotting =
+trait-name-FT14PoorClotting = Poor Clotting
+trait-description-FT14PoorClotting =
     Your blood struggles to clot properly.
     Natural bleeding reduction is [color=red]50% less effective[/color].
 
-trait-name-F14ImpairedHematopoiesis = Impaired Hematopoiesis
-trait-description-F14ImpairedHematopoiesis =
+trait-name-FT14ImpairedHematopoiesis = Impaired Hematopoiesis
+trait-description-FT14ImpairedHematopoiesis =
     Your body cannot naturally replenish lost blood.
     Your blood volume will not recover on its own, but blood transfusions and suitable medical treatments can still restore it.
 
-trait-name-F14WeakImmuneSystem = Weak Immune System
-trait-description-F14WeakImmuneSystem =
+trait-name-FT14WeakImmuneSystem = Weak Immune System
+trait-description-FT14WeakImmuneSystem =
     Your body is particularly vulnerable to toxins and cellular damage.
     You take [color=red]30% more Poison, Cellular and Caustic damage[/color].
 
-trait-name-F14OldKneeInjury = Old Knee Injury
-trait-description-F14OldKneeInjury =
+trait-name-FT14OldKneeInjury = Old Knee Injury
+trait-description-FT14OldKneeInjury =
     An old injury never quite healed properly.
     Your walking and sprinting speed are permanently [color=red]reduced by 35%[/color].
 
-trait-name-F14Unrevivable = Unrevivable
-trait-description-F14Unrevivable =
+trait-name-FT14Unrevivable = Unrevivable
+trait-description-FT14Unrevivable =
     Something about your biology makes you incompatible with conventional revival.
     Once you die, you [color=red]cannot be brought back[/color] through defibrillation or cloning.
 
-trait-name-F14MutedSignLanguage = Muted + Sign
-trait-description-F14MutedSignLanguage =
+trait-name-FT14MutedSignLanguage = Muted + Sign
+trait-description-FT14MutedSignLanguage =
     You are unable to communicate through spoken language.
     You can understand and communicate through sign language instead.
 
-trait-name-F14NightOwl = Night Owl
-trait-description-F14NightOwl =
+trait-name-FT14NightOwl = Night Owl
+trait-description-FT14NightOwl =
     Your eyes have adapted to the darkness.
     You can toggle natural night vision without requiring equipment.
 
-trait-name-F14BlastResistant = Blast Resistant
-trait-description-F14BlastResistant =
+trait-name-FT14BlastResistant = Blast Resistant
+trait-description-FT14BlastResistant =
     Years of exposure to explosions have left you unusually resilient.
     You take 20% less damage from explosions.
 
-trait-name-F14ElectricallyInsulated = Electrically Insulated
-trait-description-F14ElectricallyInsulated =
+trait-name-FT14ElectricallyInsulated = Electrically Insulated
+trait-description-FT14ElectricallyInsulated =
     Your body naturally resists electrical currents.
-    You are less susceptible to electrical shocks.
+    You are less susceptible to electrical shocks and take [color=red]50% less Shock damage[/color].
 
-trait-name-F14TemperatureRegulated = Temperature Regulated
-trait-description-F14TemperatureRegulated =
+trait-name-FT14TemperatureRegulated = Temperature Regulated
+trait-description-FT14TemperatureRegulated =
     Your body adjusts to environmental temperature changes more efficiently.
     You heat up and cool down more slowly.
 
-trait-name-F14ThermalAwareness = Thermal Awareness
-trait-description-F14ThermalAwareness =
+trait-name-FT14ThermalAwareness = Thermal Awareness
+trait-description-FT14ThermalAwareness =
     Your eyes can detect thermal signatures.
     You periodically receive a thermal vision sweep.

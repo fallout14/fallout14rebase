@@ -297,9 +297,9 @@
     group: N14SpeechAccents
 
 - type: trait
-  id: F14MutedSignLanguage
-  name: trait-name-F14MutedSignLanguage
-  description: trait-description-F14MutedSignLanguage
+  id: FT14MutedSignLanguage
+  name: trait-name-FT14MutedSignLanguage
+  description: trait-description-FT14MutedSignLanguage
   cost: 4
   category: Speech
   requirements:

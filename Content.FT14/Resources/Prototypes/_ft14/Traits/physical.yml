@@ -54,67 +54,67 @@
     min: 8
 
 - type: trait
-  id: F14BadCirculation
-  name: trait-name-F14BadCirculation
-  description: trait-description-F14BadCirculation
+  id: FT14BadCirculation
+  name: trait-name-FT14BadCirculation
+  description: trait-description-FT14BadCirculation
   cost: 2
   category: Physical
   requirements:
   - !type:CharacterItemGroupRequirement
-    group: F14DamageVulnerabilities
+    group: FT14DamageVulnerabilities
   specials:
   - !type:ApplyStatusEffectSpecial
     statusEffects:
-    - F14TraitStatusEffectBadCirculation
+    - FT14TraitStatusEffectBadCirculation
 
 - type: trait
-  id: F14HeatIntolerance
-  name: trait-name-F14HeatIntolerance
-  description: trait-description-F14HeatIntolerance
+  id: FT14HeatIntolerance
+  name: trait-name-FT14HeatIntolerance
+  description: trait-description-FT14HeatIntolerance
   cost: 3
   category: Physical
   requirements:
   - !type:CharacterItemGroupRequirement
-    group: F14DamageVulnerabilities
+    group: FT14DamageVulnerabilities
   specials:
   - !type:ApplyStatusEffectSpecial
     statusEffects:
-    - F14TraitStatusEffectHeatIntolerance
+    - FT14TraitStatusEffectHeatIntolerance
 
 - type: trait
-  id: F14PaperSkin
-  name: trait-name-F14PaperSkin
-  description: trait-description-F14PaperSkin
+  id: FT14PaperSkin
+  name: trait-name-FT14PaperSkin
+  description: trait-description-FT14PaperSkin
   cost: 6
   category: Physical
   requirements:
   - !type:CharacterItemGroupRequirement
-    group: F14DamageVulnerabilities
+    group: FT14DamageVulnerabilities
   specials:
   - !type:ApplyStatusEffectSpecial
     statusEffects:
-    - F14TraitStatusEffectPaperSkin
+    - FT14TraitStatusEffectPaperSkin
 
 - type: trait
-  id: F14PoorClotting
-  name: trait-name-F14PoorClotting
-  description: trait-description-F14PoorClotting
-  cost: 3
+  id: FT14PoorClotting
+  name: trait-name-FT14PoorClotting
+  description: trait-description-FT14PoorClotting
+  cost: 2
   category: Physical
   specials:
   - !type:ApplyStatusEffectSpecial
     statusEffects:
-    - F14TraitStatusEffectPoorClotting
+    - FT14TraitStatusEffectPoorClotting
   requirements:
   - !type:CharacterTraitRequirement
     inverted: true
     traits:
-    - F14ImpairedHematopoiesis
+    - FT14ImpairedHematopoiesis
 
 - type: trait
-  id: F14ImpairedHematopoiesis
-  name: trait-name-F14ImpairedHematopoiesis
-  description: trait-description-F14ImpairedHematopoiesis
+  id: FT14ImpairedHematopoiesis
+  name: trait-name-FT14ImpairedHematopoiesis
+  description: trait-description-FT14ImpairedHematopoiesis
   cost: 4
   category: Physical
   specials:
@@ -133,27 +133,27 @@
   - !type:CharacterTraitRequirement
     inverted: true
     traits:
-    - F14PoorClotting
+    - FT14PoorClotting
 
 - type: trait
-  id: F14WeakImmuneSystem
-  name: trait-name-F14WeakImmuneSystem
-  description: trait-description-F14WeakImmuneSystem
+  id: FT14WeakImmuneSystem
+  name: trait-name-FT14WeakImmuneSystem
+  description: trait-description-FT14WeakImmuneSystem
   cost: 3
   category: Physical
   requirements:
   - !type:CharacterItemGroupRequirement
-    group: F14DamageVulnerabilities
+    group: FT14DamageVulnerabilities
   specials:
   - !type:ApplyStatusEffectSpecial
     statusEffects:
-    - F14TraitStatusEffectWeakImmuneSystem
+    - FT14TraitStatusEffectWeakImmuneSystem
 
 - type: trait
-  id: F14OldKneeInjury
-  name: trait-name-F14OldKneeInjury
-  description: trait-description-F14OldKneeInjury
-  cost: 5
+  id: FT14OldKneeInjury
+  name: trait-name-FT14OldKneeInjury
+  description: trait-description-FT14OldKneeInjury
+  cost: 4
   category: Physical
   requirements:
   - !type:CharacterTraitRequirement
@@ -175,9 +175,9 @@
     removeExisting: false
 
 - type: trait
-  id: F14Unrevivable
-  name: trait-name-F14Unrevivable
-  description: trait-description-F14Unrevivable
+  id: FT14Unrevivable
+  name: trait-name-FT14Unrevivable
+  description: trait-description-FT14Unrevivable
   cost: 0
   category: Physical
   requirements:
@@ -231,9 +231,9 @@
     - type: Unclonable
 
 - type: trait
-  id: F14BlastResistant
-  name: trait-name-F14BlastResistant
-  description: trait-description-F14BlastResistant
+  id: FT14BlastResistant
+  name: trait-name-FT14BlastResistant
+  description: trait-description-FT14BlastResistant
   cost: -4
   category: Physical
   requirements:
@@ -249,9 +249,9 @@
     removeExisting: false
 
 - type: trait
-  id: F14ElectricallyInsulated
-  name: trait-name-F14ElectricallyInsulated
-  description: trait-description-F14ElectricallyInsulated
+  id: FT14ElectricallyInsulated
+  name: trait-name-FT14ElectricallyInsulated
+  description: trait-description-FT14ElectricallyInsulated
   cost: -3
   category: Physical
   specials:
@@ -259,11 +259,17 @@
     components:
     - type: Insulated
     removeExisting: false
+  - !type:CharacterItemGroupRequirement
+    group: FT14DamageVulnerabilities
+  specials:
+  - !type:ApplyStatusEffectSpecial
+    statusEffects:
+    - FT14TraitStatusEffectElectricallyInsulated
 
 #- type: trait
-# id: F14ThermalAwareness
-# name: trait-name-F14ThermalAwareness
-# description: trait-description-F14ThermalAwareness
+# id: FT14ThermalAwareness
+# name: trait-name-FT14ThermalAwareness
+# description: trait-description-FT14ThermalAwareness
 # cost: -8
 # category: Physical
 # requirements:
@@ -275,13 +281,13 @@
 #   components:
 #   - type: ThermalVision
 #     pulseTime: 2.5
-#     toggleAction: F14ThermalAwarenessAction
+#     toggleAction: FT14ThermalAwarenessAction
 #   removeExisting: false
 
 #- type: trait
-# id: F14NightOwl
-# name: trait-name-F14NightOwl
-# description: trait-description-F14NightOwl
+# id: FT14NightOwl
+# name: trait-name-FT14NightOwl
+# description: trait-description-FT14NightOwl
 # cost: -5
 # category: Physical
 # requirements:
@@ -295,10 +301,10 @@
 #   removeExisting: false
 
 - type: trait
-  id: F14TemperatureRegulated
-  name: trait-name-F14TemperatureRegulated
-  description: trait-description-F14TemperatureRegulated
-  cost: -3
+  id: FT14TemperatureRegulated
+  name: trait-name-FT14TemperatureRegulated
+  description: trait-description-FT14TemperatureRegulated
+  cost: -1
   category: Physical
   requirements:
   - !type:CharacterSpecialRequirement
