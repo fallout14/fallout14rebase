@@ -208,6 +208,9 @@
     refineResult:
     - id: MaterialWoodPlank1
       amount: 2
+  - type: Tag # FT14
+    tags:
+    - FT14GrinderChoppable
 
 - type: entity
   parent: [ProduceBase, BaseSlicingRefinable]
@@ -229,6 +232,9 @@
     qualityNeeded: Slicing
     refineResult:
     - id: SheetSteel1
+  - type: Tag # FT14
+    tags:
+    - FT14GrinderChoppable
 
 - type: entity
   parent: ProduceBaseRuminant

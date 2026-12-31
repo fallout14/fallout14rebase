@@ -134,3 +134,6 @@
 
 - type: Tag
   id: MisfitsPistol45
+
+- type: Tag
+  id: FT14GrinderChoppable # industrial grinder chops these instead of grinding them
