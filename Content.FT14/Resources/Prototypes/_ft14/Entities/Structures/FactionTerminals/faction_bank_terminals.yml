@@ -63,6 +63,7 @@
 - type: entity
   id: MisfitsATMNCR
   parent: MisfitsATMBase
+  name: Bank of Shady Sands ATM
   suffix: NCR
   components:
   - type: FactionBankTerminal
@@ -73,6 +74,7 @@
 - type: entity
   id: MisfitsATMLegion
   parent: MisfitsATMBase
+  name: Bank of Nova Canaan ATM
   suffix: Legion
   components:
   - type: FactionBankTerminal
@@ -83,6 +85,7 @@
 - type: entity
   id: MisfitsATMBoS
   parent: MisfitsATMBase
+  name: Bank of Steel ATM
   suffix: BoS
   components:
   - type: FactionBankTerminal
@@ -93,6 +96,7 @@
 - type: entity
   id: MisfitsATMVault
   parent: MisfitsATMBase
+  name: Vault-Tech ATM
   suffix: Vault
   components:
   - type: FactionBankTerminal
@@ -103,6 +107,7 @@
 - type: entity
   id: MisfitsATMTown
   parent: MisfitsATMBase
+  name: Bazaar Bank ATM
   suffix: Town
   components:
   - type: FactionBankTerminal
@@ -113,6 +118,7 @@
 - type: entity
   id: MisfitsATMWasteland
   parent: MisfitsATMBase
+  name: Blue Line credit union ATM
   suffix: Wasteland
   components:
   - type: FactionBankTerminal

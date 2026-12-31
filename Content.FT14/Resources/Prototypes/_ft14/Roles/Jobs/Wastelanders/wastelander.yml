@@ -106,13 +106,14 @@
     id: N14ClothingNeckDogtagsTrader # #Tytos add, waster trader has a special id to use his shop
     wallet: N14WalletCash
     pocket1: MisfitsWasterTraderFlatpack
-    pocket2: N14Multitool
+    pocket2: MisfitsWastelandBankFlatpack
   innerClothingSkirt: N14ClothingUniformJumpskirtFalloutBlack
   satchel: N14ClothingBackpackSatchelWastelanderFilled
   duffelbag: N14ClothingBackpackDuffelFilled
   storage: # Corvax-Change
     back:
     - N14BoxPlasticFilledWastelander
+    - N14Multitool
 
 - type: playTimeTracker
   id: Wastelander
