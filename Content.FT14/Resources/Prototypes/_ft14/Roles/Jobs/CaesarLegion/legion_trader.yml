@@ -44,7 +44,7 @@
     jumpsuit: N14ClothingUniformJumpsuitMerchant
     back: N14ClothingBackpackHiking
     shoes: N14ClothingShoesBlack
-    id: N14IDLegionaryBadgeTrader
+    id: N14IDLegionBadgeTrader
     wallet: N14WalletCash
     pocket1: MisfitsLegionTraderFlatpack
     pocket2: N14Multitool

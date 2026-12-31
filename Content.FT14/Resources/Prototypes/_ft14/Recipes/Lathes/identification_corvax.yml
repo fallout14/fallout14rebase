@@ -2,32 +2,32 @@
 # (shared EE-layer folder) by Tools/f14port/extract.py; fork prototypes need these ids.
 
 - type: latheRecipe
-  id: IDLegionaryBadge
-  result: N14IDLegionaryBadge
+  id: IDLegionBadge
+  result: N14IDLegionBadge
   category: N14Identification
   completetime: 5
   materials:
     Plastic: 100
 
 - type: latheRecipe
-  id: IDLegionaryMedalSilver
-  result: N14IDLegionaryMedalSilver
+  id: IDLegionMedalSilver
+  result: N14IDLegionMedalPrime
   category: N14Identification
   completetime: 5
   materials:
     N14Silver: 200
 
 - type: latheRecipe
-  id: IDLegionaryMedalSilver2
-  result: N14IDLegionaryMedalSilver2
+  id: IDLegionMedalSilver2
+  result: N14IDLegionMedalVet
   category: N14Identification
   completetime: 5
   materials:
     N14Silver: 200
 
 - type: latheRecipe
-  id: IDLegionaryMedalSilver3
-  result: N14IDLegionaryMedalSilver3
+  id: IDLegionMedalSilver3
+  result: N14IDLegionDecanus
   category: N14Identification
   completetime: 5
   materials:

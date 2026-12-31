@@ -110,7 +110,7 @@
   job: CaesarLegionLegionnaireVeteran
 - type: chameleonOutfit
   id: F14CaesarLegionLegionnaireWarriorChameleonOutfit
-  job: CaesarLegionLegionnaireWarrior
+  job: CaesarLegionLegionnairePrime
 - type: chameleonOutfit
   id: F14CaesarLegionOptioChameleonOutfit
   job: CaesarLegionOptio

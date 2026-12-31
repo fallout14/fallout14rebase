@@ -81,9 +81,8 @@
   - type: Hands # #Misfits Add - allows player-controlled mirelurk pets to drag items
   - type: Puller
     needsHands: false
-  - type: SimpleHands # #Cythisiax Changed - fork: mirelurks get real hand slots, MisfitsPetNoPickup removed
   - type: ComplexInteraction # #Cythisiax Added - fork
-  - type: BaseGunHandling # #Cythisiax Added - fork: mirelurks are accurate shots
+  - type: BaseGunHandling
     minAngleAdd: 20
     minAngleMod: 5
     maxAngleAdd: 20

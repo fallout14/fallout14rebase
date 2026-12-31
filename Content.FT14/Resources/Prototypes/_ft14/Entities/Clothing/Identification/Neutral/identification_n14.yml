@@ -1,0 +1,166 @@
+
+
+# PASSPORTS
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDPassport
+  name: old passport
+  description: An old pre-war passport that's been scrubbed clean of its old print, stamped with some frontier settlement's seal and used by wastelanders as personal ID.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport
+
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDPassportPhoto
+  name: repurposed passport
+  description: An old pre-war passport that's been scrubbed clean of its old print, now filled in with new information and used by wastelanders as personal ID.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_photo
+
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDPassportVIP
+  name: luxury passport
+  description: An old pre-war passport that's been scrubbed clean of its old print, this one is in relatively pristine shape and used by a better class of wastelanders as personal ID.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_presidential
+
+# ID CARDS
+- type: entity
+  parent: N14IDCard
+  id: N14CardAccessBunkerA1
+  name: access card
+  description: A special keycard stamped A1.
+  suffix: bunker A1
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/tapes_cards.rsi
+    state: bunkercard_a1
+    scale: 0.75, 0.75
+  - type: Access
+    tags:
+    - DungeonBunkerA1
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessBunkerA2
+  description: A special keycard stamped A2.
+  suffix: bunker A2
+  components:
+  - type: Sprite
+    state: bunkercard_a2
+  - type: Access
+    tags:
+    - DungeonBunkerA2
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessBunkerA3
+  description: A special keycard stamped A3.
+  suffix: bunker A3
+  components:
+  - type: Sprite
+    state: bunkercard_a3
+  - type: Access
+    tags:
+    - DungeonBunkerA3
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessBunkerAA
+  description: A special keycard stamped AA.
+  suffix: bunker AA
+  components:
+  - type: Sprite
+    state: bunkercard_aa
+  - type: Access
+    groups:
+    - DungeonBunkerAA
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessEnclave
+  description: A strange keycard that has been stamped with an 'E'. What could be its purpose?
+  categories: [ HideSpawnMenu ]
+  suffix: Enclave
+  components:
+  - type: Sprite
+    state: keycard_aa
+  - type: Access
+    tags:
+    - Enclave
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessEnclaveVault
+  description: This Vault-Tec keycard has no name on it, but it has been stamped with an 'E'. This raises more questions than answers, really.
+  suffix: Enclave Vault
+  components:
+  - type: Sprite
+    state: keycard_vault_aa
+  - type: Access
+    groups:
+    - EnclaveVault
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessVault
+  description: This old Vault-Tec keycard has no name stamped on it, but might still be useful.
+  suffix: Vault
+  components:
+  - type: Sprite
+    state: keycard_vault
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessBlue
+  description: A blue keycard for opening something around here, hopefully your efforts aren't doomed.
+  suffix: blue
+  components:
+  - type: Sprite
+    state: keycard_blue
+  - type: Access
+    tags:
+    - DungeonBlue
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessYellow
+  description: A yellow keycard for opening something around here, and if it doesn't, there'll be hell to raise.
+  suffix: yellow
+  components:
+  - type: Sprite
+    state: keycard_yellow
+  - type: Access
+    tags:
+    - DungeonYellow
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessRed
+  description: A red keycard for opening something around here, and if you can't open the door with this, you'll just have to rip and tear it open!
+  suffix: red
+  components:
+  - type: Sprite
+    state: keycard_red
+  - type: Access
+    tags:
+    - DungeonRed
+
+- type: entity
+  parent: N14CardAccessBunkerA1
+  id: N14CardAccessCommon
+  description: A grey keycard stamped "common" for opening things, likely handed out to maintenance technicians and janitors in this old place.
+  suffix: common
+  components:
+  - type: Sprite
+    state: keycard_common
+  - type: Access
+    tags:
+    - DungeonCommon

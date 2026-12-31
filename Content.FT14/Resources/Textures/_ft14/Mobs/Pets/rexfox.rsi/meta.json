@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Made by Wollow. @willow.wollow (discord)",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "fox",
+      "directions": 4
+    },
+    {
+      "name": "fox_sit",
+      "directions": 4
+    },
+    {
+      "name": "fox_lay",
+      "directions": 4
+    },
+    {
+      "name": "dead"
+    }
+  ]
+}

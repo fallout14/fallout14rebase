@@ -1188,7 +1188,7 @@ public sealed partial class N14ExpeditionSystem : EntitySystem // #Cythisiax Edi
                 var group = mapEntry.FactionSpawns[i];
 
                 if (_factions.IsMemberOfAny(
-                        (mob.Owner, (NpcFactionMemberComponent?) null),
+                        mob.Owner,
                         group.Factions))
                 {
                     groupCounts[i]++;

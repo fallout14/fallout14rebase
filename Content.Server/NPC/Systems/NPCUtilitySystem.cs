@@ -32,6 +32,7 @@ using Content.Shared.Whitelist;
 using Microsoft.Extensions.ObjectPool;
 using Robust.Server.Containers;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Server.NPC.Systems;
@@ -60,6 +61,12 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private EntityQuery<PuddleComponent> _puddleQuery = default!;
     [Dependency] private HealthSeveritySystem _severity = default!;
     [Dependency] private PowerArmorTargetSystem _powerArmor = default!; // #Cythisiax Fixed - NPCs target piloted power armour
+
+    [Dependency] private IGameTiming _timing = default!;
+
+    // Each mob's list of nearby enemies, kept for a few ticks so repeat queries don't scan again.
+    private readonly Dictionary<EntityUid, (float Vision, HashSet<EntityUid> Hostiles)> _hostileCache = new(256);
+    private GameTick _hostileCacheTick;
 
     private ObjectPool<HashSet<EntityUid>> _entPool =
         new DefaultObjectPool<HashSet<EntityUid>>(new SetPolicy<EntityUid>(), 256);
@@ -487,15 +494,40 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case NearbyHostilesQuery:
             {
-                foreach (var ent in _npcFaction.GetNearbyHostiles(owner, vision))
-                {
-                    entities.Add(ent);
-                }
+                entities.UnionWith(GetNearbyHostilesCached(owner,vision));
                 break;
             }
             default:
                 throw new NotImplementedException();
         }
+    }
+
+    /// <summary>
+    /// The hostiles near an NPC. Results are cached per NPC and the whole cache is dropped every few ticks.
+    /// </summary>
+    private HashSet<EntityUid> GetNearbyHostilesCached(EntityUid owner, float vision)
+    {
+        const int tickInterval = 5;
+        const float visionTolerance = 0.1f;
+
+        var tick = _timing.CurTick;
+        if (tick > _hostileCacheTick)
+        {
+            foreach(var entCache in _hostileCache )
+            {
+                entCache.Value.Hostiles.Clear();
+            }
+
+            _hostileCache.Clear();
+            _hostileCacheTick = tick + tickInterval;
+        }
+
+        if (_hostileCache.TryGetValue(owner, out var cached) && MathF.Abs(vision - cached.Vision) <= visionTolerance)
+            return cached.Hostiles;
+
+        var hostiles = new HashSet<EntityUid>(_npcFaction.GetNearbyHostiles(owner, vision));
+        _hostileCache[owner] = (vision, hostiles);
+        return hostiles;
     }
 
     private void RecursiveAdd(EntityUid uid, HashSet<EntityUid> entities)

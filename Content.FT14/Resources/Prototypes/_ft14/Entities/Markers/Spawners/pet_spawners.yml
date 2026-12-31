@@ -24,7 +24,7 @@
     description: ghost-role-information-n14pet-generic-description
     rules: ghost-role-component-default-rules
   - type: GhostRoleMobSpawner
-    prototype: N14MobPetDog
+    prototype: N14MobPetDogBasic
 
 # Brahmin companion spawner
 - type: entity
@@ -353,7 +353,7 @@
     description: ghost-role-information-n14pet-generic-description
     rules: ghost-role-component-default-rules
   - type: GhostRoleMobSpawner
-    prototype: N14MobPetDog
+    prototype: N14MobPetDogBasic
 
 # Dog MBoS companion spawner (Brotherhood of Steel)
 - type: entity

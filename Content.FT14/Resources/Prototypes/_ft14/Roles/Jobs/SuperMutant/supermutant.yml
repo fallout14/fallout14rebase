@@ -129,7 +129,7 @@
     outerClothing: ClothingSuperMutantGladiatorArmor
     shoes: ClothingSuperMutantGladiatorBoots
     head: ClothingSuperMutantGladiatorHelmet
-    id: N14IDLegionaryBadge # Gladiator serves under Legion authority
+    id: N14IDLegionBadge # Gladiator serves under Legion authority
     back: N14ClothingBackpackMilitary # #Misfits Add - backslot for storing a secondary weapon
     suitstorage: N14WastelandTribalSpear # #Misfits Add - back holster slot; starts with a spear stowed on the back
 

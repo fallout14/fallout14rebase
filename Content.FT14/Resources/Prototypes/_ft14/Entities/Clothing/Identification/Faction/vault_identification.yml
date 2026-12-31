@@ -1,0 +1,92 @@
+#MARK: Vault
+- type: entity
+  parent: N14IDCard
+  id: N14IDCardVault
+  name: vault ID card
+  description: Proof that you belong underground, but in a good way.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/tapes_cards.rsi
+    scale: 0.7, 0.7
+    layers:
+    - state: keycard_vault
+  - type: PresetIdCard
+    job: VaultDweller
+  - type: Tag
+    tags:
+    - IdCardVault
+    - DoorBumpOpener
+  - type: ClothingAddFaction
+    faction: Vault
+
+- type: entity
+  parent: N14IDCardVault
+  id: N14IDCardVaultEngineer
+  name: vault engineer ID card
+  description: Real engineers don't need this to get around, but it keeps security from thinking you're a break-in artist.
+  components:
+  - type: PresetIdCard
+    job: VaultEngineer
+
+- type: entity
+  parent: N14IDCardVault
+  id: N14IDCardVaultSecurity
+  name: vault security ID card
+  description: Down here you're the law, but only so long as there are others alive to follow that law.
+  components:
+  - type: PresetIdCard
+    job: VaultSecurity
+
+- type: entity
+  parent: N14IDCardVault
+  id: N14IDCardVaultDoctor
+  name: vault doctor ID card
+  description: Prevention is preferable to treatment, but you can't prevent your fellow dwellers from getting themselves hurt.
+  components:
+  - type: PresetIdCard
+    job: VaultDoctor
+
+- type: entity
+  parent: N14IDCardVault
+  id: N14IDCardVaultOverseer
+  name: vault overseer ID card
+  description: You're the person in charge down here, don't let anyone forget it. Above all else, don't mess this up.
+  components:
+  - type: PresetIdCard
+    job: Overseer
+
+- type: entity
+  parent: N14IDCardVault
+  id: MisfitsIDCardVaultCargo
+  name: vault cargo specialist ID card
+  description: Import what's needed, export what's not. No society is truly self sustaining, not indefinitely.
+  components:
+  - type: PresetIdCard
+    job: VaultCargoSpecialist
+
+- type: entity
+  parent: N14IDCardVault
+  id: MisfitsIDCardVaultCourier
+  name: vault courier ID card
+  description: Deliver messages and parcels to the right people, and try to make some profit out of it.
+  components:
+  - type: PresetIdCard
+    job: VaultCourier
+
+- type: entity
+  parent: N14IDCardVault
+  id: MisfitsIDCardVaultSalvage
+  name: vault salvage specialist ID card
+  description: Each week that passes the ore and salvage gets a bit thinner, but the vault still needs to be maintained.
+  components:
+  - type: PresetIdCard
+    job: VaultSalvageSpecialist
+
+- type: entity
+  parent: N14IDCardVault
+  id: N14IDCardVaultManagement
+  name: vault management ID card
+  description: Oversight, not Overseer. Keep an eye on things, Vault-tec is always watching.
+  components:
+  - type: PresetIdCard
+    job: VaultManagement

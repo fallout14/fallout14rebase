@@ -11,11 +11,11 @@ namespace Content.Shared.Friends.Systems;
 
 public sealed partial class PettableFriendSystem : EntitySystem
 {
-    [Dependency] private NpcFactionSystem _factionException = default!;
+    [Dependency] private NpcFactionSystem _factionSystem = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
 
-    [Dependency] private EntityQuery<FactionExceptionComponent> _exceptionQuery = default!;
+    [Dependency] private EntityQuery<NpcFactionMemberComponent> _factionQuery = default!;
     [Dependency] private EntityQuery<UseDelayComponent> _useDelayQuery = default!;
 
     public override void Initialize()
@@ -30,15 +30,15 @@ public sealed partial class PettableFriendSystem : EntitySystem
     {
         var (uid, comp) = ent;
         var user = args.User;
-        if (args.Handled || !_exceptionQuery.TryComp(uid, out var exceptionComp))
+        if (args.Handled || !_factionQuery.TryComp(uid, out var factionComp))
             return;
 
-        var exception = (uid, exceptionComp);
-        if (!_factionException.IsIgnored(exception, user))
+        Entity<NpcFactionMemberComponent?> self = (uid, factionComp);
+        if (!_factionSystem.IsIgnored(self, user))
         {
             // you have made a new friend :)
             _popup.PopupEntity(Loc.GetString(comp.SuccessString, ("target", uid)), user, user);
-            _factionException.IgnoreEntity(exception, user);
+            _factionSystem.IgnoreEntity(self, user);
             args.Handled = true;
             return;
         }
@@ -52,9 +52,12 @@ public sealed partial class PettableFriendSystem : EntitySystem
     private void OnRehydrated(Entity<PettableFriendComponent> ent, ref GotRehydratedEvent args)
     {
         // can only pet before hydrating, after that the fish cannot be negotiated with
-        if (!TryComp<FactionExceptionComponent>(ent, out var comp))
+        if (!TryComp<NpcFactionMemberComponent>(ent, out var comp))
             return;
 
-        _factionException.IgnoreEntities(args.Target, comp.Ignored);
+        foreach (var ignored in comp.ExceptionalIgnored)
+        {
+            _factionSystem.IgnoreEntity(args.Target, ignored);
+        }
     }
 }

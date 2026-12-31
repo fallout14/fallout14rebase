@@ -1,0 +1,59 @@
+
+# player role/species
+# seems deprecated
+- type: npcFaction
+  id: PlayerRaider
+  parent: HostileAll
+
+- type: npcFaction
+  id: PlayerRobot
+  parent: BasicFaction
+
+- type: npcFaction
+  id: PlayerSentryBot
+  parent: BasicFaction
+  friendly:
+  - HostileRobot
+
+- type: npcFaction
+  id: PlayerSuperMutant
+  parent: BasicFaction
+
+
+# caravan: not used
+- type: npcFaction
+  id: CaravanCompany
+  parent: BasicFaction
+  friendly:
+  - CaravanCompanySecureArea
+
+
+- type: npcFaction
+  id: CaravanCompanySecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - CaravanCompany
+# #Misfits Change - BoS Midwest/Washington AI factions commented out.
+# Consolidated to _Misfits/Roles/ai_factions.yml
+#- type: npcFaction
+#  id: BrotherhoodMidwest
+#  friendly:
+#  - BrotherhoodMidwestSecureArea
+
+#
+#- type: npcFaction
+#  id: BrotherhoodMidwestSecureArea
+#  friendly:
+#  - BrotherhoodMidwest
+#  hostile:
+
+#- type: npcFaction
+#  id: BrotherhoodWashington
+#  friendly:
+#  - BrotherhoodWashingtonSecureArea
+
+#- type: npcFaction
+#  id: BrotherhoodWashingtonSecureArea
+#  friendly:
+#  - BrotherhoodWashington
+#  hostile:

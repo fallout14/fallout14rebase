@@ -1,0 +1,65 @@
+- type: entity
+  parent: N14IDCard
+  id: N14EightiesIDCard
+  name: 80's ID card
+  description: You haven't been trusted with a vehicle just yet, so you've been given some old house key on a chain instead. A name has been roughly scratched along the side.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Identification.rsi
+    state: Eighties_Keyfob
+  - type: PresetIdCard
+    job: EightiesRoadRash
+  - type: ClothingAddFaction
+    faction: Eighties
+
+- type: entity
+  parent: N14EightiesIDCard
+  name: 80's Cylinder ID card
+  id: N14EightiesIDCardCylinders
+  description: The keys to a beauty of a motorcycle in the death races back at the sacred race track, where the winners hope to catch the Flagman's eye. A name has been engraved along the side.
+  components:
+  - type: PresetIdCard
+    job: EightiesCylinders
+
+- type: entity
+  parent: N14EightiesIDCard
+  name: 80's Piston ID card
+  id: N14EightiesIDCardPistons
+  description: The keys to one of the hundreds of cars and trucks outfitted for war back home, used to awaken the soul of your beast as you ride to glory on burning wings. A name has been engraved along the side.
+  components:
+  - type: PresetIdCard
+    job: EightiesPistons
+
+- type: entity
+  parent: N14EightiesIDCard
+  name: 80's Oiler ID card
+  id: N14EightiesIDCardOilers
+  description: A well polished truck key on a chain, used by convoy drivers like you to ferry precious fuel, scrap, and spare parts between raid camps and salvage sites. A name has been engraved along the side.
+  components:
+  - type: PresetIdCard
+    job: EightiesOilers
+
+- type: entity
+  parent: N14EightiesIDCard
+  id: N14EightiesIDCardHead
+  name: 80's Block ID card
+  description: The keys to a bonafide death machine, used to race for the glory of the Flagman back at the sacred race track. A name has been engraved along the side.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Identification.rsi
+    state: Eighties_Keyfob
+  - type: PresetIdCard
+    job: EightiesTheBlock
+
+# whitelisted
+- type: entity
+  parent: N14EightiesIDCard
+  id: N14EightiesIDCardHeadChief
+  name: 80's Pit Chief ID card
+  description: The keys to a bonafide death machine, used to race for the glory of the Flagman back at the sacred race track. A name has been engraved along the side.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Identification.rsi
+    state: Eighties_Keyfob
+  - type: PresetIdCard
+    job: EightiesPitChief

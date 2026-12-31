@@ -76,7 +76,7 @@
     belt: N14Gladius
     pocket1: LegionVenatorloadoutkits # they need a weapon, frum kits
     pocket2: LegionSpeculatoreloadoutkits
-    id: N14IDLegionaryMedalSpeculatore
+    id: N14IDLegionMedalSpeculatore
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

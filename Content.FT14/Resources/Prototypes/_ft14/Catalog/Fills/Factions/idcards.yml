@@ -41,13 +41,11 @@
     containers:
       storagebase: !type:AllSelector
         children:
-        - id: N14IDLegionaryMedalRecruit
+        - id: N14IDLegionMedalRecruit
+          amount: 4
+        - id: N14IDLegionMedalPrime
           amount: 2
-        - id: N14IDLegionaryMedalLegionnaireRecruit
-          amount: 2
-        - id: N14IDLegionaryMedalSilver
-          amount: 2
-        - id: N14IDLegionaryBadgeAuxilia
+        - id: N14IDLegionBadgeAuxilia
           amount: 2
   - type: Sprite
     layers:

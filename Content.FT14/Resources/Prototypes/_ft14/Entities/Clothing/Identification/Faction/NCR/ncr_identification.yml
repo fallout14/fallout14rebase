@@ -1,0 +1,184 @@
+
+### NCR!!!!!!!!!!!!!
+
+# Enlisted grunts, privates and such
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDNCRDogtag
+  name: NCR Soldier's dogtags
+  description: With any luck, this war will be over in time for the holidays.
+  suffix: INF #infantrryyy
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: ncrdogtag
+  - type: PipBoyNetwork
+  - type: IdCard
+    nameLocId: n14-id-dogtag-name
+    fullNameLocId: n14-id-dogtag-full-name
+  - type: PresetIdCard
+    job: NCRCadet # CADETS ARE NOT A RECRUIT WRONG TITLE FF
+  - type: Tag
+    tags:
+    - IdCardNCR  # Cythinasian - enables NCR shared map in Pip-Boy; all NCR dogtags inherit this via parent
+  - type: ClothingAddFaction
+    faction: NCR
+
+# main specialist
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagWS
+  name: Specialist's dogtags
+  description: These dogtags are proof you know what you're doing, so don't expect to take it easy anytime soon.
+  components:
+  - type: PresetIdCard
+    job: NCRWS
+
+
+
+# NCOS sarges and such
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagNCO
+  name: NCR Sergeant dogtags
+  description: These mark you as a competent soldier, its own kind of curse. You have all the responsibility of a leader, but none of an officer's perks.
+  components:
+  - type: PresetIdCard
+    job: NCRNCO
+
+- type: entity
+  parent: [N14IDNCRDogtagNCO, F14BasePetId]
+  id: N14IDNCRDogtagFirstSergeantDog
+  name: Sergeant First Class's dogtags
+  description: You're a specialized military asset and First Class in more ways than one. Most other dogs cannot be a K9 unit like yourself.
+
+# COs Lt to majors
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagOfficer
+  name: NCR Officer's dogtags
+  description: These dogtags give you a special kind of authority, command over the local forces. But they can also make any incompetency, real or imagined, shine all the brighter for it.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: ncrdogtag
+  - type: PresetIdCard
+    job: NCRExecutiveOfficer
+
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagCaptain
+  name: NCR Commander's dogtags
+  description: You are a trusted asset among the officers now, but these tags feel heavy around your neck. They are burdened with responsibility.
+  components:
+  - type: PresetIdCard
+    job: NCRCommander
+
+# Lt.Col whitelisted role
+- type: entity
+  parent: N14IDNCRDogtagOfficer
+  id: N14IDNCRDogtagltcol
+  name: Lieutenant Colonel's dogtags
+  description: The soldiers are your responsibility, all of them look up to you to stay alive and find victory in the worst of conditions. It serves as a constant sword that dangles above your head.
+  components:
+  - type: PresetIdCard
+    job: NCRLTCol
+
+# harry cross 5 star general rank
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14NCRID_HarryCross_FiveStarGeneral_EliteRangerChief
+  name: Harry Cross's DogTags
+  description: Radiates Ultimate NCR Major
+  components:
+  - type: PresetIdCard
+    job: CentralCommandOfficial
+  - type: PointLight
+    enabled: true
+    castShadows: false
+    radius: 15
+    energy: 999
+
+
+### Other roles!!!
+
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagEngineer
+  name: Engineer's dogtags
+  description: You can fix just about anything in this warzone, but you can't fix a bad battle plan. That's for the commanders to worry about.
+  suffix: ENG
+  components:
+  - type: PresetIdCard
+    job: NCREngineer
+
+# #Misfits Add - DAGGER uses an elite Ranger badge, but its ID card title is its own rank.
+- type: entity
+  parent: N14IDBadgeNCRDesertRangerElite
+  id: N14IDBadgeNCRDagger
+  name: DAGGER Ranger badge
+  description: An elite Ranger badge issued to a DAGGER liaison attached to NCR High Command.
+  suffix: DAGGER #LMAO
+  components:
+  - type: PresetIdCard
+    job: NCRDagger
+
+# medics
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagDoctor
+  name: Doctor's dogtags
+  description: Killing a medic is a war crime, and these dogtags should prevent that. But most people in the wasteland will make a point of shooting you first.
+  suffix: MED
+  components:
+  - type: PresetIdCard
+    job: NCRMedic
+
+- type: entity
+  parent: N14IDNCRDogtagDoctor
+  id: N14IDNCRDogtagDoctorSenior
+  name: Senior Doctor's dogtags
+  description: No matter what you do these idiots will get themselves hurt, so hope for the best but prepare for the worst.
+  components:
+  - type: PresetIdCard
+    job: NCRDoctor
+
+### Non-combat roles
+
+#Misfits Add - Prisoner ID dogtag: NCR prisoners had no ID slot item, so they never got a
+#station general record and were missing from the crew manifest. This fixes that.
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagPrisoner
+  name: prisoner's dogtags
+  description: You've gotten yourself into a real mess now. Maybe if you work hard and prove useful, they'll let you go before your hair goes gray and your bones turn brittle.
+  suffix: Prisoner
+  components:
+  - type: PresetIdCard
+    job: NCRPrisoner
+
+- type: entity
+  parent: N14IDPassportPhoto
+  id: N14IDNCRPassportCitizen
+  name: NCR Civilian Passport
+  description: A passport issued to NCR citizens traveling outside the core territories, it offers protection and rights beyond what wastelanders get. Someone with this is worth ransoming to the soldiers.
+  suffix: Citizen
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport
+  - type: PresetIdCard
+    job: NCRCitizen
+
+- type: entity
+  parent: N14IDPassportPhoto
+  id: N14IDNCRPassportTrader
+  name: NCR Trader Passport
+  description: A passport issued to NCR citizens traveling outside the core territories, it offers protection and rights beyond what wastelanders get. This one has caravaneer papers attached, marking one as an official Caravan Network member in good standing!
+  suffix: Trader
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport
+  - type: PresetIdCard
+    job: NCRTrader

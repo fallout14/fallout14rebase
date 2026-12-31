@@ -1,6 +1,6 @@
 # #Misfits Add - Dog vocal emote sounds.
 - type: emoteSounds
-  id: MisfitsDogEmotes
+  id: F14DogEmotes
   params:
     variation: 0.125
   sounds:

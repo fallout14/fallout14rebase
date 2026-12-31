@@ -43,8 +43,12 @@
     - PlayerSuperMutant
     - Wastelander
   - type: Crawler
-  - type: SimpleHands
-    handCount: 2
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right
   - type: ComplexInteraction
   - type: Puller
     needsHands: false
@@ -387,8 +391,12 @@
     energy: 1.5
     color: "#2aff5e"
     castShadows: false
-  - type: SimpleHands # #Cythisiax - real hand slots so the deathclaw can hold and use items (guns, tools, etc.)
-    handCount: 2
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right
   - type: Inventory # #Misfits Add - one harness-only slot; does not enable ordinary humanoid clothing
     speciesId: Deathclaw
     templateId: bwonsamdi

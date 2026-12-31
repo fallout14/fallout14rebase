@@ -1,0 +1,58 @@
+
+# Followers
+- type: entity
+  parent: N14IDDoctor
+  id: N14IDFOA
+  name: followers ID
+  description: This ID card marks you as somebody who can be trusted to help the local community. The Followers of the Apocalypse cross has been stamped on it in black ink.
+  components:
+  - type: ClothingAddFaction
+    faction: Followers
+  - type: Tag
+    tags:
+    - IdCardFollowers
+
+- type: entity
+  parent: N14IDFOA
+  id: N14IDDoctorFollower # specifically so the yml linter stops crying
+  name: followers ID
+  description: This ID card marks you as somebody who can be trusted to help the local community. The Followers of the Apocalypse cross has been stamped on it in black ink.
+
+- type: entity
+  parent: N14IDFOA
+  id: N14IDFollowerVolunteer
+  name: followers (volunteer) ID
+  description: This clean ID card marks you as an aspiring charity worker in the local community. The Followers of the Apocalypse cross has been stamped on it in black ink.
+  components:
+  - type: Access
+    tags:
+    - FotA
+
+- type: entity
+  parent: N14IDFOA
+  id: N14IDFollowerDoctor
+  name: followers (doctor) ID
+  description: This weathered ID card marks you as a proper miracle worker in the local community. The Followers of the Apocalypse cross has been stamped on it in black ink.
+  components:
+  - type: Access
+    tags:
+    - FotA
+    - FotADoctor
+
+- type: entity
+  parent: N14IDFOA
+  id: N14IDFollowerGuard
+  name: followers (guard) ID
+  description: This scratched up ID card marks you as someone who recognizes even the helpers need a helping hand. The Followers of the Apocalypse cross has been stamped on it in black ink.
+
+- type: entity
+  parent: N14IDFOA
+  id: N14IDFollowerHead
+  name: followers (head) ID
+  description: This old ID card marks you as someone with the unenviable task of leading and protecting the local field hospital. The Followers of the Apocalypse cross has been stamped on it in black ink.
+  components:
+  - type: Access
+    tags:
+    - FotA
+    - FotADoctor
+    - FotAHead

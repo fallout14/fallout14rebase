@@ -1,82 +1,67 @@
-// #Cythisiax Added - ported from fork (replaces RobotWeaponPickupBlacklist system)
-using Content.Shared.Hands.Components; // #Cythisiax Added - for the hand slot check
+// #Cythisiax - ported from fork (replaces RobotWeaponPickupBlacklist system)
+
+using System.Runtime.CompilerServices;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
-using Content.Shared.Silicons.Borgs.Components; // #Cythisiax Added - module hand lookup
+
 using Content.Shared.Whitelist;
-using Robust.Shared.Containers; // #Cythisiax Added - for the hand slot check
+
 
 namespace Content.Shared._ft14.Silicon;
 
 /// <summary>
-/// Keeps player robot hands usable for utility items while refusing floor weapons.
+/// simple system to block picking up items.
+/// By default doesnt block other entities
+/// inserting item into your hand (ie someone else handing over an item via strip menu)
 /// </summary>
 public sealed partial class ItemPickupBlockerSystem : EntitySystem
 {
-    [Dependency] private EntityWhitelistSystem _whitelist = default!;
-    [Dependency] private Content.Shared.Hands.EntitySystems.SharedHandsSystem _hands = default!; // #Cythisiax Added - hand lookup (HandsComponent.Hands is read-only to us)
+    [Robust.Shared.IoC.Dependency] private EntityWhitelistSystem _whitelist = default!;
+    [Robust.Shared.IoC.Dependency] private SharedHandsSystem _hands = default!;
 
-    public override void Initialize()
+    /// <summary>
+    /// blocks pickup attempts if <see cref="Passes"/> returns false
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnPickupAttempt(Entity<ItemPickupBlockerComponent> ent, ref PickupAttemptEvent ev)
     {
-        base.Initialize();
-
-        SubscribeLocalEvent<ItemPickupBlockerComponent, PickupAttemptEvent>(OnPickupAttempt);
-        // #Cythisiax Added - catches things shoved into hands through the strip menu too, that path skips the pickup check
-        SubscribeLocalEvent<ItemPickupBlockerComponent, ContainerIsInsertingAttemptEvent>(OnHandInsertAttempt);
-    }
-
-    private void OnPickupAttempt(EntityUid uid, ItemPickupBlockerComponent comp, PickupAttemptEvent args)
-    {
-        if (args.Cancelled)
+        if (ev.Cancelled)
             return;
 
-        bool whitelist = comp.WhitelistDefault || _whitelist.IsWhitelistPass(comp.Whitelist, args.Item);
-
-        bool pass = (comp.WhitelistOverridesBlacklist && whitelist) ||
-                      (whitelist && !_whitelist.IsWhitelistPass(comp.Blacklist, args.Item)); // #Cythisiax Fixed - Wizden has no IsBlacklistPass; a null list is false, same as the fork
-
-        if (!pass)
-            args.Cancel();
-
+        if (!Passes(ent, ev.Item))
+            ev.Cancel();
     }
-
-    // #Cythisiax Added - same rules as picking up, but for items put straight into a hand. Other slots are left alone
-    private void OnHandInsertAttempt(EntityUid uid, ItemPickupBlockerComponent comp, ContainerIsInsertingAttemptEvent args)
+    /// <summary>
+    /// allows equip events to be blocked via <see cref="Passes"/>
+    /// if <see cref="ItemPickupBlockerComponent.AllowHandOver"/> is enabled
+    /// only applies for hand slots. Use another comp/system for anything outside hands
+    /// </summary>
+    [SubscribeLocalEvent]
+    private void OnHandEquipAttempt(Entity<ItemPickupBlockerComponent> ent, ref IsEquippingAttemptEvent ev)
     {
-        // Wizden hands are containers on the mob named after the hand id
-        if (args.Cancelled || !TryComp<HandsComponent>(uid, out var hands) || !_hands.TryGetHand((uid, hands), args.Container.ID, out _))
+        if (!ent.Comp.AllowHandOver || ev.Cancelled || !_hands.TryGetHand(ent.Owner, ev.Slot, out _) )
             return;
 
-        // #Cythisiax Fixed - a borg module's own built in tool goes into its own hand, or integrated guns never appear
-        if (IsModuleItemHand(uid, args.Container.ID, args.EntityUid))
-            return;
-
-        bool whitelist = comp.WhitelistDefault || _whitelist.IsWhitelistPass(comp.Whitelist, args.EntityUid);
-        bool pass = (comp.WhitelistOverridesBlacklist && whitelist) ||
-                    (whitelist && !_whitelist.IsWhitelistPass(comp.Blacklist, args.EntityUid));
-
-        if (!pass)
-            args.Cancel();
+        if (!Passes(ent, ev.Equipment))
+            ev.Cancel();
     }
-
-    // #Cythisiax Added - true if this hand was made by an installed borg module for exactly this item
-    private bool IsModuleItemHand(EntityUid chassis, string handId, EntityUid item)
+    /// <summary>
+    /// whitelist logic based on <see cref="ItemPickupBlockerComponent"/>
+    /// logic is configurable via comp
+    /// </summary>
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool Passes(Entity<ItemPickupBlockerComponent> ent, EntityUid item)
     {
-        if (!TryComp<BorgChassisComponent>(chassis, out var borg) || Prototype(item)?.ID is not { } itemId)
-            return false;
+        var comp = ent.Comp;
 
-        foreach (var module in borg.ModuleContainer.ContainedEntities)
-        {
-            if (!TryComp<ItemBorgModuleComponent>(module, out var itemModule))
-                continue;
+        bool blacklist = !_whitelist.IsWhitelistPass(comp.Blacklist, item);
+        bool whitelist = _whitelist.IsWhitelistPass(comp.Whitelist, item);
 
-            // Same hand ids as SharedBorgSystem.ProvideItems
-            for (var i = 0; i < itemModule.Hands.Count; i++)
-            {
-                if (handId == $"{GetNetEntity(module)}-hand-{i}")
-                    return itemModule.Hands[i].Item?.Id == itemId;
-            }
-        }
+        bool pass = blacklist && whitelist ||
+                     comp.WhitelistOverridesBlacklist && whitelist ||
+                     comp.BlockOnlyOnBlacklist && blacklist; // only care abt blacklist
 
-        return false;
+        return pass;
     }
 }

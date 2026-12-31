@@ -9,15 +9,22 @@
   id: N14BasePlayerSynthetic
   abstract: true
   components:
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Middle
   # #Cythisiax Added - Wizden applies the character profile through VisualBody (marker; robots have no visual organs)
   - type: VisualBody
   - type: F14RobotTint # #Cythisiax Added - the colour picked for the character shows on the robot (issue 102)
-  - type: ItemPickupBlocker # #Cythisiax Changed - fork: replaces RobotWeaponPickupBlacklist; robot species keep hands for utility items but cannot grab loose weapons.
+  - type: ItemPickupBlocker # we dont pick up guns unless it is our own integrated ones
+    whitelistOverridesBlacklist: true
+    blockOnlyOnBlacklist: true
     blacklist:
       tags:
       - Gun
+    whitelist:
       components:
-      - Gun
+      - ItemBorgModule
   - type: SiliconInternalRadio
   - type: EncryptionKeyHolder
     keySlots: 4
@@ -134,8 +141,14 @@
   - type: Speech
     speechVerb: Robotic
     speechSounds: Pai
-  - type: SimpleHands # #Misfits Change: Mr. Handy gets a third usable item slot
-    handCount: 3
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right
+      hand_3:
+        location: Middle
   # #Misfits Change: Disabled idle/aggro auto-sounds for player-controlled robots — sounds fire uncontrollably while the player is present
   # - type: IdleSound
   # - type: SpamEmitSound
@@ -153,15 +166,15 @@
   - type: F14SurgerySanitized # operating does no harm from germs
   - type: RobotSelfRepairAnnouncer # #Misfits Change: hull integrity warnings + self-repair popups
 
-  - type: Gun # #Misfits Add: built-in flamer — right-click in combat mode to fire
-    cameraRecoilScalar: 0
-    fireRate: 10
-    selectedMode: FullAuto
-    availableModes:
-    - FullAuto
-    soundGunshot:
-      path: /Audio/_ft14/Weapons/Guns/Flames/flamer.ogg
-    useKey: false
+#  - type: Gun # #Misfits Add: built-in flamer — right-click in combat mode to fire
+#    cameraRecoilScalar: 0
+#    fireRate: 10
+#    selectedMode: FullAuto
+#    availableModes:
+#    - FullAuto
+#    soundGunshot:
+#      path: /Audio/_ft14/Weapons/Guns/Flames/flamer.ogg
+#    useKey: false
   - type: Solution
     id: chamber
     solution:
@@ -598,8 +611,12 @@
       - EncryptionKeyWastelandGlobal
       # #Cythisiax Fixed - robots could not hear broadcast without the PBS key
       - EncryptionKeyPBS
-  - type: SimpleHands # this one only gets one functioning hand, it is decrepit
-    handCount: 1
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right
 
 - type: entity
   parent: N14PlayerSyntheticProtectron

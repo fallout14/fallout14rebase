@@ -1,0 +1,95 @@
+
+### Ceaser's Legion!!!!!!!!!
+
+# THE CLASSIC SLAVE
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadgeSlave
+  name: Slave Mark
+  description: "The mark of a slave, property of the Legion meant to work until they die. Perhaps if you have some unique skill or prove your worth, you might escape this fate."
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: sign-slave
+  - type: PresetIdCard
+    job: CaesarLegionSlave
+
+## Legion soldiers
+
+- type: entity
+  parent: N14IDLegionSilverOne
+  id: N14IDLegionMedalRecruit
+  name: legion recruit medallion
+
+- type: entity
+  parent: N14IDLegionSilverOne
+  id: N14IDLegionMedalPrime
+  name: legion legionnaire medallion
+  description: "This dull medallion marks you as property of the Legion, a loyal soldier who will strike down the enemies of Caesar without question or thought."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionLegionnairePrime
+
+- type: entity
+  parent: N14IDLegionSilverTwo
+  id: N14IDLegionMedalVet
+  name: legion veteran legionnaire medallion
+  description: "This battered medallion marks you as property of the Legion, a soldier that has proven their value to Caesar's army, worthy of respect among their peers."
+
+## Decanii
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionDecanus
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalPrimeDecanus
+  name: legion prime decanus medallion
+  description: "This dull medallion marks you as property of the Legion, a valued soldier of Caesar who has earned the right of command, one who has proven their worth beyond that of an eager gloryhound."
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalVeteranDecanus
+  name: legion veteran decanus medallion
+  description: "This battered medallion marks you as property of the Legion, a valued soldier of Caesar who has earned the right of command, savage in combat and wise in tactics. Yours is a valuable mind and a steady swordarm in service of Caesar's will."
+
+## Centurion
+- type: entity
+  parent: N14IDLegionGold
+  id: N14IDLegionMedalCent
+
+### LEGATE LANIUS!!!!!!!!!
+- type: entity
+  parent: N14IDLegionGold
+  id: N14IDLegionMedalLegate
+  name: legion legate medallion
+  description: "The will of Caesar is deathless, feeling this medallion in your hands you know your destiny, to ensure his empire spreads eternal from coast to coast."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionLegate
+
+# non-combat/amiscus
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadge
+
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadgeCitizen
+  name: Distinctive Sign
+  description: "This amulet marks you as a citizen of the Legion territories, protected from any slavery and allowing free travel in their lands without fear of ambush."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionCitizen
+
+- type: entity
+  parent: N14IDLegion
+  id: N14IDLegionBadgeTrader
+  name: Distinctive Sign
+  description: "This amulet marks you as a citizen of the Legion territories, protected from any slavery and allowing free travel in their lands without fear of ambush. A small scroll in its hollowed interior show its holder is a licensed member of the Caravan Network."
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: sign
+  - type: PresetIdCard
+    job: CaesarLegionTrader

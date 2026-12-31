@@ -57,7 +57,7 @@
   # the Eighties Loadout kit (LoadoutKits/eighties.yml)
   equipment:
     wallet: N14Wallet
-    id: MisfitsEightiesIDCardHeadChief
+    id: N14EightiesIDCardHeadChief
     jumpsuit: MisfitsClothingTheBlockPants
     shoes: ClothingShoesBootsJack
     ears: MisfitsClothingHeadsetEighties
@@ -125,7 +125,7 @@
   equipment:
     wallet: N14Wallet
     bandage: NCClothingBandageRaiders
-    id: MisfitsEightiesIDCardHead
+    id: N14EightiesIDCardHead
     gloves: N14ClothingHandsGlovesBlackBiker
     jumpsuit: MisfitsClothingTheBlockPants
     outerClothing: MisfitsClothingOuterTheBlockArmor
@@ -196,7 +196,7 @@
   equipment:
     wallet: N14Wallet
     bandage: NCClothingBandageRaiders
-    id: MisfitsEightiesIDCardCylinders
+    id: N14EightiesIDCardCylinders
     gloves: N14ClothingHandsGlovesBlackBiker
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     outerClothing: MisfitsClothingOuterEightiesArmorHeavyElite
@@ -260,7 +260,7 @@
   equipment:
     wallet: N14Wallet
     bandage: NCClothingBandageRaiders
-    id: MisfitsEightiesIDCardPistons
+    id: N14EightiesIDCardPistons
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     gloves: N14ClothingHandsGlovesBlackBiker
     outerClothing: MisfitsClothingOuterEightiesArmorHeavy
@@ -324,7 +324,7 @@
   equipment:
     wallet: N14Wallet
     bandage: NCClothingBandageRaiders
-    id: MisfitsEightiesIDCardOilers
+    id: N14EightiesIDCardOilers
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     gloves: N14ClothingHandsGlovesBlackBiker
     outerClothing: MisfitsClothingOuterEightiesArmorHeavyBoss
@@ -385,7 +385,7 @@
   equipment:
     wallet: N14Wallet
     bandage: NCClothingBandageRaiders
-    id: MisfitsEightiesIDCard
+    id: N14EightiesIDCard
     jumpsuit: N14ClothingUniformJumpsuitBrahminFarmer
     gloves: N14ClothingHandsGlovesBlackBiker
     outerClothing: MisfitsClothingOuterEightiesArmor

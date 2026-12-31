@@ -53,7 +53,7 @@
     outerClothing: N14ClothingOuterLegionnaireRecruitArmor
     gloves: N14ClothingHandsGlovesTribal
     pocket1: LegionLegionnaireRecruitloadoutkits
-    id: N14IDLegionaryMedalLegionnaireRecruit
+    id: N14IDLegionMedalRecruit
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

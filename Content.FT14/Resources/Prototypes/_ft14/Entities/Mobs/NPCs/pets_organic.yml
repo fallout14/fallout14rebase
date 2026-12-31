@@ -1,129 +1,18 @@
-- type: entity
-  name: Basic Pet
-  id: N14MobPetBasic
-  parent: N14MobBaseHostileNoAccent
-  categories: [ HideSpawnMenu ]
-  description: Why are you even reading this?
-  components:
-  - type: NpcFactionMember
-    factions:
-      - SimpleNeutral
-  - type: NameIdentifier
-    group: GenericNumber
-  - type: Puller
-    needsHands: false
-  - type: Hands # #Misfits Add - allows player-controlled pets to drag items; pickup blocked by MisfitsPetNoPickup
-  - type: ItemPickupBlocker # #Cythisiax Changed - fork: replaces MisfitsPetNoPickup; pets drag but cannot pick up guns or melee
-    blacklist:
-      tags:
-      - Gun
-      - Melee
-  - type: Body
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.75
-    baseSprintSpeed : 5.5
-  - type: Fixtures
-    fixtures:
-      fix1:
-        shape: !type:PhysShapeCircle
-            radius: 0.30
-        density: 20
-        mask:
-        - MobMask
-        layer:
-        - MobLayer
-  - type: Sprite
-    drawdepth: Mobs
-    layers:
-    - map: ["enum.DamageStateVisualLayers.Base"]
-      state: shepherd
-      sprite: _ft14/Mobs/Animals/dogsheperd.rsi
-  - type: MobState
-    allowedStates:
-      - Alive
-      - Critical
-      - Dead
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      80: Critical
-      160: Dead
-    allowRevives: true # Misfits Fix - organic pets should be revivable by medicine like other tamed animals
-  - type: DamageStateVisuals
-    states:
-      Alive:
-        Base: shepherd
-      Critical:
-        Base: dead
-      Dead:
-        Base: dead
-  - type: MeleeWeapon
-    range: 1.25
-    altDisarm: false
-    hidden: true
-    soundHit:
-      collection: N14DogAttack #Misfits Change
-    angle: 60
-    animation: WeaponArcBite
-    wideAnimation: WeaponArcBite
-    damage:
-      types:
-        Blunt: 4
-        Slash: 8
-  - type: IdleSound #Misfits Change
-  - type: SpamEmitSound #Misfits Change
-    minInterval: 10
-    maxInterval: 60
-    sound:
-      collection: N14DogIdle
-      params:
-        volume: -10
-        maxDistance: 5
-  - type: Deathgasp
-  - type: PassiveDamage
-    allowedStates:
-    - Alive
-    - Critical
-    damageCap: 0 # #Misfits Tweak - was 75; 0 disables cap so pets regen naturally in all non-dead states including Critical
-    damage:
-      types:
-        Blunt: -0.17
-        Slash: -0.17
-        Piercing: -0.17
-        Heat: -0.12
-        Shock: -0.12
-        Cold: -0.12
-        Caustic: -0.12
-        Poison: -0.25
-        Radiation: -0.25
-        Asphyxiation: -1.5
-        Bloodloss: -1.5
-  - type: Satiation
-    satiations:
-      Hunger:
-        prototype: F14N14MobPetBasicHunger
-      Thirst:
-        prototype: F14N14MobPetBasicThirst
-# #Cythisiax Edited - fork: dogs now inherit the universal dog base (MisfitsMobDogBase, _ft14/Mobs/NPCs/dog_base.yml);
-# the old component list moved there with the sit and lay sprites, dog inventory, dog voice and night vision.
-- type: entity
-  name: Basic Mutt
-  id: N14MobPetDog
-  parent: MisfitsMobDogBase
-  description: A rather normal dog, seems to have a collar with a name on it.
+## ====== DOGS!!!
 
+# BOS dogoiies!!
 - type: entity
   name: BoS Mutt
   id: N14MobPetDogMBoS
-  parent: N14MobPetDog
+  parent: N14MobPetDogBasic
   description: A rather normal dog, seems to have a whole vest with a name on it.
   components:
-  - type: MisfitsPoseSprites # #Cythisiax Added - sit and lay sprites
+  - type: Loadout
+    prototypes: [BOSPetGear]
+  - type: F14PoseSprites # #Cythisiax Added - sit and lay sprites
     sitState: dog_sit
     layState: dog_lay
   - type: RadiationReceiver
-  - type: RandomMetadata
-    nameSegments: [names_N14pet_dog]
   - type: NpcFactionMember
     factions:
       - BrotherhoodOfSteel
@@ -133,11 +22,6 @@
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: dog
       sprite: _ft14/Mobs/Pets/dog_mbos.rsi
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      80: Critical
-      160: Dead
   - type: DamageStateVisuals
     states:
       Alive:
@@ -162,23 +46,23 @@
 - type: entity
   name: Washington BoS Mutt
   id: N14MobPetDogWBoS
-  parent: N14MobPetDog
+  parent: F14MobOrganicPetBase
   description: A butchered but overall not-too-rusted cybernetic dog with a name engraved into it.
-  components: #This dog is intentionally missing the RadiationReceiver due cybernetic shenanigans
-  - type: MisfitsPoseSprites # #Cythisiax Added - sit and lay sprites
+  components:
+  - type: Loadout
+    prototypes: [BOSPetGear]
+  - type: F14PoseSprites # #Cythisiax Added - sit and lay sprites
     sitState: dog_sit
     layState: dog_lay
-  - type: RandomMetadata
-    nameSegments: [names_N14pet_dog]
   - type: NpcFactionMember
     factions:
-      - BrotherhoodOfSteel
+    - BrotherhoodOfSteel
   - type: Sprite
     drawdepth: Mobs
     layers:
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: dog
-      sprite: _ft14/Mobs/Pets/dog_wbos.rsi
+      sprite: _ft14/Mobs/Pets/dog_mbos.rsi
   - type: DamageStateVisuals
     states:
       Alive:
@@ -187,33 +71,71 @@
         Base: dead
       Dead:
         Base: dead
-  - type: LanguageKnowledge
-    speaks:
-    - N14Dog
-    - N14BrotherBeep
-    understands:
-    - N14Dog
-    - N14Insect
-    - English
-    - Chinese
-    - Latin
-    - Tribal
-    - N14Robot
-    - N14BrotherBeep
-    - Sign
-
+  - type: Storage
+    clickInsert: false
+    grid:
+    - 0,0,3,2
+    maxItemSize: Normal
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Critical
+      250: Dead
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      50: .90
+      75: .85
+      90: .75
+# Legion doggy
+- type: entity
+  parent: N14MobPetDogBasic
+  id: N14MobPetDogLegion
+  name: Legion mongrel
+  description: A strong and hardy dog that faithfully serves the legionnaires.
+  components:
+  - type: Loadout
+    prototypes: [LegionPetGear]
+  - type: F14PoseSprites # #Cythisiax Added - sit and lay sprites
+    sitState: wolf_sit
+    layState: wolf_lay
+  - type: RadiationReceiver
+  - type: NpcFactionMember
+    factions:
+    - CaesarLegion
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: wolf
+      sprite: _ft14/Mobs/Animals/dogwolf_n14.rsi
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: wolf
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
+# NCR DOGGIES
 - type: entity
   name: NCR Mutt
   id: N14MobPetDogNCR
-  parent: N14MobPetDog
+  parent: N14MobPetDogBasic
   description: A rather big & charming dog, seems to have a collar with a name on it.
   components:
-  - type: MisfitsPoseSprites # #Cythisiax Added - sit and lay sprites
+  - type: Loadout
+    prototypes: [NCRPetGear]
+  - type: F14PoseSprites # #Cythisiax Added - sit and lay sprites
     sitState: rottweiler_sit
     layState: rottweiler_lay
   - type: RadiationReceiver
-  - type: RandomMetadata
-    nameSegments: [names_N14pet_dog]
   - type: NpcFactionMember
     factions:
       - NCR
@@ -223,11 +145,6 @@
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: rottweiler
       sprite: _ft14/Mobs/Animals/dogrottweiler.rsi
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      80: Critical
-      160: Dead
   - type: DamageStateVisuals
     states:
       Alive:
@@ -236,34 +153,16 @@
         Base: rottweiler_sleep
       Dead:
         Base: dead
-  - type: MeleeWeapon
-    altDisarm: false
-    hidden: true
-    soundHit:
-        path: /Audio/Effects/bite.ogg
-    angle: 60
-    animation: WeaponArcBite
-    wideAnimation: WeaponArcBite
-    damage:
-      types:
-        Blunt: 6
-        Slash: 10
 
 - type: entity
   name: NCR Medical K9
   id: N14MobPetDogNCRMedicK9
-  parent: N14MobPetDog
+  parent: N14MobPetDogNCR
   description: A rather normal dog, seems to have a whole vest with a name on it.
   components:
-  - type: MisfitsPoseSprites # #Cythisiax Added - sit and lay sprites
+  - type: F14PoseSprites # #Cythisiax Added - sit and lay sprites
     sitState: k9_medic_sit
     layState: k9_medic_lay
-  - type: RadiationReceiver
-  - type: RandomMetadata
-    nameSegments: [names_N14pet_dog]
-  - type: NpcFactionMember
-    factions:
-      - NCR
   - type: Sprite
     scale: 0.9, 0.9
     drawdepth: Mobs
@@ -271,11 +170,6 @@
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: k9_medic
       sprite: _ft14/Mobs/Animals/dog_ncra_medic.rsi
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      80: Critical
-      160: Dead
   - type: DamageStateVisuals
     states:
       Alive:
@@ -297,18 +191,19 @@
     containers:
       storagebase: !type:Container
 
+# Caravan Company unused prolly
 - type: entity
-  name: CC Mutt
+  name: Caravan Company Mutt
   id: N14MobPetDogCC
-  parent: N14MobPetDog
+  parent: N14MobPetDogBasic
   description: A rather tiny dog, seems to have a collar with a name on it.
   components:
-  - type: MisfitsPoseSprites # #Cythisiax Added - sit and lay sprites
+  - type: Loadout
+    prototypes: [CCPetGear] # generic collar no faction
+  - type: F14PoseSprites # #Cythisiax Added - sit and lay sprites
     sitState: labrador_sit
     layState: labrador_lay
   - type: RadiationReceiver
-  - type: RandomMetadata
-    nameSegments: [names_N14pet_dog]
   - type: NpcFactionMember
     factions:
       - CaravanCompany
@@ -318,11 +213,6 @@
     - map: ["enum.DamageStateVisualLayers.Base"]
       state: labrador
       sprite: _ft14/Mobs/Animals/doglabrador.rsi
-  - type: MobThresholds
-    thresholds:
-      0: Alive
-      75: Critical
-      150: Dead
   - type: DamageStateVisuals
     states:
       Alive:
@@ -331,15 +221,14 @@
         Base: dead
       Dead:
         Base: dead
-  - type: MovementSpeedModifier
-    baseWalkSpeed : 2.75
-    baseSprintSpeed : 6.5
 
-# Dogs end here.
+## ======= Dogs end here.
+
+## ======= OTHER
 - type: entity
   name: Pet Roach
   id: N14MobPetRoach
-  parent: [N14MobPetBasic, BaseSlicingRefinableButchering]
+  parent: [F14MobOrganicPetBase, BaseSlicingRefinableButchering]
   description: A rather cultured radroach, seems to have a sticker with a name on it.
   components:
   - type: RandomMetadata
@@ -402,16 +291,12 @@
       path: /Audio/Animals/small_dog_bark_happy.ogg
   - type: ReplacementAccent
     accent: xeno
-  - type: NpcFactionMember # Corvax-Change
-    factions:
-    - Passive
   - type: GhostRole
     name: ghost-role-information-n14pet-roach-name
     description: ghost-role-information-n14pet-generic-description
     rules: ghost-role-component-default-rules
     makeSentient: false
     allowMovement: true
-  - type: GhostTakeoverAvailable
   - type: LanguageKnowledge
     speaks:
     - N14Insect
@@ -425,7 +310,7 @@
     - N14Robot
     - N14BrotherBeep
     - Sign
-
+# ANt
 - type: entity
   name: Pet Ant
   id: N14MobPetAnt
@@ -438,10 +323,6 @@
     - map: [ "enum.DamageStateVisualLayers.Base" ]
       state: muleant
       sprite: _ft14/Mobs/Pets/muleant.rsi
-  - type: NpcFactionMember
-    factions:
-      - CaravanCompany
-      - Passive
   - type: DamageStateVisuals
     states:
       Alive:
@@ -498,15 +379,13 @@
         Blunt: 6
         Slash: 6
         Radiation: 2
-
+# PIG RAT
 - type: entity
   name: Pet Rat
   id: N14MobPetPigrat
-  parent: [N14MobPetBasic, BaseSlicingRefinableButchering]
+  parent: [F14MobOrganicPetBase, BaseSlicingRefinableButchering]
   description: Their evolutionary instinct drives them to join larger rodent colonies instead of making their own nests, so they made for natural pets and were quickly domesticated. They tend to be fiercely loyal if treated well.
   components:
-  - type: RandomMetadata
-    nameSegments: [names_N14pet_dog]
   - type: Fixtures
     fixtures:
       fix1:
@@ -526,8 +405,8 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      60: Critical
-      120: Dead
+      250: Critical
+      400: Dead
   - type: DamageStateVisuals
     states:
       Alive:
@@ -549,8 +428,8 @@
     wideAnimation: WeaponArcBite
     damage:
       types:
-        Blunt: 4
-        Slash: 6
+        Blunt: 15
+        Slash: 10
         Radiation: 2
   - type: ToolRefinable
     refineResult:
@@ -577,13 +456,71 @@
     - N14Robot
     - N14BrotherBeep
     - Sign
-  - type: NpcFactionMember # Corvax-Change
-    factions:
-    - Passive
   - type: GhostRole
     name: ghost-role-information-n14pet-pigrat-name
     description: ghost-role-information-n14pet-generic-description
     rules: ghost-role-component-default-rules
     makeSentient: false
     allowMovement: true
-  - type: GhostTakeoverAvailable
+
+# SPRITES BY WOLLOW AKA GARF AKA: @willow.wollow (discord)
+- type: entity
+  name: Rex The Fox
+  id: F14MobPetRexFox
+  parent: F14MobDogBase
+  description: A Legion Centurion's favored pet.
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+    layers:
+    - map: ["enum.DamageStateVisualLayers.Base"]
+      state: fox
+      sprite: _ft14/Mobs/Pets/rexfox.rsi
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: fox
+      Critical:
+        Base: dead
+      Dead:
+        Base: dead
+  - type: F14PoseSprites
+    sitState: fox_sit
+    layState: fox_lay
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      200: Critical
+      500: Dead
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeCircle
+          radius: 0.25
+        density: 20
+        mask:
+        - SmallMobMask
+        layer:
+        - SmallMobLayer
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 8
+  - type: InteractionPopup
+    interactSuccessString: petting-success-dog
+    interactFailureString: petting-failure-generic
+    interactSuccessSpawn: EffectHearts
+    interactSuccessSound:
+      collection: Fox
+  - type: GhostRole
+    name: ghost-role-information-n14pet-fox-name
+    description: ghost-role-information-n14pet-generic-description
+    rules: ghost-role-component-default-rules
+    makeSentient: false
+    allowMovement: true
+  - !Remove type: ItemPickupBlocker # ovewrite the blacklist.
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right

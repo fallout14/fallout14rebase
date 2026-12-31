@@ -54,7 +54,7 @@
     suitstorage: N14PilumSpear
     pocket1: LegionVenatorloadoutkits  # #Misfits Fix - restore combat loadout kit selector (was accidentally replaced)
     pocket2: KitFrumentariiBlackOps    # #Misfits Add - deep-cover black ops cover kit in second pocket
-    id: N14IDLegionaryMedalFrumentarii
+    id: N14IDLegionMedalFrumentarii
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

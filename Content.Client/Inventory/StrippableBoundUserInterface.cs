@@ -318,7 +318,7 @@ namespace Content.Client.Inventory
             var button = new SlotButton(new SlotData(slotDef, container));
             button.Pressed += SlotPressed;
 
-            // #Cythisiax Added - F14 OpenSlot: storage in an open slot can be opened from the strip menu
+            // storage in an open slot can be opened from the strip menu
             var isOpenSlot = EntMan.TryGetComponent<OpenSlotComponent>(invUid, out var openSlotComp) &&
                              openSlotComp.OpenSlots.Contains(slotId);
             if (isOpenSlot)

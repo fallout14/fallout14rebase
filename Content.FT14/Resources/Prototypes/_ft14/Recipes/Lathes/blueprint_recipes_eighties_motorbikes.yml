@@ -17,25 +17,24 @@
 - type: latheRecipe
   parent: MisfitsBPEightiesMotorbikeFlatpackBase
   id: MisfitsBPEightiesGreenMotorbikeFlatpack
-  result: MisfitsEightiesGreenMotorbikeFlatpack
+  result: N14EightiesGreenMotorbikeFlatpack
 
 - type: latheRecipe
   parent: MisfitsBPEightiesMotorbikeFlatpackBase
   id: MisfitsBPEightiesFlameyMotorbikeFlatpack
-  result: MisfitsEightiesFlameyMotorbikeFlatpack
+  result: N14EightiesFlameyMotorbikeFlatpack
 
 - type: latheRecipe
   parent: MisfitsBPEightiesMotorbikeFlatpackBase
   id: MisfitsBPEightiesRustyMotorbikeFlatpack
-  result: MisfitsEightiesRustyMotorbikeFlatpack
+  result: N14EightiesRustyMotorbikeFlatpack
 
 - type: latheRecipe
   parent: MisfitsBPEightiesMotorbikeFlatpackBase
   id: MisfitsBPEightiesScramblerMotorbikeFlatpack
-  result: MisfitsEightiesScramblerMotorbikeFlatpack
+  result: N14EightiesScramblerMotorbikeFlatpack
 
 - type: latheRecipe
   parent: MisfitsBPEightiesMotorbikeFlatpackBase
   id: MisfitsBPEightiesClassicMotorbikeFlatpack
-  result: MisfitsEightiesClassicMotorbikeFlatpack
-
+  result: N14EightiesClassicMotorbikeFlatpack

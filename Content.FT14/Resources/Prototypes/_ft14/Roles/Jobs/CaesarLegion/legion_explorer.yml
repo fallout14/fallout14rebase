@@ -56,7 +56,7 @@
     belt: N14Gladius
     suitstorage: N14PilumSpear
     pocket1: LegionExplorerloadoutkits
-    id: N14IDLegionaryMedalExplorer
+    id: N14IDLegionMedalExplorer
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

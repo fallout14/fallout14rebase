@@ -17,6 +17,7 @@ public sealed partial class NPCRetaliationSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private NPCSystem _npc = default!;
 
     [SubscribeLocalEvent]
     private void OnDamageDealt(Entity<NPCRetaliationComponent> ent, ref DamageDealtEvent args)
@@ -57,7 +58,8 @@ public sealed partial class NPCRetaliationSystem : EntitySystem
 
         ent.Comp.LastAttacker = target; // #Cythisiax Added
 
-        if (TryComp<HTNComponent>(ent.Owner, out var htn))
+        // F14: the NPC needs to be awake, else calling replan doesn't do anything.
+        if (TryComp<HTNComponent>(ent.Owner, out var htn) && _npc.IsAwake(ent.Owner, htn))
             _htn.Replan(htn); // #Cythisiax Added - react now instead of at the next plan window
 
         return true;
@@ -67,8 +69,8 @@ public sealed partial class NPCRetaliationSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var query = EntityQueryEnumerator<NPCRetaliationComponent, FactionExceptionComponent>();
-        while (query.MoveNext(out var uid, out var retaliationComponent, out var factionException))
+        var query = EntityQueryEnumerator<NPCRetaliationComponent>();
+        while (query.MoveNext(out var uid, out var retaliationComponent))
         {
             // TODO: can probably reuse this allocation and clear it
             foreach (var entity in new ValueList<EntityUid>(retaliationComponent.AttackMemories.Keys))
@@ -76,7 +78,7 @@ public sealed partial class NPCRetaliationSystem : EntitySystem
                 if (!TerminatingOrDeleted(entity) && _timing.CurTime < retaliationComponent.AttackMemories[entity])
                     continue;
 
-                _npcFaction.DeAggroEntity((uid, factionException), entity);
+                _npcFaction.DeAggroEntity(uid, entity);
                 // TODO: should probably remove the AttackMemory, thats the whole point of the ValueList right??
             }
         }

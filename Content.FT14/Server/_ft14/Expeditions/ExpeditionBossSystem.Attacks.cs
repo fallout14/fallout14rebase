@@ -233,29 +233,7 @@ public sealed partial class ExpeditionBossSystem
         if (attack.HealRadius <= 0f || !TryComp<NpcFactionMemberComponent>(boss, out var bossFaction))
             return;
 
-        var bossPos = _transform.GetMapCoordinates(boss);
-        var rangeSquared = attack.HealRadius * attack.HealRadius;
-
-        _healBuffer.Clear();
-        var query = EntityQueryEnumerator<NpcFactionMemberComponent, MobStateComponent>();
-        while (query.MoveNext(out var other, out var faction, out var mobState))
-        {
-            if (other == boss || mobState.CurrentState != MobState.Alive)
-                continue;
-
-            // #Cythisiax Fixed - ask the faction system instead of touching the faction list directly, which the build refuses
-            if (!_npcFactions.IsMemberOfAny((other, faction), bossFaction.Factions))
-                continue;
-
-            var otherPos = _transform.GetMapCoordinates(other);
-            if (otherPos.MapId != bossPos.MapId ||
-                Vector2.DistanceSquared(otherPos.Position, bossPos.Position) > rangeSquared)
-                continue;
-
-            _healBuffer.Add(other);
-        }
-
-        foreach (var mob in _healBuffer)
+        foreach (var mob in _npcFactions.GetNearbyFriendlies(boss, attack.HealRadius))
             HealMob(mob, attack.Heal);
     }
 

@@ -2,7 +2,7 @@ using Content.Shared.NPC.Systems;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.NPC.Components;
-
+/// F14: Unused!!!!!!! Functionality moved to FactionMemberComponent. Kept for compatability with wizden
 /// <summary>
 /// This is used for tracking entities stored in <see cref="FactionExceptionComponent"/>.
 /// </summary>

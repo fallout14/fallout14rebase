@@ -1,0 +1,181 @@
+# Neutrals.
+# inheritated base faction for most entities, usually factions
+# base factions show up to prevent your faction set from being empty(breaks targetting)
+# so if you have no id you will be this. watch out for turrets lol
+- type: npcFaction
+  id: F14SimpleNeutral
+  baseFactions:
+  - F14SimpleNeutral
+
+# unless wearing some faction ID, wasters will inately be wasters
+# as the non-faction faction
+- type: npcFaction
+  parent: NPCHostile
+  id: Wastelander
+  baseFactions:
+  - Wastelander
+
+- type: npcFaction
+  id: WastelandAnimal
+  baseFactions:
+  - WastelandAnimal
+
+# NCR
+- type: npcFaction
+  id: NCR
+  parent: BasicFaction
+  friendly:
+  - NCRSecureArea
+  - Rangers
+  hostile:
+  - CaesarLegion
+
+- type: npcFaction
+  id: NCRSecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - NCR
+  - Rangers
+
+# Rangers
+- type: npcFaction
+  id: Rangers
+  parent: BasicFaction
+  friendly:
+  - NCR
+  hostile:
+  - CaesarLegion
+
+# Legion
+- type: npcFaction
+  id: CaesarLegion
+  parent: BasicFaction
+  hostile:
+  - NCR
+  - NCRSecureArea
+
+# Brotherhood Of Steel
+- type: npcFaction
+  id: BrotherhoodOfSteel
+  parent: BasicFaction
+  friendly:
+  - BrotherhoodOfSteelSecureArea
+  hostile:
+  - NCR
+  - NCRSecureArea
+
+- type: npcFaction
+  id: BrotherhoodOfSteelSecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - BrotherhoodOfSteel
+  hostile:
+  - NCR
+  - NCRSecureArea
+
+# Great Khans
+- type: npcFaction
+  id: GreatKhans
+  parent: BasicFaction
+  hostile:
+  - NCR
+  - NCRSecureArea
+
+# 80s/Eighties
+- type: npcFaction
+  id: Eighties
+  parent: BasicFaction
+
+# Enclave
+- type: npcFaction
+  id: Enclave
+  parent: BasicFaction
+  friendly:
+  - EnclaveSecureArea
+
+- type: npcFaction
+  id: EnclaveSecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - Enclave
+
+# Town
+- type: npcFaction
+  id: Townsfolk
+  parent: BasicFaction
+  friendly:
+  - TownsfolkSecureArea
+
+- type: npcFaction
+  id: TownsfolkSecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - Townsfolk
+
+# Followers of the Apocalypse
+# Used by BuildFactionFilter to target death-alert chat messages at Followers players.
+- type: npcFaction
+  id: Followers
+  parent: BasicFaction
+
+# Tribe
+- type: npcFaction
+  id: Tribal
+  parent: BasicFaction
+  friendly:
+  - TribalSecureArea
+
+- type: npcFaction
+  id: TribalSecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - Tribal
+
+# Vault
+- type: npcFaction
+  id: Vault
+  parent: BasicFaction
+  friendly:
+  - VaultSecureArea
+
+- type: npcFaction
+  id: VaultSecureArea
+  parent: BasicFactionTurret
+  friendly:
+  - Vault
+
+## NPCs
+
+# Deathclaw faction. Hostile to everything, neutral only to other deathclaws.
+- type: npcFaction
+  id: Deathclaw
+  parent: HostileAll
+
+# ALIENS!!!!
+- type: npcFaction
+  id: Zetan
+  parent: HostileAll
+
+- type: npcFaction
+  id: Raider
+  parent: HostileAll
+
+- type: npcFaction
+  id: Feral
+  parent: HostileAll
+
+- type: npcFaction
+  id: WastelandInsect
+  parent: HostileAll
+
+- type: npcFaction
+  id: HostileAnimalGeneric
+  parent: HostileAll
+
+- type: npcFaction
+  id: HostileRobot
+  parent: HostileAll
+
+- type: npcFaction
+  id: SuperMutant
+  parent: HostileAll

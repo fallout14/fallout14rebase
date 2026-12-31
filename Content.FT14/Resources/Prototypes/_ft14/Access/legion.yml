@@ -30,7 +30,7 @@
   name: id-card-access-level-legion-priestess-of-mars
 
 - type: accessLevel
-  id: CaesarLegionLegionnaireWarrior
+  id: CaesarLegionLegionnairePrime
   name: id-card-access-level-legion-prime-legionary
 
 - type: accessLevel

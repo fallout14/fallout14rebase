@@ -386,17 +386,20 @@ public sealed partial class HTNSystem : EntitySystem
             }
 
             status = currentOperator.Update(blackboard, frameTime);
+            component.LastStatus = status;
 
             switch (status)
             {
                 case HTNOperatorStatus.Continuing:
                     break;
                 case HTNOperatorStatus.Failed:
+                    component.LastTask = component.CurrentTask;
                     ShutdownTask(currentOperator, blackboard, status);
                     ShutdownPlan(component);
                     break;
                 // Operator completed so go to the next one.
                 case HTNOperatorStatus.Finished:
+                    component.LastTask = component.CurrentTask;
                     ShutdownTask(currentOperator, blackboard, status);
                     component.Plan.Index++;
 

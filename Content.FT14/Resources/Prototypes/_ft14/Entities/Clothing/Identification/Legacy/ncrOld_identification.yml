@@ -1,0 +1,94 @@
+# old dog tags. deprecated cause transitioned to rank pins. Now dogtags are more role based
+# suffixes/names are a little different cause I was renaming all these before I realized we had rank pins
+
+# grunts
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagSoldier
+  name: Private's dogtags
+  description: You've gotten past basic training, and shown a baseline of competency. Follow orders and don't do anything stupid.
+  suffix: PVT
+  components:
+  - type: PresetIdCard
+    job: NCRSoldier
+
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagPrivateFirstClass
+  name: Private First Class dogtags
+  description: So far you've proven you're better than the average recruit. But you still have a long way to go.
+  suffix: PFC
+  components:
+  - type: PresetIdCard
+    job: NCRPrivateFirstClass
+
+# NCOs
+
+- type: entity
+  parent: N14IDNCRDogtagNCO
+  id: N14IDNCRDogtagStaffSergeant
+  name: Staff Sergeant's dogtags
+  description: You're trusted now, and expected to help new recruits learn the ropes. You have a reputation to lose, so be careful.
+  suffix: SSGT
+  components:
+  - type: PresetIdCard
+    job: NCRStaffSergeant
+
+- type: entity
+  parent: N14IDNCRDogtagNCO
+  id: N14IDNCRDogtagFirstSergeant
+  name: Sergeant First Class's dogtags
+  description: You're a valuable asset to the army now, so kiss any request for leave goodbye. Your job isn't done until the NCR stretches coast to coast.
+  suffix: SFC
+  components:
+  - type: PresetIdCard
+    job: NCRFirstSergeant
+# MP
+- type: entity
+  parent: N14IDNCRDogtagNCO
+  id: N14IDNCRDogtagMPInvestigator
+  name: MP Investigator's dogtags
+  description: Trust nobody, turn over every rock, and question everyone. Someone has to keep the NCRA clean from abuse and corruption, and that's you.
+  suffix: MP
+  components:
+  - type: PresetIdCard
+    job: NCRMPinvestigator
+
+# CO
+
+- type: entity
+  parent: N14IDNCRDogtagCaptain
+  id: N14IDNCRDogtagMajor
+  name: Major's dogtags
+  description: The soldiers look to you for leadership. Keep them alive, defend Republic assets in the area, and maintain peace in the region where possible.
+  suffix: MAJ
+  components:
+  - type: PresetIdCard
+    job: NCRMajor
+
+# rangersss
+
+#MARK: NCR Rangers
+- type: entity
+  parent: N14IDBadgeNCRDesertRanger
+  id: N14IDBadgeNCRRanger
+  description: A badge that marks you as a particularly capable piece of equipment in the endless war that is wasteland law enforcement.
+  suffix: NCR
+
+- type: entity
+  parent: N14IDBadgeNCRDesertRangerElite
+  id: N14IDBadgeNCRRangerElite
+  description: A badge that marks you as an unquestioning and loyal piece of government property, ready to do exactly as the president commands.
+  suffix: NCR
+
+- type: entity
+  parent: N14IDBadgeNCRDesertRangerRecruit
+  id: N14IDBadgeNCRDesertRangerChief
+  name: ranger chief badge
+  description: An old badge from the days of the Desert Rangers, carefully polished and preserved, with new names and places engraved on it. It marks you as the person bearing all the responsibility.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: ranger_chief
+  - type: PresetIdCard
+    job: NCRVeteranRanger #Misfits Change - was NCRRangerVeteran

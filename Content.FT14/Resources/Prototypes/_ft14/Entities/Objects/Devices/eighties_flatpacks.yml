@@ -1,6 +1,6 @@
 - type: entity
   parent: BaseFlatpack
-  id: MisfitsEightiesGreenMotorbikeFlatpack
+  id: N14EightiesGreenMotorbikeFlatpack
   name: harley motorbike flatpack
   description: This flatpack has a Harley Motorbike inside, ready to be unpacked.
   components:
@@ -21,7 +21,7 @@
 
 - type: entity
   parent: BaseFlatpack
-  id: MisfitsEightiesFlameyMotorbikeFlatpack
+  id: N14EightiesFlameyMotorbikeFlatpack
   name: chopper motorbike flatpack
   description: This flatpack has a Chopper Motorbike inside, ready to be unpacked.
   components:
@@ -42,7 +42,7 @@
 
 - type: entity
   parent: BaseFlatpack
-  id: MisfitsEightiesRustyMotorbikeFlatpack
+  id: N14EightiesRustyMotorbikeFlatpack
   name: rustbird motorbike flatpack
   description: This flatpack has a Rustbird Motorbike inside, ready to be unpacked.
   components:
@@ -63,7 +63,7 @@
 
 - type: entity
   parent: BaseFlatpack
-  id: MisfitsEightiesScramblerMotorbikeFlatpack
+  id: N14EightiesScramblerMotorbikeFlatpack
   name: scrambler dirt bike flatpack
   description: This flatpack has a Scrambler Dirt Bike inside, ready to be unpacked.
   components:
@@ -84,7 +84,7 @@
 
 - type: entity
   parent: BaseFlatpack
-  id: MisfitsEightiesClassicMotorbikeFlatpack
+  id: N14EightiesClassicMotorbikeFlatpack
   name: thunderbird motorbike flatpack
   description: This flatpack has a Thunderbird Motorbike inside, ready to be unpacked.
   components:

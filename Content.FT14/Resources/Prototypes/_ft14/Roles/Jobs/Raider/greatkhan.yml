@@ -70,7 +70,7 @@
   id: ChiefKhanGear
   parent: GreatKhanGear
   equipment:
-    id: MisfitsKhansChiefIDCard
+    id: N14IDCardKhanChief
     outerClothing: N14ClothingOuterKhanbatCombatArmorMK2
 
 - type: playTimeTracker
@@ -80,7 +80,7 @@
   id: GreatKhanGear
   equipment:
     wallet: N14Wallet
-    id: MisfitsKhansIDCard
+    id: N14IDCardKhan
     head: MisfitsClothingHeadKhanHelmet
     eyes: MisfitsEyesGlassesSunglassesBig
     outerClothing: MisfitsClothingOuterKhansJacket

@@ -117,15 +117,6 @@
     - N14BrotherBeep
     - Sign
   - type: Body
-  - type: Hands # #Misfits Add - allows player-controlled centaur pets to drag items
-  - type: BaseGunHandling # F14: Centaurs are bad at recoil control
-    angleIncreaseMod: 3
-    maxAngleMod: 1.5
-    maxAngleAdd: 10
-
-  - type: ComplexInteraction
-  - type: SimpleHands
-    handCount: 5 # mutant freakazoid!!!!
   - type: PassiveDamage # #Misfits Add - slow natural regeneration for player-controlled pet centaurs
     allowedStates:
     - Alive

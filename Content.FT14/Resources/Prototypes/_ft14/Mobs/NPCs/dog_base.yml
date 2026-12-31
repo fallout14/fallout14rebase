@@ -5,38 +5,22 @@
 # Vocal emoteAction/emoteSounds, SwitchableNightVision (as the cats), EmoteActionEvent for the bark button.
 - type: entity
   abstract: true
-  id: MisfitsMobDogBase
-  parent: N14MobBaseHostileNoAccent
+  id: F14MobDogBase
+  parent: F14MobOrganicPetBase
   name: dog
   description: A loyal wasteland canine.
-  categories: [ HideSpawnMenu ]
   components:
-  # #Cythisiax Added - dogs can lie down with R and sit, showing their own sit and lay sprites
-  - type: Crawler
-  # #Cythisiax Added - dogs keep upright when lying, the lay sprite is swapped in instead of tipping the sprite over
-  - type: RotationVisuals
-    defaultRotation: 0
-    horizontalRotation: 0
-  - type: MisfitsPoseSprites # each dog swaps in its own states
-    sitState: shepherd_sit
-    layState: shepherd_lay
+
   # Identity
-  - type: NameIdentifier
-    group: GenericNumber
   - type: RandomMetadata
     nameSegments: [names_N14pet_dog]
-  - type: Grammar
-    attributes:
-      proper: true
-
-  # Faction
-  - type: NpcFactionMember
-    factions:
-    - SimpleNeutral
 
   # Body and medical
-  - type: Body
-  - type: RadiationReceiver
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      25: .90
+      50: .75
+      90: .5
   - type: MobState
     allowedStates:
     - Alive
@@ -45,27 +29,9 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      80: Critical
-      160: Dead
+      100: Critical
+      250: Dead
     allowRevives: true
-  - type: PassiveDamage
-    allowedStates:
-    - Alive
-    - Critical
-    damageCap: 0
-    damage:
-      types:
-        Blunt: -0.17
-        Slash: -0.17
-        Piercing: -0.17
-        Heat: -0.12
-        Shock: -0.12
-        Cold: -0.12
-        Caustic: -0.12
-        Poison: -0.25
-        Radiation: -0.25
-        Asphyxiation: -1.5
-        Bloodloss: -1.5
   - type: MovementSpeedModifier
     baseWalkSpeed: 3.5
     baseSprintSpeed: 6.5
@@ -79,6 +45,13 @@
         - MobMask
         layer:
         - MobLayer
+  - type: Bloodstream
+    maxBleedAmount: 3.0
+    bleedReductionAmount: 1.25
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: WastelandBlood
+        Quantity: 300
 
   # Visuals
   - type: Sprite
@@ -95,20 +68,17 @@
         Base: dead
       Dead:
         Base: dead
-
-  # Player interaction
-  - type: Hands
-    showInHands: true
-  - type: SimpleHands
-    handCount: 1
-  - type: Puller
-    needsHands: false
-  - type: ComplexInteraction
-  - type: Emoting
+  - type: RotationVisuals
+    defaultRotation: 0
+    horizontalRotation: 0
+  - type: F14PoseSprites # each dog swaps in its own states
+    sitState: shepherd_sit
+    layState: shepherd_lay
 
   # Prevent weapon pickups without blocking
   # ordinary item handling.
   - type: ItemPickupBlocker
+    blockOnlyOnBlacklist: true
     blacklist:
       tags:
       - Gun
@@ -118,17 +88,11 @@
     speciesId: dog
     templateId: misfits_dog
     allowGenericVisuals: false
-  - type: InventorySlots
-  - type: Strippable
-  - type: PetCollarHolder
-  - type: UserInterface
-    interfaces:
-      enum.StrippingUiKey.Key:
-        type: StrippableBoundUserInterface
 
   # Speech
   - type: Speech
     speechSounds: Dog
+    allowedEmotes: ['Bark']
   - type: LanguageKnowledge
     speaks:
     - N14Dog
@@ -202,51 +166,30 @@
     rules: ghost-role-component-default-rules
     makeSentient: false
     allowMovement: true
-  - type: GhostTakeoverAvailable
-  - type: Tag
-    tags:
-    - DoorBumpOpener
-    - VulpEmotes
-    - FootstepSound
 
   - type: Satiation
     satiations:
       Hunger:
-        prototype: F14MisfitsMobDogBaseHunger
+        prototype: F14MobDogBaseHunger
       Thirst:
-        prototype: F14MisfitsMobDogBaseThirst
+        prototype: F14MobDogBaseThirst
 
   # Canine vocalizations
   - type: Vocal
     screamId: Bark
-    emoteAction: MisfitsActionDogBark
-    wilhelmProbability: 0
-    emoteSounds: MisfitsDogEmotes
+    emoteAction: F14ActionDogBark
+    wilhelmProbability: .01
+    emoteSounds: F14DogEmotes
 
   # See in the dark
   - type: SwitchableNightVision
     color: "#808080"
 
-  # #Cythisiax Removed - RandomBark is an EE component with no Wizden equivalent; the SpamEmitSound idle bark above covers it
 
-  # Let them listen to wasteland global, but not able to actually speak on it
-  - type: IntrinsicRadioReceiver
-  - type: ActiveRadio
-    channels:
-    - WastelandGlobal
-    globalReceive: false
-
-  - type: Bloodstream
-    maxBleedAmount: 3.0
-    bleedReductionAmount: 1.25
-    bloodReferenceSolution:
-      reagents:
-      - ReagentId: WastelandBlood
-        Quantity: 300
 
 # #Misfits Add - Canine bark action.
 - type: entity
-  id: MisfitsActionDogBark
+  id: F14ActionDogBark
   parent: BaseAction
   name: Bark
   description: Let out a loud bark.
@@ -262,3 +205,12 @@
   - type: InstantAction
     event: !type:EmoteActionEvent
       emote: Bark
+
+# default dog that recieves rads and prolly other stuff that isnt cyborg related
+- type: entity
+  name: Basic Mutt
+  id: N14MobPetDogBasic
+  parent: F14MobDogBase
+  description: A rather normal dog, seems to have a collar with a name on it.
+  components:
+  - type: RadiationReceiver

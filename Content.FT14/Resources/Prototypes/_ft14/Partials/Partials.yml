@@ -1,0 +1,21 @@
+
+- type: entity
+  id: !type:CreateVariants
+    values:
+    - MobGorilla
+    - MobKangaroo
+    - MobReindeerBuck
+    - MobBaseAncestor
+    - MobBee
+    - MobUraniumCrab
+    - MobBananiumCrab
+    - MobGingerbreadAI
+    - MobGoat
+    - DehydratedSpaceCarp
+  components:
+  - !Remove type: FactionException
+
+- type: entity
+  id: DehydratedSpaceCarp
+  components:
+  - type: NpcFactionMember

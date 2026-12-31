@@ -358,6 +358,9 @@
             Radiation: -2
       - !type:ModifyFeralization # Misfits Add
         delta: -1
+      - !type:AdjustReagent
+        reagent: RadWaste
+        amount: -3
 
 - type: reagent
   id: RadAwayDiluted
@@ -387,6 +390,9 @@
             Radiation: -1
       - !type:ModifyFeralization # Misfits Add
         delta: -0.5
+      - !type:AdjustReagent
+        reagent: RadWaste
+        amount: -2
 
 - type: reagent
   id: CleansingPowder
@@ -422,6 +428,9 @@
         component: Drowsiness
         time: 2
         type: Add
+      - !type:AdjustReagent
+        reagent: RadWaste
+        amount: -1
 
 - type: reagent
   id: RadX

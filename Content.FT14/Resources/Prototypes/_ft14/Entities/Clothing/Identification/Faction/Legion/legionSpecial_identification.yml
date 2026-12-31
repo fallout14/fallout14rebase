@@ -1,0 +1,71 @@
+
+# specialist roles
+- type: entity
+  parent: N14IDLegionSilverOne
+  id: N14IDLegionMedalHoundmaster
+  name: legion houndmaster medallion
+  description: "This scratched up medallion marks you as property of the Legion, a valuable soldier who will raise loyal and strong hounds to brawl and die in greater glory than the men fighting alongside them."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionHoundmaster
+
+# doggy
+- type: entity
+  parent: [N14IDLegionMedalHoundmaster, F14BaseFactionPetId]
+  id: N14IDLegionMedalDog
+  name: legion houndmaster medallion
+  description: "This scratched up medallion marks you as property of the Legion. As a dog, you are directly bound to the houndmaster and all those above him."
+
+- type: entity
+  parent: N14IDLegionSilverTwo
+  id: N14IDLegionMedalVexillarius
+  name: legion vexillarius medallion
+  description: "This shiny medallion marks you as property of the Legion, a soldier who has the honor of bearing the standard of the Legion, inspiring your fellow warriors past mortal wounds to eternal glory."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionVexillarius
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalForgemaster
+  name: legion forgemaster medallion
+  description: "This shiny medallion marks you as property of the Legion, a valued soldier of Caesar who has earned command of the camp's logistics and ensuring the warriors are armed. You are an officer, one who merits respect should you still prove useful."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionForgemaster
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalExplorer
+  name: legion explorer medallion
+  description: "This scratched medallion marks you as property of the Legion, one who has seen many strange sights across the wasteland and survived them all, yet has remained loyal to the vision of Caesar's will."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionExplorer
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalOptio
+  name: legion optio medallion
+  description: "This decorated medallion marks you as property of the Legion, an exceptional soldier  who serves as the second in command and trusted advisor of the Centurion, the mentor you will one day replace. Aide them in diplomacy and matters of tactics."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionOptio
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalFrumentarii
+  name: legion frumentarii medallion
+  description: "This simple medallion marks you as property of the Legion, a devoted spy of Caesar who has dedicated their lives to the most difficult and eternal of duties, to observe the enemy and sabotage them despite any personal risks involved."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionFrumentarii
+
+- type: entity
+  parent: N14IDLegionSilverThree
+  id: N14IDLegionMedalSpeculatore
+  name: legion speculatore medallion
+  description: "This decorated medallion marks you as property of the Legion, you were tasked with a job like no other, to survey and infiltrate the ranks of the legion, to police it and to uphold its policies and laws."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionSpeculatore

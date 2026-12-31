@@ -72,7 +72,7 @@
     ears: N14ClothingHeadsetLegion
     back: N14ClothingBackpackMilitary
     shoes: N14ClothingBootsCenturion
-    id: N14IDLegionaryMedalPraetorian
+    id: N14IDLegionMedalPraetorian
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:
@@ -86,8 +86,8 @@
 
 # the Centurion medallion, renamed for the Praetorian
 - type: entity
-  parent: N14IDLegionaryMedalGold
-  id: N14IDLegionaryMedalPraetorian
+  parent: N14IDLegionMedalCent
+  id: N14IDLegionMedalPraetorian
   name: legion praetorian medallion
   description: "This magnificent medallion marks you as one of the Praetorian guard, a veteran centurion chosen to stand at the side of the Legate and Caesar himself."
   components:

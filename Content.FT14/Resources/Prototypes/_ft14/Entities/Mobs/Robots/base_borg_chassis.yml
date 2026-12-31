@@ -92,10 +92,12 @@
   - type: InventorySlots
   - type: Inventory
     templateId: borgRobot # #Misfits Change: no equipment slots for robots
-  - type: Hands
-    showInHands: true # #Misfits Change: allow held items to render visually in-world
     # disableExplosionRecursion: true # not in our version of the game yet 16/07/2024
-  - type: SimpleHands
+  - type: Hands
+    showInHands: true
+    startingHands:
+      hand_1:
+        location: Middle
   - type: ComplexInteraction
   - type: IntrinsicRadioReceiver
   # - type: IntrinsicRadioTransmitter

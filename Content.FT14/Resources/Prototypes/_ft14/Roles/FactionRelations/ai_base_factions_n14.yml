@@ -1,0 +1,94 @@
+##### Bases and abstracts to inherit from
+# Nobody should have this as a faction
+- type: npcFaction
+  id: Invalid
+
+# hate all neutrals
+- type: npcFaction
+  id: NeutralAllHostile
+  abstract: true
+  hostile:
+  - F14SimpleNeutral
+  - Wastelander
+
+# hate all hostile NPCs
+- type: npcFaction
+  id: NPCHostile
+  abstract: true
+  hostile:
+  - WastelandInsect
+  - WastelandAnimal
+  - HostileAnimalGeneric
+  - Deathclaw
+  - Raider
+  - HostileRobot
+  - Feral
+  - Zetan
+
+# i think these are deprecated
+- type: npcFaction
+  id: PlayerRolesHostile
+  abstract: true
+  hostile:
+  - PlayerRobot
+  - PlayerSentryBot
+  - PlayerSuperMutant
+  - PlayerRaider
+
+# hate all factions. Good for turrets/NPCs
+- type: npcFaction
+  id: FactionHostile
+  abstract: true
+  hostile:
+  - BrotherhoodOfSteel
+  - NCR
+  - NCRSecureArea
+  - Rangers
+  - Townsfolk
+  - Tribal
+  - Vault
+  - CaesarLegion #Corvax-Legion
+  - Enclave
+  - CaravanCompany
+
+# hate all turrets
+- type: npcFaction
+  id: FactionAreaHostile
+  abstract: true
+  hostile:
+  - BrotherhoodOfSteelSecureArea
+  - NCRSecureArea
+  - TownsfolkSecureArea
+  - TribalSecureArea
+  - VaultSecureArea
+  - EnclaveSecureArea
+  - CaravanCompanySecureArea
+## Bases
+
+# parent off this when making most factions
+# if you want an NPC faction to be friendly
+# just add them as a friend in the child proto
+- type: npcFaction
+  id: BasicFaction
+  parent: [F14SimpleNeutral,NPCHostile]
+  abstract: true
+  baseFactions:
+  - Wastelander
+
+# turrets hate everything except themselves and any friended factions
+- type: npcFaction
+  id: BasicFactionTurret
+  parent: [NeutralAllHostile,BasicFaction,FactionHostile,FactionAreaHostile, PlayerRolesHostile]
+  abstract: true
+
+- type: npcFaction
+  id: HostileAll
+  parent: [NeutralAllHostile,FactionHostile,FactionAreaHostile, NPCHostile, PlayerRolesHostile]
+  abstract: true
+
+- type: npcFaction
+  id: TrueHostileAll
+  parent: HostileAll
+  abstract: true
+  allowSelfHate: true
+####

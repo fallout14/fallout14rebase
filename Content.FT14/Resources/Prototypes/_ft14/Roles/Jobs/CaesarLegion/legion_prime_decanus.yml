@@ -85,7 +85,7 @@
     outerClothing: MisfitsLegionPrimeDecanusArmor # #Misfits Tweak: T6 armor (0.65/0.60) — Prime Decanus tier
     belt: N14Gladius
     pocket1: LegionDeanloadoutkits
-    id: N14IDLegionaryMedalPrimeDecanus
+    id: N14IDLegionMedalPrimeDecanus
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

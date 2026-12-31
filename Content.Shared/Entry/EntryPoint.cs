@@ -20,9 +20,10 @@ namespace Content.Shared.Entry
 #if DEBUG
         [Dependency] private IConfigurationManager _configurationManager = default!;
 #endif
-
+        //Content.FT14/Resources/Prototypes/_ft14/Partials
         private readonly ResPath _ignoreFileDirectory = new("/IgnoredPrototypes/");
-
+        private const string PartialDirectory = "/Prototypes/_ft14/Partials/";
+        private const int Index = 0;
         public override void PreInit()
         {
             Dependencies.InjectDependencies(this);
@@ -30,6 +31,7 @@ namespace Content.Shared.Entry
 
         public override void Init()
         {
+            PartialPrototypes();
             IgnorePrototypes();
         }
 
@@ -44,6 +46,11 @@ namespace Content.Shared.Entry
             _configurationManager.OverrideDefault(CVars.NetFakeLoss, 0.005f);
             _configurationManager.OverrideDefault(CVars.NetFakeDuplicates, 0.005f);
 #endif
+        }
+
+        private void PartialPrototypes()
+        {
+            _prototypeManager.PartialDirectory(new ResPath(PartialDirectory), Index);
         }
 
         private void IgnorePrototypes()

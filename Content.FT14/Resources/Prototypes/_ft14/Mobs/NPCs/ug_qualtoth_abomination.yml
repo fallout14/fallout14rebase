@@ -82,7 +82,7 @@
   # this form the ActorComponent ensures they retain player control.
   - type: NpcFactionMember
     factions:
-    - WastelandAnimal
+#    - WastelandAnimal
     - Tribal
 
   # ── No butchering, this was a person ──────────────────────────────────────

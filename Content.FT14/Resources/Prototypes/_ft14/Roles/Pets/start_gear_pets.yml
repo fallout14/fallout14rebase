@@ -1,0 +1,42 @@
+- type: entity
+  id: F14BasePetId
+  abstract: true
+  components:
+  - type: PetCollar
+
+- type: entity
+  id: F14BaseFactionPetId
+  abstract: true
+  components:
+  - type: Unremoveable
+
+- type: startingGear
+  id: GenericPetGear
+  equipment:
+    id: N14BellCollar
+
+- type: startingGear
+  id: NCRPetGear
+  equipment:
+    id: N14IDNCRDogtagFirstSergeantDog
+
+- type: startingGear
+  id: LegionPetGear
+  equipment:
+    id: N14IDLegionMedalDog
+
+- type: startingGear
+  id: BOSPetGear
+  equipment:
+    id: N14IDBrotherhoodOfSteelHolotagDog
+
+- type: startingGear
+  id: EnclavePetGear
+  equipment:
+    id: N14IDEnclaveOfficerDog
+
+# dont think cc is a thing anymore?
+- type: startingGear
+  id: CCPetGear
+  equipment:
+    id: N14BellCollar

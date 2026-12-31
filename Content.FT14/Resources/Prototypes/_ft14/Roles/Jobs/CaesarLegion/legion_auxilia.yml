@@ -51,7 +51,7 @@
     gloves: N14ClothingHandsGlovesTribal
     outerClothing: N14ClothingOuterLegionnaireRecruitArmor
     pocket1: LegionAuxilialoadoutkits
-    id: N14IDLegionaryBadge
+    id: N14IDLegionBadgeAuxilia
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

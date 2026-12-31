@@ -1,0 +1,73 @@
+##MARK: Brotherhood Midwest
+# note: I dont know what a bos midwest is. assuming this is a legacy faction
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDBrotherhoodHolotag
+  name: senior scribe's holotags
+  description: The chapter cannot be allowed to repeat the past, forgetting the teachings of the Codex. Keep them on the right path, show them the way.
+  suffix: Senior Scribe
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: bos_holotag
+  - type: PipBoyNetwork
+  - type: IdCard
+    nameLocId: n14-id-holotag-name
+    fullNameLocId: n14-id-holotag-full-name
+  - type: PresetIdCard
+    job: BoSMidScribe
+  - type: Tag
+    tags:
+    - IdCardBrotherhood
+  - type: ClothingAddFaction
+    faction: BrotherhoodOfSteel
+
+- type: entity
+  parent: N14IDBrotherhoodHolotag
+  id: N14IDBrotherhoodHolotagSquire
+  name: squire's holotags
+  description: You still have something to prove, and all the opportunity to mess it all up first.
+  suffix: Squire
+  components:
+  - type: PresetIdCard
+    job: BoSMidSquire
+
+- type: entity
+  parent: N14IDBrotherhoodHolotag
+  id: MisfitsIDBOSOffDuty
+  name: off-duty holotags
+  description: You've been given a brief moment of rest, yet these holotags still feel heavy as an anchor around the neck.
+  suffix: Off-Duty
+  components:
+  - type: PresetIdCard
+    job: BoSOffDuty
+
+- type: entity
+  parent: N14IDBrotherhoodHolotag
+  id: N14IDBrotherhoodHolotagKnight
+  name: senior knight's holotags
+  description: These holotags are only issued to those who have proven both competent and responsible, worthy of keeping the chapter from descending into insanity.
+  suffix: Senior Knight
+  components:
+  - type: PresetIdCard
+    job: BoSMidKnight
+
+- type: entity
+  parent: N14IDBrotherhoodHolotag
+  id: N14IDBrotherhoodHolotagPaladin
+  name: senior paladin's holotags
+  description: These holotags are issued to those who have shown bravery in combat, diplomatic skill with outsiders, and loyalty towards their brothers and sisters.
+  suffix: Senior Paladin
+  components:
+  - type: PresetIdCard
+    job: BoSMidPaladin
+
+- type: entity
+  parent: N14IDBrotherhoodHolotag
+  id: N14IDBrotherhoodHolotagCommander
+  name: head paladin's holotags
+  description: The safety of the chapter is in your hands, and all eyes are on you for a possible fumble of diplomacy or a failure to win the upcoming battles.
+  suffix: Head Paladin
+  components:
+  - type: PresetIdCard
+    job: BoSMidPaladinCommander

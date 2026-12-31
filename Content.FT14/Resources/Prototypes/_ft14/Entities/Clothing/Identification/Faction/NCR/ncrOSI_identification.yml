@@ -1,0 +1,44 @@
+# main OSI IDs
+
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagOSIAssistant
+  name: OSI Assistant's dogtags
+  description: These shiny new dogtags are issued to NCR citizens with an interest in a career in government science, looking at them gives a sense of fresh opportunity.
+  suffix: Assistant
+  components:
+  - type: PresetIdCard
+    job: OSIAssistant
+
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDNCRDogtagOSIScientist
+  name: OSI Scientist's dogtags
+  description: Issued to those who have proven themselves capable government scientists, someone with these dogtags are trusted to do some real research.
+  suffix: Scientist
+  components:
+  - type: PresetIdCard
+    job: OSIScientist
+
+#Misfits Add - NCR Office of Science and Industry (OSI) rank dogtags. Every OSI billet
+#carries an id-slot dogtag so members appear on the crew manifest like other NCR jobs.
+- type: entity
+  parent: N14IDNCRDogtagOfficer
+  id: N14IDNCRDogtagOSIChiefScientist
+  name: OSI Chief Scientist's dogtags
+  description: Issued to those in charge of entire research outposts, these dogtags are trusted to the brightest and most loyal of government scientists.
+  suffix: Chief Scientist
+  components:
+  - type: PresetIdCard
+    job: OSIChiefScientist
+
+# agent
+- type: entity
+  parent: N14IDNCRDogtagOfficer
+  id: N14IDNCRDogtagOSIAgent
+  name: OSI Agent's dogtags
+  description: Issued to government agents attached to the Office of Science and Industry, these are entrusted to those who both assist OSI scientists and will nip any mad science attempts in the bud.
+  suffix: Agent
+  components:
+  - type: PresetIdCard
+    job: OSIAgent

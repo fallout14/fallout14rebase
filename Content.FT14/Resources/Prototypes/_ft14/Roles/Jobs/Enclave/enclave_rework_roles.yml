@@ -58,7 +58,7 @@
     belt: N14ClothingBeltMedicalFilled
     ears: N14ClothingHeadsetEnclave
     pocket2: EnclaveScientistloadoutkits
-    id: N14EnclaveNoncombatPipboy
+    id: N14EnclaveScientistPipboy
   satchel: N14ClothingBackpackSatchelMilitaryFilled
   storage:
     back:
@@ -121,7 +121,7 @@
     belt: ClothingBeltUtilityFilled
     ears: N14ClothingHeadsetEnclave
     pocket2: EnclaveScientistloadoutkits
-    id: N14EnclaveNoncombatPipboy
+    id: N14EnclaveScientistPipboy
   satchel: N14ClothingBackpackSatchelMilitaryFilled
   storage:
     back:

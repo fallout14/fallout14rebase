@@ -1,0 +1,50 @@
+- type: entity
+  parent: N14BasePipboy
+  id: N14HeadPaladin_PipBoy
+  suffix: Head Paladin
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodHolotagCommander
+
+- type: entity
+  parent: N14BasePipboy
+  id: N14HeadScribe_PipBoy
+  suffix: Head Scribe
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodOfSteelHolotagHeadScribe
+
+- type: entity
+  parent: N14BasePipboy
+  id: N14HeadKnight_PipBoy
+  suffix: Head Knight
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodOfSteelHolotagHeadKnight
+
+# #Cythisiax Fixed - Dedented Lancer Pip-Boy entities (4-space indent broke YAML parsing)
+# Knight-Lancer Pip-Boy.
+- type: entity
+  parent: N14BasePipboy
+  id: N14LancerKnight_PipBoy
+  suffix: Knight-Lancer
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodOfSteelHolotagKnight
+
+- type: entity
+  parent: N14BasePipboy
+  id: N14Archivist_PipBoy
+  suffix: Archivist
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodOfSteelHolotagArchivist
+
+# #Cythisiax Added - Elders spawned with bare holotags and no Pip-Boy, this matches the other BoS heads
+- type: entity
+  parent: N14BasePipboy
+  id: N14Elder_PipBoy
+  suffix: Elder
+  components:
+  - type: Pda
+    id: N14IDBrotherhoodOfSteelHolotagElder

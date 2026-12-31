@@ -37,8 +37,8 @@
 - type: latheRecipePack
   id: IDPrinterLegion
   recipes:
-  - IDLegionaryBadge
-  - IDLegionaryMedalSilver
-  - IDLegionaryMedalSilver2
-  - IDLegionaryMedalSilver3
+  - IDLegionBadge
+  - IDLegionMedalSilver
+  - IDLegionMedalSilver2
+  - IDLegionMedalSilver3
   - NCClothingBandageLegion

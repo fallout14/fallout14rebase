@@ -99,7 +99,7 @@
     belt: N14PriestessOfMarsSatchel
     ears: N14ClothingHeadsetLegion
     back: N14ClothingBackpackMilitary
-    id: N14IDLegionaryBadgePriestessOfMars
+    id: N14IDLegionBadgePriestessOfMars
     outerClothing: N14ClothingOuterPriestessMarsArmor
     pocket1: LegionPriestessLoadoutKits
     pocket2: N14Whip

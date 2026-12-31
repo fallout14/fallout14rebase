@@ -59,3 +59,5 @@ ghost-role-information-n14pet-companion-request-owner-unavailable = The pet owne
 ghost-role-information-n14pet-companion-request-approved = You approved the companion request.
 ghost-role-information-n14pet-companion-request-denied = Your companion request was denied.
 ghost-role-information-n14pet-companion-request-expired = That companion request expired before it could be approved.
+
+ghost-role-information-n14pet-fox-name = Rex The Fox

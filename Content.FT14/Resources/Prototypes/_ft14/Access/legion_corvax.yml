@@ -39,7 +39,7 @@
   - CaesarLegionVexillarius
   - CaesarLegionExplorer
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
   - CaesarLegionDean
   - CaesarLegionVeteranDecanus # yes frum have access to everyone except cent, legate, and optio. they are the legio cia. wah wah -legate tytos
@@ -66,12 +66,12 @@
   - CaesarLegionLegionnaireRecruit
 
 - type: accessGroup
-  id: CaesarLegionLegionnaireWarrior
+  id: CaesarLegionLegionnairePrime
   tags:
   - CaesarLegion
   - CaesarLegionRecruit
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
 
 - type: accessGroup
   id: CaesarLegionLegionnaireVeteran
@@ -79,7 +79,7 @@
   - CaesarLegion
   - CaesarLegionRecruit
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
 
 - type: accessGroup
@@ -88,7 +88,7 @@
   - CaesarLegion
   - CaesarLegionRecruit
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
   - CaesarLegionDean
 
@@ -98,7 +98,7 @@
   - CaesarLegion
   - CaesarLegionRecruit
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
   - CaesarLegionDean
   - CaesarLegionVeteranDecanus
@@ -139,7 +139,7 @@
   - CaesarLegionExplorer
   - CaesarLegionOptio
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
   - CaesarLegionDean
   - CaesarLegionVeteranDecanus
@@ -158,7 +158,7 @@
   - CaesarLegionExplorer
   - CaesarLegionOptio
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
   - CaesarLegionDean
   - CaesarLegionVeteranDecanus
@@ -178,7 +178,7 @@
   - CaesarLegionExplorer
   - CaesarLegionOptio
   - CaesarLegionLegionnaireRecruit
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   - CaesarLegionLegionnaireVeteran
   - CaesarLegionDean
   - CaesarLegionAcolyteOfMars

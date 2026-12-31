@@ -62,7 +62,7 @@
     - CaesarLegionDean
     - CaesarLegionForgemaster
     - CaesarLegionLegionnaireVeteran
-    - CaesarLegionLegionnaireWarrior
+    - CaesarLegionLegionnairePrime
     - CaesarLegionLegionnaireRecruit
     - CaesarLegionHoundmaster
     - CaesarLegionAuxilia
@@ -121,7 +121,7 @@
     - CaesarLegionDean
     - CaesarLegionForgemaster
     - CaesarLegionLegionnaireVeteran
-    - CaesarLegionLegionnaireWarrior
+    - CaesarLegionLegionnairePrime
     - CaesarLegionLegionnaireRecruit
     - CaesarLegionHoundmaster
     - CaesarLegionAuxilia
@@ -174,7 +174,7 @@
     - CaesarLegionDean
     - CaesarLegionForgemaster
     - CaesarLegionLegionnaireVeteran
-    - CaesarLegionLegionnaireWarrior
+    - CaesarLegionLegionnairePrime
     - CaesarLegionLegionnaireRecruit
     - CaesarLegionHoundmaster
     - CaesarLegionAuxilia

@@ -87,7 +87,7 @@ public sealed partial class N14FactionSpawnGroup
     /// E.g. ["NCR", "Rangers"] both count toward the NCR group.
     /// </summary>
     [DataField(required: true)]
-    public List<ProtoId<NpcFactionPrototype>> Factions { get; private set; } = new();
+    public HashSet<ProtoId<NpcFactionPrototype>> Factions { get; private set; } = new();
 
     /// <summary>
     /// Grid-local spawn position for this group.

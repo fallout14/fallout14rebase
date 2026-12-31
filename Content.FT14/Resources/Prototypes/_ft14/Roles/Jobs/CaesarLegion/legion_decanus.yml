@@ -85,7 +85,7 @@
     gloves: N14ClothingHandsGlovesTribal
     belt: N14Gladius
     pocket1: LegionRecruitDecanusloadoutkits
-    id: N14IDLegionaryMedalSilver3
+    id: N14IDLegionDecanus
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

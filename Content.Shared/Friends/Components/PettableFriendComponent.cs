@@ -5,7 +5,7 @@ namespace Content.Shared.Friends.Components;
 
 /// <summary>
 /// Pet something to become friends with it (use in hand, press Z)
-/// Requires this entity to have FactionExceptionComponent to work.
+/// Requires this entity to have NpcFactionMemberComponent to work.
 /// </summary>
 [RegisterComponent, NetworkedComponent, Access(typeof(PettableFriendSystem))]
 public sealed partial class PettableFriendComponent : Component

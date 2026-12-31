@@ -23,8 +23,11 @@
   - type: LanguageSpeaker
   - type: Examiner
   - type: Hands
-    showInHands: true
-  - type: SimpleHands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right
   - type: ComplexInteraction
   - type: GhostRole
     name: ghost-role-information-zax-unit-name
@@ -120,8 +123,14 @@
   description: A ZAX-linked Mr. Handy chassis prepared for remote command.
   suffix: ZAX, commandable
   components:
-  - type: SimpleHands
-    handCount: 3
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Middle
+      hand_3:
+        location: Right
 
 - type: entity
   parent: [N14MobRobotMrHandyGutsy, MisfitsZaxUnitBase]

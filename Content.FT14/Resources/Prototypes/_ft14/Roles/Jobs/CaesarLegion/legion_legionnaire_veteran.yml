@@ -14,7 +14,7 @@
     department: CaesarLegion
     time: 10h
   - !type:RoleTimeRequirement
-    role: CaesarLegionLegionnaireWarrior
+    role: CaesarLegionLegionnairePrime
     time: 4h
   - !type:SpeciesRequirement
     species:
@@ -60,7 +60,7 @@
     outerClothing: N14ClothingOuterLegionnaireVeteranArmor
     gloves: N14ClothingHandsGlovesTribal
     pocket1: LegionVeteranloadoutkits
-    id: N14IDLegionaryMedalSilver2
+    id: N14IDLegionMedalVet
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

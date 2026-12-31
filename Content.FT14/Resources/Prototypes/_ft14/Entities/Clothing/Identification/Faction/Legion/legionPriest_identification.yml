@@ -1,0 +1,35 @@
+# gorl ranks auxilla to priestess
+
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadgeAuxilia
+  name: Auxilla sign
+  description: "This amulet marks you as an Auxilla one who has proven a useful asset of the Legion and more than a mere slave."
+
+# #Cythisiax Added - acolytes were getting the auxilia sign so their tag said auxilia, they get their own now
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadgeAcolyte
+  description: "This amulet marks an Acolyte of Mars, sworn to serve the Priestess and learn the will of the War God."
+  name: Acolyte sign
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionAcolyteOfMars
+
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadgePriestessOfMars
+  name: Priestess sign
+  description: "The intricate carvings of this amulet mark you as a Priestess of Mars, a woman bound to Mars who is entrusted to divine and interpret the will of the War God that will guide the Legion to victory."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionPriestessOfMars
+
+- type: entity
+  parent: N14IDLegionSign
+  id: N14IDLegionBadgeTempleGuard
+  name: Temple Guard sign
+  description: "This amulet marks one who has been entrusted with a sacred and specific duty, the protection of the Priestess of Mars and her Temple's sanctity. Let none defile it, or it will be your head."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionTempleGuard

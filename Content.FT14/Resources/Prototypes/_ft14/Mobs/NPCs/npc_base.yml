@@ -1,0 +1,139 @@
+# note not done yet and not used for all mobs yet.
+# Used for pets for now
+
+# movement
+- type: entity
+  abstract: true
+  id: F14MobMover
+  components:
+  - type: Tag #Misfits Change - footstep sounds
+    tags:
+    - DoorBumpOpener
+    - FootstepSound
+  - type: InputMover
+  - type: MobMover
+  - type: MovementSpeedModifier # Misfits Tweak - reduced mob speed so they can't outrun players
+    baseWalkSpeed : 3
+    baseSprintSpeed : 3.5
+  - type: MovementAlwaysTouching
+
+# simplest comps
+- type: entity
+  save: false
+  parent:
+  - BaseMob
+  - MobDamageable
+  - MobPolymorphable
+  #  - MobAtmosExposed
+  id: F14SimpleMob
+  suffix: AI
+  abstract: true
+  components:
+  - type: Reactive
+    groups:
+      Flammable: [Touch]
+      Extinguish: [Touch]
+      Acidic: [Touch, Ingestion]
+  - type: StatusEffects
+    allowed:
+    - Electrocution
+    - Pacified
+    - Flashed
+    - Adrenaline
+  - type: Buckle
+  - type: StandingState
+  - type: Climbing
+
+# required AI
+- type: entity
+  abstract: true
+  id: F14MobAI
+  parent: MobCombat
+  components:
+  - type: CombatMode
+  - type: ProximityNPC
+  - type: HTN
+    rootTask:
+      task: N14RangedHostileCompound
+    blackboard:
+      NavSmash: !type:Bool
+        true
+      MeleeRange: !type:Single
+        1.5
+  - type: NPCRetaliation
+    attackMemoryLength: 30
+  - type: PathfindingCustomizable
+    nodeLimit: 225
+  # Faction: so can be targetted by other AI
+  - type: NpcFactionMember
+    factions:
+    - F14SimpleNeutral
+
+# basic comps needed for a mob in the way most people think abt
+# AI, moves, ect...
+- type: entity
+  abstract: true
+  parent:
+  - F14MobAI
+  - F14SimpleMob
+  - F14MobMover
+  id: F14BasicMob
+  suffix: AI
+  components:
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead
+  - type: Appearance
+  - type: DamageStateVisuals
+    states:
+      Alive:
+        Base: alive
+      Dead:
+        Base: dead
+  - type: Sprite
+    drawdepth: Mobs
+  - type: Puller
+    needsHands: true
+  - type: Grammar # Misfits Change - proper noun so names appear capitalized in says/emotes when possessed
+    attributes:
+      proper: true
+
+# base. sometimes we do not want certain mobs to be buctherable, flammable, ect...
+- type: entity
+  abstract: true
+  parent:
+  - MobBloodstream
+  - BaseMobAnimal # animal organs
+  - F14BasicMob
+  id: F14BaseMobOrganic
+  suffix: AI
+  components:
+  - type: Body
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: WastelandBlood
+        Quantity: 350
+  - type: Damageable
+    damageModifierSet: WastelandAnimal
+  - type: Injurable
+    damageContainer: Biological
+
+# Standard as in most used one
+- type: entity
+  abstract: true
+  parent:
+  - F14BaseMobOrganic
+  - MobFlammable
+  - BaseSlicingRefinableButchering
+  id: F14StandardMobOrganic
+  suffix: AI
+  components:
+  - type: Perishable
+  - type: ToolRefinable
+    refineResult:
+    - id: N14FoodMeatRadRaw
+      amount: 1
+    - id: N14MaterialRawLeather1
+      amount: 1

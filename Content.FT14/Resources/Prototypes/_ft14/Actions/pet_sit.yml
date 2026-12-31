@@ -1,6 +1,6 @@
 # #Cythisiax Added - the sit button dogs get, press again or walk off to stand back up
 - type: entity
-  id: ActionMisfitsSit
+  id: F14ActionSit
   name: Sit
   description: Sit down. Press again or walk off to get back up. Press R to lie down.
   categories: [ HideSpawnMenu ]
@@ -14,5 +14,5 @@
       state: shepherd_sit
       map: [enum.ActionVisuals.Icon]
   - type: InstantAction
-    event: !type:MisfitsSitActionEvent
+    event: !type:F14SitActionEvent
   parent: BaseAction

@@ -50,7 +50,7 @@
     shoes: N14ClothingShoesKaligi
     gloves: N14ClothingHandsGlovesTribal
     belt: N14Whip
-    id: N14IDLegionaryMedalServusMaster
+    id: N14IDLegionMedalServusMaster
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:
@@ -63,7 +63,7 @@
 
 - type: entity
   parent: N14IDPassportBlank
-  id: N14IDLegionaryMedalServusMaster
+  id: N14IDLegionMedalServusMaster
   name: legion servus master medallion
   description: "This worn medallion marks you as the one who keeps the Legion's slaves in line and teaches the worthy among them to serve."
   components:

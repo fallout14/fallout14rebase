@@ -49,7 +49,7 @@ public sealed partial class TraitSpawnEntity : JobSpecial
                 var pet = entMan.SpawnEntity(mobProto, coords);
                 entMan.DeleteEntity(spawner);
                 entMan.AddComponent(pet, new FollowerAutoRecruitComponent { Commander = mob });
-                entMan.System<PetCollarSystem>().EquipDefaultCollar(pet);
+                // entMan.System<PetCollarSystem>().EquipDefaultCollar(pet);
             }
             else
             {

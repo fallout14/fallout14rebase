@@ -11,7 +11,7 @@
         - CaesarLegionFrumentarii
         - CaesarLegionDean
         - CaesarLegionLegionnaireRecruit
-        - CaesarLegionLegionnaireWarrior
+        - CaesarLegionLegionnairePrime
         - CaesarLegionLegionnaireVeteran
         - CaesarLegionAuxilia
         - CaesarLegionHoundmaster
@@ -42,7 +42,7 @@
         - CaesarLegionCenturion
         - CaesarLegionFrumentarii
         - CaesarLegionLegionnaireRecruit
-        - CaesarLegionLegionnaireWarrior
+        - CaesarLegionLegionnairePrime
         - CaesarLegionLegionnaireVeteran
         - CaesarLegionAuxilia
         - CaesarLegionHoundmaster
@@ -73,7 +73,7 @@
       jobs:
         - CaesarLegionCenturion
         - CaesarLegionLegionnaireRecruit
-        - CaesarLegionLegionnaireWarrior
+        - CaesarLegionLegionnairePrime
         - CaesarLegionLegionnaireVeteran
         - CaesarLegionAuxilia
         - CaesarLegionHoundmaster
@@ -192,7 +192,7 @@
       jobs:
         - CaesarLegionCenturion
         - CaesarLegionLegionnaireRecruit
-        - CaesarLegionLegionnaireWarrior
+        - CaesarLegionLegionnairePrime
         - CaesarLegionLegionnaireVeteran
         - CaesarLegionAuxilia
         - CaesarLegionHoundmaster

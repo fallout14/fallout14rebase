@@ -1,0 +1,146 @@
+# town!!!
+
+- type: entity
+  parent: N14IDPassportPhoto
+  id: N14IDPassportTownsfolk
+  name: town passport
+  description: Proof that you belong in the local settlement, that you're more trustworthy than the drifters in the wasteland.
+  components:
+  - type: ClothingAddFaction
+    faction: Townsfolk
+  - type: PresetIdCard # Forge-Change
+    job: Townsperson # Forge-Change
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDShopkeeperTown
+  name: town shopkeeper ID
+  description: This settlement passport marks you as a person of some importance. Without a shopkeeper there is no shop, and without a shop there is no settlement.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_presidential
+  - type: PresetIdCard
+    job: TownShopkeeper
+
+- type: entity # Forge-Add-Start
+  parent: N14IDPassportTownsfolk
+  id: N14IDShopkeeperHelperTown
+  name: town shop assistant ID
+  description: Either by merit or by nepotism, you are here to help out at the general store. Learn what you can to eventually run your own caravan or shopfront.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_presidential
+  - type: PresetIdCard
+    job: TownShopkeeperHelper # Forge-Add-End
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDPassportTownMechanic
+  name: town mechanic ID
+  description: Good mechanics are hard to find in the wasteland, ones willing to put up with noisy drifters are even harder to find. And so your services are in demand, and well paid.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_presidential
+  - type: PresetIdCard
+    job: TownMechanic
+
+- type: entity
+  parent: N14IDDoctor
+  id: N14IDDoctorTown
+  name: town doctor ID
+  description: Someone has to fix up your friends and neighbors when they get hurt, it might as well be someone who knows what they're doing. Hopefully that person is you.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: doctor
+  - type: PresetIdCard
+    job: TownDoctor
+  - type: ClothingAddFaction
+    faction: Townsfolk
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDReporterTown
+  name: town reporter ID
+  description: Issued by the mayor's office to the citizens that make the most noise out of local happenings, this passport gives you a non-existant level of authority to pester the dangerous and powerful in the region for radio show content.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_presidential
+  - type: PresetIdCard
+    job: WastelandReporter
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDBartenderTown
+  name: town innkeeper ID
+  description: People come to you with their problems and a desire to eat something besides pre-war processed junk food. So pour a drink, act as a non-licensed therapist, cook up some greasy eggs and meat, and possibly squeeze out a few caps.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_presidential
+  - type: PresetIdCard
+    job: WastelandBartender
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDBadgeTownDeputy
+  name: town guard badge
+  description: This tin badge marks you as one of the town's deputies, a person who has volunteered to help keep your settlement safe from drifters and raiders. Its up to you to prove that you should be trusted with that responsibility.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: deputy
+  - type: PresetIdCard
+    job: TownDeputy
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDBadgeTownSheriff
+  name: town marshal badge
+  description: This tin badge is worn by the town's marshal, someone who survived long enough as a deputy to prove their mettle and outlive their competition for the job. Advise the mayor and keep the town of out the clutches of outsiders.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: sheriff
+  - type: PresetIdCard
+    job: TownSheriff
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDBadgeTownMayor
+  name: town mayor badge
+  description: This badge marks you as the mayor of the town, chosen by the citizens to lead them to safety and prosperity. If you fail they'll strip this off your body and toss you out of the gates.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: mayor
+  - type: PresetIdCard
+    job: TownMayor
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDPassportWasteChaplain
+  name: town chaplain ID
+  description: These papers mark you as a community leader in the local settlement, someone who can be trusted to act as a charity worker, spiritual guide and therapist. Its up to you to make these people care.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport
+  - type: PresetIdCard
+    job: WastelandChaplain
+
+- type: entity
+  parent: N14IDPassportTownsfolk
+  id: N14IDTownCaravanRep
+  name: Caravan Representative Badge
+  description: You represent the Caravan Network's interests in the area, keeping the traders in all factions safe and ensuring profits remain high. Maintain your authority, but don't abuse it.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: mayor
+  - type: PresetIdCard
+    job: Ambassador

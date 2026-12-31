@@ -41,7 +41,7 @@
     wallet: N14Wallet
     jumpsuit: N14ClothingUniformJumpsuitRags
     neck: NCClothingCollarLegionSlave
-    id: N14IDLegionaryBadgeSlave
+    id: N14IDLegionBadgeSlave
 
 
 - type: playTimeTracker

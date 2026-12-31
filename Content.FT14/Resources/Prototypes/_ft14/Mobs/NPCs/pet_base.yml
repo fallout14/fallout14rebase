@@ -1,0 +1,120 @@
+#===========================================
+# Base pet comps
+- type: entity
+  abstract: true
+  id: F14MobPetBase
+  components:
+  # Gear on spawn
+  - type: Loadout
+    prototypes: [GenericPetGear]
+
+  # Player interaction
+  - type: Hands
+    showInHands: true
+    startingHands:
+      hand_1:
+        location: Middle
+  - type: Puller
+    needsHands: false
+  - type: ComplexInteraction
+  - type: Emoting
+  # note maybe this should be somewhere else
+  - type: Crawler
+  - type: NpcFactionMember
+    factions:
+    - Wastelander
+  # Prevent weapon pickups without blocking
+  # ordinary item handling.
+  # Note hands can have individual whitelists
+  # this comp is to keep yaml easier/readable and if you are fine with a blanket whitelist/blackist on all hands
+  - type: ItemPickupBlocker
+    blockOnlyOnBlacklist: true
+    blacklist:
+      tags:
+      - Gun
+      - Melee
+
+  # Equipment
+  - type: Inventory
+    templateId: follower_pet
+    allowGenericVisuals: false
+  - type: InventorySlots
+  - type: Strippable
+  - type: PetCollarHolder
+  - type: UserInterface
+    interfaces:
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+
+  # Ghost role
+  - type: GhostTakeoverAvailable
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - VulpEmotes
+    - FootstepSound
+
+  # See in the dark
+  - type: SwitchableNightVision
+
+  # Let them listen to wasteland global, but not able to actually speak on it
+  - type: IntrinsicRadioReceiver
+  - type: ActiveRadio
+    channels:
+    - WastelandGlobal
+    globalReceive: false
+
+#===========================================
+#===========================================
+
+# Organic based pets
+- type: entity
+  abstract: true
+  id: F14MobOrganicPetBase
+  parent: [F14MobPetBase, F14StandardMobOrganic]
+  components:
+  # Identity
+  - type: NameIdentifier
+    group: GenericNumber
+  - type: Grammar
+    attributes:
+      proper: true
+
+  # Body and medical
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Critical
+    - Dead
+  - type: MobThresholds
+    allowRevives: true # organic pets can be revived by medicine
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    - Critical
+    damageCap: 0
+    damage:
+      types:
+        Blunt: -0.17
+        Slash: -0.17
+        Piercing: -0.17
+        Heat: -0.12
+        Shock: -0.12
+        Cold: -0.12
+        Caustic: -0.12
+        Poison: -0.25
+        Radiation: -0.25
+        Asphyxiation: -1.5
+        Bloodloss: -1.5
+
+  - type: Satiation
+    satiations:
+      Hunger:
+        prototype: F14N14MobPetBasicHunger
+      Thirst:
+        prototype: F14N14MobPetBasicThirst
+
+#===========================================
+#=========================================== i like dividers
+
+# Non-Organic based pets

@@ -62,7 +62,7 @@
     ears: MisfitsClothingHeadsetNCRRanger
     pocket1: N14WeaponRevolver45-70RangerSequoia
     pocket2: NCRdaggerloadoutkits # #Cythisiax Changed - kept as the default for anyone who picks nothing, the loadout screen deletes it once they pick weapons
-    id: MisfitsIDBadgeNCRDagger
+    id: N14IDBadgeNCRDagger
   innerClothingSkirt: ClothingUniformJumpsuitFlannelKhakis
   storage:
     back:

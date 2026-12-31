@@ -47,9 +47,8 @@ public static partial class NpcHelpers
 
         var factions = entManager.System<NpcFactionSystem>();
         var powerArmor = entManager.System<PowerArmorTargetSystem>();
-        var self = new Entity<NpcFactionMemberComponent?, FactionExceptionComponent?>(owner, faction, null);
 
-        foreach (var hostile in factions.GetNearbyHostiles(self, range))
+        foreach (var hostile in factions.GetNearbyHostiles((owner, faction), range))
         {
             if (powerArmor.TryGetTargetState(hostile, out var state) && state == MobState.Alive)
                 return true;

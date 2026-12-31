@@ -69,6 +69,7 @@
             Poison: 1
             Asphyxiation: 1.0
             Bloodloss: 1.0
+
 - type: reagent
   id: CazadorVenom
   name: reagent-name-cazador-venom
@@ -103,3 +104,100 @@
             Poison: 1 # Tweak - reduced from 3, cazador venom was too lethal
             Asphyxiation: 0.75
             Bloodloss: 0.75
+
+- type: reagent
+  id: RadWaste
+  name: reagent-name-rad-waste
+  group: Toxins
+  desc: reagent-desc-rad-waste
+  flavor: terrible
+  color: "#116e03"
+  physicalDesc: reagent-physical-desc-putrid
+  plantMetabolism:
+  - !type:PlantAdjustToxins
+    amount: 10
+  - !type:PlantAdjustHealth
+    amount: -8
+  - !type:PlantAdjustMutationLevel
+    amount: 1
+    mutationTable: EvilPlantMutations
+  - !type:PlantAdjustMutationMod
+    probability: 0.5
+    amount: 0.25
+  metabolisms:
+    Bloodstream:
+      metabolismRate: 0.1 #Slow acting, default 0.5
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: RadWasteAmbient
+        cooldown: 10
+        messageKeys:
+        - rad-waste-4
+        - rad-waste-5
+        - rad-waste-6
+      - !type:HealthChange
+        ignoreResistances: false
+        damage:
+          types:
+            Poison: .5
+            Radiation: .05
+      - !type:HealthChange
+        ignoreResistances: false
+        damage:
+          types:
+            Poison: 1
+            Radiation: .05
+        conditions:
+        - !type:ReagentCondition
+          reagent: RadWaste
+          min: 10
+      - !type:HealthChange
+        ignoreResistances: false
+        damage:
+          types:
+            Poison: 2
+            Radiation: .5
+        conditions:
+        - !type:ReagentCondition
+          reagent: RadWaste
+          min: 30
+      - !type:HealthChange
+        ignoreResistances: false
+        damage:
+          types:
+            Poison: 4
+            Radiation: 1
+        conditions:
+        - !type:ReagentCondition
+          reagent: RadWaste
+          min: 60
+      - !type:MovementSpeedModifier
+        effectProto: VomitingSlowdownStatusEffect
+        time: 5
+        delay: 1
+        walkSpeedModifier: 0.8
+        sprintSpeedModifier: 0.8
+    Digestion:
+      effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: RadWasteAmbientEat
+        cooldown: 5
+        messageKeys:
+        - rad-waste-1
+        - rad-waste-2
+        - rad-waste-3
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 2
+            Radiation: 1
+      - !type:Vomit
+        conditions:
+        - !type:ReagentCondition
+          reagent: RadWaste
+          min: 1
+        probability: 0.9
+      - !type:MovementSpeedModifier
+        effectProto: VomitingSlowdownStatusEffect
+        walkSpeedModifier: 0.5
+        sprintSpeedModifier: 0.5

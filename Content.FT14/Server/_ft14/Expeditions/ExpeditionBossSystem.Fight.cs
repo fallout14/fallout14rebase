@@ -59,7 +59,6 @@ public sealed partial class ExpeditionBossSystem
     private readonly List<FightPlayer> _players = new();
     private readonly List<FightPlayer> _inside = new();
     private readonly List<EntityUid> _bossBuffer = new();
-    private readonly List<EntityUid> _healBuffer = new();
 
     private readonly record struct FightPlayer(EntityUid Uid, MapId Map, Vector2 Pos, EntityCoordinates Coords);
 

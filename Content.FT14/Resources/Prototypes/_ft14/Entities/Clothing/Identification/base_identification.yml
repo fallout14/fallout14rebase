@@ -1,0 +1,61 @@
+# ID Cards
+- type: entity
+  parent: Clothing
+  id: N14IDCard
+  name: identification card
+  description: Make sure you don't lose this, or you're in some deep shit.
+  categories: [ HideSpawnMenu ]
+  components:
+  # #Cythisiax Fixed - concrete ID card had no state, so it had no icon; use id_cards.rsi default
+  - type: Sprite
+    sprite: Objects/Misc/id_cards.rsi
+    state: default
+  - type: Clothing
+    slots:
+    - idcard
+    sprite: Objects/Misc/id_cards.rsi
+  - type: Item
+    heldPrefix: default
+    size: Small
+  - type: Access
+  - type: PipBoyNetwork
+  - type: IdCard
+  - type: StationRecordKeyStorage
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+
+- type: entity
+  parent: N14IDCard
+  id: N14IDPassportBlank
+  name: blank passport
+  description: An old pre-war passport that's been scrubbed clean of its old print, now used by wastelanders as personal ID.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_blank
+    scale: 0.7, 0.7
+  - type: Clothing
+    sprite: _ft14/Objects/Misc/identification.rsi
+
+# #Misfits Add - Admin/Sysadmin ID cards for debugging and access terminal administration.
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDCardAdmin
+  name: admin ID card
+  description: A debug ID card with universal access. Use with the access terminal to grant any access level.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport_blank
+  - type: Access
+    groups:
+    - AllAccessMisfits
+  - type: Clothing
+    sprite: _ft14/Objects/Misc/identification.rsi
+  - type: PipBoyNetwork
+  - type: IdCard
+  - type: Tag
+    tags:
+    - DoorBumpOpener

@@ -33,7 +33,7 @@ public abstract partial class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleComp
         var eligibleQuery = EntityQueryEnumerator<StationEventEligibleComponent, NpcFactionMemberComponent>();
         while (eligibleQuery.MoveNext(out var eligibleUid, out var eligibleComp, out var member))
         {
-            if (!_npcFaction.IsFactionHostile(rule.Comp1.Faction, (eligibleUid, member)))
+            if (!_npcFaction.IsFactionHostileGlobal(rule.Comp1.Faction, (eligibleUid, member)))
                 continue;
 
             eligible.Add((eligibleUid, eligibleComp, member));

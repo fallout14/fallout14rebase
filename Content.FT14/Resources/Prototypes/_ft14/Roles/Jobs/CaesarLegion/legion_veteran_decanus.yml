@@ -87,7 +87,7 @@
     outerClothing: MisfitsLegionVeteranDecanusArmor # #Misfits Tweak: T7 armor (0.60/0.55) — Veteran Decanus, top Legion enlisted
     belt: N14Gladius
     pocket1: LegionDeanloadoutkits
-    id: N14IDLegionaryMedalVeteranDecanus
+    id: N14IDLegionMedalVeteranDecanus
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

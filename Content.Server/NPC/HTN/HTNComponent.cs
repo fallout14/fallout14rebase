@@ -1,5 +1,6 @@
 using System.Threading;
 using Content.Server.NPC.Components;
+using Content.Server.NPC.HTN.PrimitiveTasks;
 
 namespace Content.Server.NPC.HTN;
 
@@ -57,4 +58,19 @@ public sealed partial class HTNComponent : NPCComponent
     /// </summary>
     [DataField]
     public bool Enabled = true;
+
+    [ViewVariables]
+    public HTNPrimitiveTask? CurrentTask => Plan?.CurrentTask;
+
+    [ViewVariables]
+    public HTNOperator? CurrentOperator => Plan?.CurrentOperator;
+
+    [ViewVariables]
+    public HTNPrimitiveTask? LastTask = null;
+
+    [ViewVariables]
+    public HTNOperatorStatus? LastStatus = null;
+
+    [ViewVariables]
+    public int? CurIndex => Plan?.Index;
 }

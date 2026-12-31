@@ -20,9 +20,10 @@
   name: recruit bandage NCR
   description: A bandage used by the NCR recruits.
   components:
-  - type: ClothingFactionAndRoleAdd
-    faction: NCR
+  - type: ClothingRoleAdd
     role: NCRCadet
+  - type: ClothingAddFaction
+    faction: NCR
 
 - type: entity
   parent: Clothing
@@ -53,10 +54,10 @@
   - type: Construction # #Misfits Fix: Required for item-construction targets; without this the recipe refunds materials and spawns nothing.
     graph: NCRPrisonerBracelet
     node: bracelet
-  - type: ClothingFactionAndRoleAdd
-    faction: NCR
+  - type: ClothingRoleAdd
     role: NCRPrisoner
-
+  - type: ClothingAddFaction
+    faction: NCR
 #Misfits Change /Comment-out/: BoS bandages removed — consolidated into _Misfits BoS structure.
 #MARK: BoS
 #- type: entity
@@ -77,8 +78,7 @@
 #  name: BoS Recruit Bandage
 #  description: A bandage used by the Brotherhood of Steel recruits.
 #  components:
-#  - type: ClothingFactionAndRoleAdd
-#    faction: BrotherhoodOfSteel
+#  - type: ClothingRoleAdd
 #    role: BoSMidSquire
 
 #Misfits Change /Tweak/: Un-commented Serf collar — still used by active Midwest BoS Serf job.
@@ -101,10 +101,10 @@
   name: BoS Serf Collar
   description: A collar used by the Brotherhood of Steel serfs.
   components:
-  - type: ClothingFactionAndRoleAdd
-    faction: BrotherhoodOfSteel
+  - type: ClothingRoleAdd
     role: BoSMidSerf
-
+  - type: ClothingAddFaction
+    faction: BrotherhoodOfSteel
 #MARK: Legion
 - type: entity
   parent: Clothing
@@ -124,10 +124,10 @@
   name: recruit bandage Legion
   description: A bandage used by the Legion recruits.
   components:
-  - type: ClothingFactionAndRoleAdd
-    faction: CaesarLegion
+  - type: ClothingRoleAdd
     role: CaesarLegionLegionnaireRecruit # #Misfits Change: Redirected from defunct CaesarLegionRecruit
-
+  - type: ClothingAddFaction
+    faction: CaesarLegion
 - type: entity
   parent: Clothing
   id: NCClothingCollarLegionBase
@@ -157,10 +157,10 @@
   - type: Construction # #Misfits Fix: Required for item-construction targets; without this the recipe refunds materials and spawns nothing.
     graph: LegionSlaveCollar
     node: collar
-  - type: ClothingFactionAndRoleAdd
-    faction: CaesarLegion
+  - type: ClothingRoleAdd
     role: CaesarLegionSlave
-
+  - type: ClothingAddFaction
+    faction: CaesarLegion
 #MARK: Raiders
 - type: entity
   parent: Clothing

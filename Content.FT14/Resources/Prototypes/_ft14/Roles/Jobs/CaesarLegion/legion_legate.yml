@@ -96,7 +96,7 @@
     outerClothing: N14ClothingOuterLegateArmor
     belt: N14Gladius
     pocket1: LegionLegateloadoutkits
-    id: N14IDLegionaryMedalLegate
+    id: N14IDLegionMedalLegate
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

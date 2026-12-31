@@ -13,6 +13,7 @@ namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators;
 /// </summary>
 public sealed partial class UtilityOperator : HTNOperator
 {
+    [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private NPCUtilitySystem _npcUtilitySystem = default!;
 
     [DataField]
@@ -41,7 +42,7 @@ public sealed partial class UtilityOperator : HTNOperator
             case ReturnTypeResult.Highest:
                 var target = result.GetHighest();
 
-                if (!target.IsValid())
+                if (!target.IsValid() || !_entManager.TryGetComponent<TransformComponent>(target, out var xform))
                 {
                     return (false, new Dictionary<string, object>());
                 }
@@ -49,7 +50,7 @@ public sealed partial class UtilityOperator : HTNOperator
                 effects = new Dictionary<string, object>()
                 {
                     {Key, target},
-                    {KeyCoordinates, new EntityCoordinates(target, Vector2.Zero)},
+                    {KeyCoordinates, xform.Coordinates},
                 };
 
                 return (true, effects);

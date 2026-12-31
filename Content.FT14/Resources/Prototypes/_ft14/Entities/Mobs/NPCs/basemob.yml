@@ -95,7 +95,7 @@
     attackMemoryLength: 30
   - type: NpcFactionMember
     factions:
-    - WastelandAnimal
+    - HostileAnimalGeneric
   - type: ProximityNPC # Misfits Add — sleep distant NPCs to reduce tick load
   - type: HTN
     rootTask:
@@ -169,7 +169,7 @@
     attackMemoryLength: 30
   - type: NpcFactionMember
     factions:
-    - WastelandAnimal
+    - HostileAnimalGeneric
   - type: ProximityNPC # Misfits Add — sleep distant NPCs to reduce tick load
   - type: HTN
     rootTask:

@@ -1,0 +1,82 @@
+### BASE IDS!!!!!!!
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDLegion
+  components:
+  - type: ClothingAddFaction
+    faction: CaesarLegion
+  - type: IdCard # #Misfits Add - display "medallion" instead of default "ID card"
+    nameLocId: n14-id-medallion-name
+    fullNameLocId: n14-id-medallion-full-name
+  #Misfits Add - IdCardLegion enables this medallion to appear on the Centurion's tactical map terminal
+  - type: Tag
+    tags:
+    - IdCardLegion
+
+## base medals. goes from silver 1-3 to gold. Mostly used for fighter roles
+
+- type: entity
+  parent: N14IDLegion
+  id: N14IDLegionSilverOne
+  description: "This freshly minted medallion marks you as property of the Legion, a new soldier who shall enforce Caesar's will at the cost of his own life."
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: medal-silver
+  - type: PresetIdCard
+    job: CaesarLegionLegionnaireRecruit # #Misfits Change: Redirected from defunct CaesarLegionRecruit
+
+- type: entity
+  parent: N14IDLegion
+  id: N14IDLegionSilverTwo
+  abstract: true
+  name: legion veteran legionnaire medallion
+  description: "This battered medallion marks you as property of the Legion, a soldier that has proven their value to Caesar's army, worthy of respect among their peers."
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: medal-silver-2
+  - type: PresetIdCard
+    job: CaesarLegionLegionnaireVeteran
+
+- type: entity
+  parent: N14IDLegion
+  id: N14IDLegionSilverThree
+  name: legion decanus medallion
+  abstract: true
+  description: "This medallion marks you as property of the Legion, a valued soldier of Caesar who has earned the right of command, one who will have stories told of their exploits should they survive Caesar's many enemies."
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: medal-silver-3
+  - type: PresetIdCard
+    job: CaesarLegionDean
+
+- type: entity
+  parent: N14IDLegion
+  id: N14IDLegionGold
+  abstract: true
+  name: legion centurion medallion
+  description: "This magnificent medallion marks you as property of the Legion, slave only to the great Caesar eternal now, serving as a commander of warriors, a diplomat to external powers, and a scholar of military tactics without equal."
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: medal-gold
+  - type: PresetIdCard
+    job: CaesarLegionCenturion
+
+## base sign. Mostly non-combaty/assist roles. Priesest are a notable exception
+
+- type: entity
+  parent: N14IDLegion
+  id: N14IDLegionSign
+  abstract: true
+  name: distinctive sign
+  description: "This amulet marks you as one who has proven a useful asset of the Legion, more than a mere slave."
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification_corvax.rsi
+    state: sign
+  - type: PresetIdCard
+    job: CaesarLegionAuxilia

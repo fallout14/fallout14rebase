@@ -37,9 +37,12 @@
   - type: Inventory
     speciesId: possum
     templateId: pickles
-  - type: Hands # on its own this only allows dragging - SimpleHands is what makes real slots
-  - type: SimpleHands # #Misfits Add - AddHand on MapInit, gives Pickles actual holdable hand slots
-    handCount: 2
+  - type: Hands
+    startingHands:
+      hand_1:
+        location: Left
+      hand_2:
+        location: Right
   - type: ComplexInteraction # #Misfits Add - allows click-opening doors and other complex hand interactions
   - type: Puller
     needsHands: false

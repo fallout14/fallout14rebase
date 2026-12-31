@@ -1,0 +1,82 @@
+
+#MARK: Keys
+- type: entity
+  parent: N14IDCard
+  id: N14IDKeyIron
+  name: iron key
+  description: A scratched up iron key. I wonder where it goes?
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: iron
+  - type: Access
+    tags:
+    - IronKey
+  - type: IdCard # Misfits Add - display as "key" not "ID card"
+    nameLocId: n14-id-key-name
+    fullNameLocId: n14-id-key-full-name
+
+- type: entity
+  parent: N14IDCard
+  id: N14IDKeyBrass
+  name: brass key
+  description: A worn out brass key. I wonder where it goes?
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: brass
+  - type: Access
+    tags:
+    - LegionBrassKey
+  - type: IdCard # Misfits Add - display as "key" not "ID card"
+    nameLocId: n14-id-key-name
+    fullNameLocId: n14-id-key-full-name
+
+- type: entity
+  parent: N14IDCard
+  id: N14IDKeyBronze
+  name: bronze key
+  description: A polished bronze key. I wonder where it goes?
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: bronze
+  - type: Access
+    tags:
+    - BronzeKey
+  - type: IdCard # Misfits Add - display as "key" not "ID card"
+    nameLocId: n14-id-key-name
+    fullNameLocId: n14-id-key-full-name
+
+- type: entity
+  parent: N14IDCard
+  id: N14IDKeySilver
+  name: silver key
+  description: A tarnished silver key. I wonder where it goes?
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: silver
+  - type: Access
+    tags:
+    - SilverKey
+  - type: IdCard # Misfits Add - display as "key" not "ID card"
+    nameLocId: n14-id-key-name
+    fullNameLocId: n14-id-key-full-name
+
+- type: entity
+  parent: N14IDCard
+  id: N14IDKeyGold
+  name: gold key
+  suffix: AllKeyAccess
+  description: A dull gold key. I wonder where it goes?
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: gold
+  - type: Access
+    groups:
+    - GoldenKey
+  - type: IdCard # Misfits Add - display as "key" not "ID card"
+    nameLocId: n14-id-key-name
+    fullNameLocId: n14-id-key-full-name

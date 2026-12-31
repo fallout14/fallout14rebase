@@ -343,7 +343,7 @@
   name: Legion Prime Legionary
   components:
   - type: SpawnPoint
-    job_id: CaesarLegionLegionnaireWarrior
+    job_id: CaesarLegionLegionnairePrime
   - type: Sprite
     layers:
       - state: green

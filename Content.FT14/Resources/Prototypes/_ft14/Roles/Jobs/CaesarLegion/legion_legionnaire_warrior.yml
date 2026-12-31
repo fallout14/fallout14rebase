@@ -1,13 +1,13 @@
 - type: job
-  id: CaesarLegionLegionnaireWarrior
+  id: CaesarLegionLegionnairePrime
   tier: LegionMilites # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 50
-  name: job-name-caesar-legion-legionnaire-warrior
-  description: job-description-caesar-legion-legionnaire-warrior
-  playTimeTracker: CaesarLegionLegionnaireWarrior
+  name: job-name-caesar-legion-legionnaire-prime
+  description: job-description-caesar-legion-legionnaire-prime
+  playTimeTracker: CaesarLegionLegionnairePrime
   requirements:
   - !type:DepartmentTimeRequirement
     department: CaesarLegion
@@ -25,7 +25,7 @@
   supervisors: job-name-caesar-legion-other
   canBeAntag: false
   accessGroups:
-  - CaesarLegionLegionnaireWarrior
+  - CaesarLegionLegionnairePrime
   special:
   - !type:AddComponentSpecial
     components:
@@ -56,7 +56,7 @@
     outerClothing: MisfitsLegionWarriorArmor # #Misfits Tweak: T3 armor (0.80/0.75) — Warrior Legionnaire tier
     gloves: N14ClothingHandsGlovesTribal
     pocket1: LegionWarriorloadoutkits
-    id: N14IDLegionaryMedalSilver
+    id: N14IDLegionMedalPrime
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:
@@ -64,4 +64,4 @@
     - N14HealingPowder
 
 - type: playTimeTracker
-  id: CaesarLegionLegionnaireWarrior
+  id: CaesarLegionLegionnairePrime

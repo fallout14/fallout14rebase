@@ -197,7 +197,7 @@ public sealed partial class FollowerSystem : EntitySystem
                     continue;
                 if ((targetPos - commanderPos).Length() > NeutralDetectionRange)
                     continue;
-                if (!IsEntityHostile((target, targetFaction), (commander, commanderFaction)))
+                if (!_npcFaction.IsEntityHostile((target, targetFaction), (commander, commanderFaction)))
                     continue;
 
                 IssueNeutralEscortTarget(commander, target);
@@ -317,8 +317,8 @@ public sealed partial class FollowerSystem : EntitySystem
         if (GetFollowerCountForCommander(user) >= GetNeutralFollowerCapacity(user))
             return false;
 
-        if (IsEntityHostile((target, targetFaction), (user, userFaction)) ||
-            IsEntityHostile((user, userFaction), (target, targetFaction)))
+        if (_npcFaction.IsEntityHostile((target, targetFaction), (user, userFaction)) ||
+            _npcFaction.IsEntityHostile((user, userFaction), (target, targetFaction)))
             return false;
 
         return _compoundFamilies.ContainsKey(htn.RootTask.Task);
@@ -351,7 +351,7 @@ public sealed partial class FollowerSystem : EntitySystem
 
     private void Recruit(EntityUid follower, EntityUid commander, HTNComponent htn)
     {
-        _npcFaction.IgnoreEntity(follower, commander);
+        _npcFaction.AllyEntity(follower, commander);
 
         var recruited = EnsureComp<RecruitedFollowerComponent>(follower);
         recruited.Commander = commander;
@@ -363,7 +363,6 @@ public sealed partial class FollowerSystem : EntitySystem
         htn.Blackboard.SetValue(NPCBlackboard.NavSmash, false);
 
         ApplyFollowerOrder(follower, commander, htn, recruited, FollowerOrderType.Follow);
-        SetCoFollowerIgnores(follower, commander, true);
         UpdateCommanderFollowerCount(commander);
     }
 
@@ -380,10 +379,8 @@ public sealed partial class FollowerSystem : EntitySystem
         if (recruited.OriginalNavSmash is { } smash) // #Cythisiax Added - hostile mobs get their smashing back
             htn.Blackboard.SetValue(NPCBlackboard.NavSmash, smash);
 
-        SetCoFollowerIgnores(target, user, false);
-        _npcFaction.UnignoreEntity(target, user);
+        _npcFaction.DeAllyEntity(target, user);
         RemComp<RecruitedFollowerComponent>(target);
-        _htn.Replan(htn);
         _npc.WakeNPC(target, htn);
         _popup.PopupEntity(Loc.GetString("npc-order-stopped-following-neutral"), target, user, PopupType.Small);
     }
@@ -495,12 +492,12 @@ public sealed partial class FollowerSystem : EntitySystem
         htn.Blackboard.Remove<PathResultEvent>("TargetPathfind");
         htn.Blackboard.Remove<PathResultEvent>(NPCBlackboard.PathfindKey);
 
-        if (TryComp<FactionExceptionComponent>(htn.Owner, out var factionException) && factionException.Hostiles.Count > 0)
+        if (!TryComp<NpcFactionMemberComponent>(htn.Owner, out var faction))
+            return;
+        var hostiles = faction.ExceptionalHostiles;
+        foreach (var hostile in new List<EntityUid>(hostiles))
         {
-            foreach (var hostile in new List<EntityUid>(factionException.Hostiles))
-            {
-                _npcFaction.DeAggroEntity((htn.Owner, factionException), hostile);
-            }
+            _npcFaction.DeAggroEntity((htn.Owner, faction), hostile);
         }
     }
 
@@ -715,49 +712,6 @@ public sealed partial class FollowerSystem : EntitySystem
             _npcRetaliation.TryRetaliate((follower, retaliation), target);
         else
             _htn.Replan(htn);
-    }
-
-    private void SetCoFollowerIgnores(EntityUid follower, EntityUid commander, bool ignore)
-    {
-        var query = EntityQueryEnumerator<RecruitedFollowerComponent>();
-        while (query.MoveNext(out var other, out var recruited))
-        {
-            if (other == follower || recruited.Commander != commander)
-                continue;
-
-            if (ignore)
-            {
-                _npcFaction.IgnoreEntity(follower, other);
-                _npcFaction.IgnoreEntity(other, follower);
-            }
-            else
-            {
-                _npcFaction.UnignoreEntity(follower, other);
-                _npcFaction.UnignoreEntity(other, follower);
-            }
-        }
-    }
-
-    /// <summary>
-    /// The fork's NpcFactionSystem.IsEntityHostile: hostile by faction, or by an explicit aggro exception.
-    /// </summary>
-    private bool IsEntityHostile(Entity<NpcFactionMemberComponent?> ent, Entity<NpcFactionMemberComponent?> other)
-    {
-        if (!Resolve(ent, ref ent.Comp, false) || !Resolve(other, ref other.Comp, false))
-            return false;
-
-        var otherFactions = other.Comp.Factions; // RA0002: read into a local, then call
-        foreach (var faction in ent.Comp.HostileFactions)
-        {
-            if (otherFactions.Contains(faction))
-                return true;
-        }
-
-        if (!TryComp<FactionExceptionComponent>(ent, out var exception))
-            return false;
-
-        var hostiles = exception.Hostiles; // RA0002: read into a local, then call
-        return hostiles.Contains(other);
     }
 
     #endregion

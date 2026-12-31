@@ -2,7 +2,7 @@ using Content.Shared.NPC.Systems;
 using Robust.Shared.GameStates;
 
 namespace Content.Shared.NPC.Components;
-
+/// F14: UNUSED!!!!! Functionality moved to FactionMemberComponent. Kept for compatability with wizden
 /// <summary>
 /// Prevents an NPC from attacking ignored entities from enemy factions.
 /// Can be added to if pettable, see PettableFriendComponent.

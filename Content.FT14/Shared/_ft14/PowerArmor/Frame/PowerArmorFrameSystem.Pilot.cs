@@ -137,7 +137,7 @@ public sealed partial class PowerArmorFrameSystem
 
         // NPCs see the frame, not the pilot inside it, so it takes the pilot's side while occupied.
         if (_net.IsServer && !TerminatingOrDeleted(frame))
-            _npcFaction.CopyFactions(newPilot, frame);
+            _npcFaction.CopyFactionsFull(newPilot, frame);
 
         if (newPilot is not { } pilot)
             return;

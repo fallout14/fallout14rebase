@@ -8,7 +8,7 @@
   id: CaesarLegion
   jobTiers:
     CaesarLegionLegionnaireRecruit: 1
-    CaesarLegionLegionnaireWarrior: 2
+    CaesarLegionLegionnairePrime: 2
     CaesarLegionLegionnaireVeteran: 3
     CaesarLegionVexillarius: 3
     CaesarLegionForgemaster: 3
@@ -31,7 +31,7 @@
   sections:
   # everything every Legion role spawns with
   - name: Legion issue
-    jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnaireWarrior, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionPraetorian, CaesarLegionLegate, CaesarLegionExplorer, CaesarLegionHoundmaster, CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionAuxilia, CaesarLegionTempleGuard, CaesarLegionAcolyteOfMars, CaesarLegionPriestessOfMars]
+    jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnairePrime, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionPraetorian, CaesarLegionLegate, CaesarLegionExplorer, CaesarLegionHoundmaster, CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionAuxilia, CaesarLegionTempleGuard, CaesarLegionAcolyteOfMars, CaesarLegionPriestessOfMars]
     entries:
     - { id: N14ClothingUniformJumpsuitLegionnaire, slot: Uniform, tier: 1 }
     # #Cythisiax Fixed - the legionnaire tunic variant, it was only a loadout pick that never replaced the role's uniform
@@ -51,7 +51,7 @@
     - { id: Bola, slot: Misc, tier: 1 }
   # the legionary ladder, each rank gets the ranks under it
   - name: Legionaries
-    jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnaireWarrior, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate]
+    jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnairePrime, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate]
     entries:
     - { id: N14WeaponSMG9mm, slot: Primary, tier: 1 }
     - { id: N14PilumSpear, slot: Primary, tier: 1 }

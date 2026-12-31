@@ -1,0 +1,46 @@
+# elwite Desert Rangers
+
+- type: entity
+  parent: N14IDNCRDogtag
+  id: N14IDBadgeNCRDesertRangerRecruit
+  name: ranger recruit badge
+  description: A shiny badge that marks you as someone who still has something to prove. Try to live up to the legacy of the rangers, or sink in the sand.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: ranger_recruit
+  - type: PresetIdCard
+    job: NCRPatrolRanger
+  # #Misfits Fix - Tag every ranger badge so the Rangers TacMap Overwatch tab only
+  # tracks Ranger personnel, not the whole NCR. This is the base of ALL ranger badges
+  # (Desert Ranger, Elite, Chief, Republic Ranger). NOTE: a child Tag component
+  # REPLACES the parent's (composition is not additive for this field), so we must
+  # re-list IdCardNCR here to keep rangers on the standard NCR map/Pip-Boy feed.
+  - type: Tag
+    tags:
+    - IdCardNCR
+    - IdCardNCRRanger
+
+- type: entity
+  parent: N14IDBadgeNCRDesertRangerRecruit
+  id: N14IDBadgeNCRDesertRanger
+  name: ranger badge
+  description: A dull badge that marks you as someone who has worn in their boots. You're more than just a showboat, and trusted to get the job done.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: ranger
+  - type: PresetIdCard
+    job: NCRRangerStandard # #Misfits Change - was NCRRanger, then NCRFieldRanger; Field Ranger retired, so the badge is now issued to Rangers
+
+- type: entity
+  parent: N14IDBadgeNCRDesertRangerRecruit
+  id: N14IDBadgeNCRDesertRangerElite
+  name: ranger elite badge
+  description: A scratched and weathered badge that marks you as the real deal. You have to serve twenty years to get one of these, and not by riding a desk.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: ranger_elite
+  - type: PresetIdCard
+    job: NCRVeteranRanger #Misfits Change - was NCRRangerVeteran

@@ -89,7 +89,7 @@
     Parched: 50
     Dead: 0
 - type: satiation
-  id: F14MisfitsMobDogBaseHunger
+  id: F14MobDogBaseHunger
   parent: NormalSatiationHunger
   baseChangeRate: -0.0
   thresholds:
@@ -99,7 +99,7 @@
     Starving: 50
     Dead: 0
 - type: satiation
-  id: F14MisfitsMobDogBaseThirst
+  id: F14MobDogBaseThirst
   parent: NormalSatiationThirst
   baseChangeRate: -0.0
   thresholds:

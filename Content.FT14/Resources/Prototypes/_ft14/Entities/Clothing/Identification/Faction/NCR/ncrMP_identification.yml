@@ -1,0 +1,48 @@
+# Military Police(MP)
+- type: entity
+  parent: N14IDNCRDogtagNCO
+  id: N14IDNCRDogtagMPRecruit
+  name: Military Police dogtags
+  description: These shiny dogtags feel heavy. Its up to you to hold the soldiers accountable, and manage the prisoners in humane conditions. Stay alert, without you there is only barbarity.
+  suffix: MP
+  components:
+  - type: PresetIdCard
+    job: NCRMilitaryPoliceRecruit
+
+- type: entity
+  parent: N14IDNCRDogtagMPRecruit
+  id: N14IDNCRDogtagMPSergeant
+  name: Military Police Officer's dogtags
+  description: These scratched up dogtags have memory tied into them. Its your job to lead the recruits now, and show them how to protect the army's integrity from abuse and corruption.
+  components:
+  - type: PresetIdCard
+    job: NCRMilitaryPoliceSergeant
+
+- type: entity
+  parent: N14IDNCRDogtagMPRecruit
+  id: N14IDNCRDogtagMPCaptain
+  name: Military Police Commander's dogtags
+  description: The military police require you to lead them. Keep the base from falling into anarchy, ensure the enlisted respect their superiors, and arrest anyone who threatens the status quo.
+  components:
+  - type: PresetIdCard
+    job: NCRMilitaryPoliceCaptain
+
+# MP high command
+- type: entity
+  parent: N14IDNCRDogtagMPRecruit
+  id: N14IDNCRDogtagProvost
+  name: Provost Badge
+  description: It is up to you to keep the Republic alive, and sometimes that means amputating bad flesh that poisons the body, no matters its rotten excuses.
+  components:
+  - type: PresetIdCard
+    job: NCRProvost
+
+- type: entity
+  parent: N14IDNCRDogtagNCO
+  id: N14IDNCRDogtagNCRRO
+  name: Requisition officer's dogtags
+  description: Everything has its place, every bullet is to be accounted for, and every man is to stay well supplied. Manage your hoarded equipment and hand it out to those who truly need it.
+  suffix: REQ
+  components:
+  - type: PresetIdCard
+    job: NCRRO

@@ -1,0 +1,82 @@
+# Wastelanders
+- type: entity
+  parent: N14IDPassportPhoto
+  id: N14IDPassportWasteFarmer
+  name: town farmer ID
+  description: These papers mark you as a citizen of some merit, who can be trusted to grow food to keep everyone fed and not waste the seeds. Keep the crops alive and the innkeeper's storage full, and people will appreciate your efforts.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: passport
+  - type: PresetIdCard
+    job: WastelandFarmer
+
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDDoctor
+  name: doctors ID
+  description: Out in the wasteland, this is the best guarantee you have someone actually knows what they're doing when they're poking around your injuries.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: doctor
+  - type: Access
+    tags:
+    - FotA
+    - FotADoctor
+
+
+# #Misfits Add - Wastelander dogtags that function as an ID card for PipBoy use.
+# These dogtags can be worn on the neck OR inserted into a Pip-Boy's ID slot
+# to activate PipBoy Hub programs (Contacts, Groups, Directory, Settings).
+# When inserted into a Pip-Boy, the NanoChatCard component provides a unique
+# network number for messaging and the IdCard component stores name/job info.
+- type: entity
+  parent: ClothingNeckBase
+  id: N14ClothingNeckDogtags
+  name: wastelander dogtags
+  description: A set of rough iron dog tags with a name engraved into them, these have become an informal tradition among wastelanders to identify each other quickly, or to give the names of casualties at settlements.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/Neck/Misc/dogtags.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/Neck/Misc/dogtags.rsi
+    slots:
+    - idcard # #Misfits Add - allows dogtags to equip in the ID slot
+  - type: Access
+  - type: PipBoyNetwork
+  - type: IdCard
+    nameLocId: n14-id-dogtag-name # #Misfits Add - display "dogtags" instead of default "ID card"
+    fullNameLocId: n14-id-dogtag-full-name
+  - type: StationRecordKeyStorage
+  - type: PresetIdCard
+    job: Wastelander
+  - type: Tag
+    tags:
+    - IdCardWastelander
+    - DoorBumpOpener
+
+- type: entity
+  parent: ClothingNeckBase
+  id: N14ClothingNeckDogtagsTrader
+  name: Wasteland Trader's Dogtags
+  description: A set of rough iron dog tags with a name engraved into them, these have become an informal tradition among wastelanders to identify each other quickly, or to give the names of casualties at settlements. These ones appear to belong to a Caravan Network merchant, someone of actual importance and utility.
+  components:
+  - type: Sprite
+    sprite: _ft14/Clothing/Neck/Misc/dogtags.rsi
+  - type: Clothing
+    sprite: _ft14/Clothing/Neck/Misc/dogtags.rsi
+    slots:
+    - idcard # #Misfits Add - allows dogtags to equip in the ID slot
+  - type: Access
+  - type: PipBoyNetwork
+  - type: IdCard
+    nameLocId: n14-id-dogtag-name # #Misfits Add - display "dogtags" instead of default "ID card"
+    fullNameLocId: n14-id-dogtag-full-name
+  - type: StationRecordKeyStorage
+  - type: PresetIdCard
+    job: WasterTrader
+  - type: Tag
+    tags:
+    - IdCardWastelander
+    - DoorBumpOpener

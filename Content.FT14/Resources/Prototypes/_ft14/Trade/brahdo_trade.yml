@@ -13,7 +13,7 @@
     price: 700
   - proto: N14MobBrahmin
     price: 250
-  - proto: N14MobPetDog
+  - proto: N14MobPetDogBasic
     price: 250
   - proto: ClothingBrahdoSaddle_BasicStorage
     price: 100
@@ -55,4 +55,3 @@
     price: 200
   - proto: N14MobPetDogLegion
     price: 75
-

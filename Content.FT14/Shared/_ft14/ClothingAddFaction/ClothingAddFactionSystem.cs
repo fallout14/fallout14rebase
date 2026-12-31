@@ -1,11 +1,16 @@
 // #Cythisiax Added - ported from fork Content.Shared/Nyanotrasen/NPC/Systems/FactionSystem.Items.cs
 // Ported as a standalone system instead of a partial of NpcFactionSystem, so Wizden's NpcFactionSystem.Initialize is not touched.
+
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared._ft14.NPC.Components.Faction;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory.Events;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.NPC.Systems;
+using Content.Shared.PDA;
+using Robust.Shared.Containers;
+using Robust.Shared.Timing;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._ft14.NPC.Systems;
@@ -16,6 +21,8 @@ namespace Content.Shared._ft14.NPC.Systems;
 public sealed partial class ClothingAddFactionSystem : EntitySystem
 {
     [Dependency] private NpcFactionSystem _npcFaction = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
+    [Dependency] private IGameTiming _timing = default!;
 
     public override void Initialize()
     {
@@ -23,6 +30,8 @@ public sealed partial class ClothingAddFactionSystem : EntitySystem
 
         SubscribeLocalEvent<ClothingAddFactionComponent, GotEquippedEvent>(OnClothingEquipped);
         SubscribeLocalEvent<ClothingAddFactionComponent, GotUnequippedEvent>(OnClothingUnequipped);
+        SubscribeLocalEvent<ClothingAddFactionComponent, EntGotInsertedIntoContainerMessage>(OnInsert);
+        SubscribeLocalEvent<ClothingAddFactionComponent, EntGotRemovedFromContainerMessage>(OnEject);
     }
 
     private void OnClothingEquipped(EntityUid uid, ClothingAddFactionComponent component, GotEquippedEvent args)
@@ -41,6 +50,7 @@ public sealed partial class ClothingAddFactionSystem : EntitySystem
 
         component.IsActive = true;
         _npcFaction.AddFaction(args.EquipTarget, component.Faction);
+        Dirty(uid, component);
     }
 
     private void OnClothingUnequipped(EntityUid uid, ClothingAddFactionComponent component, GotUnequippedEvent args)
@@ -50,25 +60,57 @@ public sealed partial class ClothingAddFactionSystem : EntitySystem
 
         component.IsActive = false;
 
-        // #Cythisiax Fixed - the job's faction is applied after the ID is put on, so taking the ID off removed it
-        // and left the player with no faction (issue 151)
-        if (IsOwnFaction(args.EquipTarget, component.Faction))
+        _npcFaction.RemoveFaction(args.EquipTarget, component.Faction);
+        Dirty(uid, component);
+    }
+
+    /// <summary>
+    /// check if an ID was put into a PDA.
+    /// If inserted into PDA gives the PDA its faction/comp.
+    /// If the PDA is already worn, the wearer gets it right away,
+    /// No equip event
+    /// </summary>
+    private void OnInsert(Entity<ClothingAddFactionComponent> ent, ref EntGotInsertedIntoContainerMessage args)
+    {
+        var pda = args.Container.Owner;
+        if (_timing.ApplyingState || args.Container.ID != PdaComponent.PdaIdSlotId || !HasComp<PdaComponent>(pda))
             return;
 
-        _npcFaction.RemoveFaction(args.EquipTarget, component.Faction);
+        var pdaFaction = EnsureComp<ClothingAddFactionComponent>(pda);
+        pdaFaction.Faction = ent.Comp.Faction;
+        Dirty(pda, pdaFaction);
+
+        pdaFaction.IsActive = TryGetIdSlotWearer(pda, out var wearer);
+        if(wearer.HasValue)
+            _npcFaction.AddFaction(wearer.Value, ent.Comp.Faction);
+    }
+    /// <summary>
+    /// for when comp is attached to id, check if id was inside a PDA.
+    /// If was inside pda, overwrite pda's own faction comp and remove wearer from faction
+    /// </summary>
+    private void OnEject(Entity<ClothingAddFactionComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    {
+        var pda = args.Container.Owner;
+        if (_timing.ApplyingState || args.Container.ID != PdaComponent.PdaIdSlotId || !TryComp<ClothingAddFactionComponent>(pda, out var pdaFaction))
+            return;
+
+        if(pdaFaction.IsActive && TryGetIdSlotWearer(pda, out var wearer))
+            _npcFaction.RemoveFaction(wearer.Value, pdaFaction.Faction);
+
+        pdaFaction.IsActive = false;
+        pdaFaction.Faction = string.Empty;
+        Dirty(pda, pdaFaction);
     }
 
-    // #Cythisiax Added - whether the wearer has this faction without any clothing, from their job or species (issue 151)
-    private bool IsOwnFaction(EntityUid wearer, ProtoId<NpcFactionPrototype> faction)
+    private bool TryGetIdSlotWearer(EntityUid pda,[NotNullWhen(true)] out EntityUid? wearer)
     {
-        if (TryComp<F14OwnFactionsComponent>(wearer, out var own) && own.Factions.Contains(faction))
-            return true;
-
-        if (MetaData(wearer).EntityPrototype is not { } prototype
-            || !prototype.TryComp<NpcFactionMemberComponent>(out var species, Factory))
+        wearer = null;
+        if (!_container.TryGetContainingContainer((pda, null, null), out var container) || container.ID != "id")
             return false;
 
-        var factions = species.Factions; // RA0002: read into a local, then call
-        return factions.Contains(faction);
+        wearer = container.Owner;
+        return true;
     }
+
+
 }

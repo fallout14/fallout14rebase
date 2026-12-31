@@ -55,7 +55,7 @@
     outerClothing: N14ClothingLegionReconArmor
     belt: N14Gladius
     pocket1: LegionHoundmasterloadoutkits
-    id: N14IDLegionaryMedalHoundmaster
+    id: N14IDLegionMedalHoundmaster
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

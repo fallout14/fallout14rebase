@@ -1,0 +1,80 @@
+
+#MARK: Enclave
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDEnclaveTrooper
+  name: enlisted holotags
+  description: These holotags are proof you are a loyal piece of government property.
+  suffix: Trooper
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: enclave_trooper
+  - type: IdCard # #Misfits Add - display "holotags" instead of default "ID card"
+    nameLocId: n14-id-holotag-name
+    fullNameLocId: n14-id-holotag-full-name
+  - type: ClothingAddFaction
+    faction: Enclave
+  - type: Access
+    groups:
+    - EnclaveEnlisted
+  # - type: PresetIdCard
+  #   job: EnclaveTrooper
+  # #Misfits Change - enables Enclave shared map (tactical helmet HUDs, Pip-Boy)
+  - type: Tag
+    tags:
+    - IdCardEnclave
+
+
+- type: entity
+  parent: N14IDEnclaveTrooper
+  id: N14IDEnclaveOfficer
+  name: officer holotags
+  description: Lead your fellow patriots to victory, and make sure everyone else remembers why America is the best country in the world.
+  suffix: Officer
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: enclave_officer
+  # #Cythisiax Fixed - spare officer holotags opened nothing, not even the ASRS terminal
+  - type: Access
+    groups:
+    - EnclaveJuniorOfficer
+  # - type: PresetIdCard
+  #   job: EnclaveOfficer
+
+- type: entity
+  parent: [N14IDEnclaveOfficer, F14BaseFactionPetId]
+  id: N14IDEnclaveOfficerDog
+  name: officer holotags
+  description: Lead your fellow patriots to victory, and make sure everyone else remembers why you are America's best K9.
+
+- type: entity
+  parent: N14IDEnclaveTrooper
+  id: N14IDEnclaveScientist
+  name: scientist holotags
+  description: These holotags mark you as a valuable asset to the government, and a very valuable hostage to everyone else.
+  suffix: Scientist
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: enclave_noncombat
+  - type: Access
+    groups:
+    - EnclaveScientist # junior sci has same access
+  # - type: PresetIdCard
+  #   job: EnclaveScientist
+
+- type: entity
+  parent: N14IDEnclaveTrooper
+  id: N14IDEnclaveHeadScientist
+  name: scientist holotags
+  description: These holotags mark you as one of America's last brightest minds. May victory or death find you before your enemies do.
+  suffix: Enclave, Head, Scientist
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: enclave_noncombat
+  - type: Access
+    groups:
+    - EnclaveHeadScientist

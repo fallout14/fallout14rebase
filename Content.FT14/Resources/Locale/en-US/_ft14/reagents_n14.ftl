@@ -211,6 +211,9 @@ reagent-desc-nightstalker-venom = The venom of a nightstalker. While not nearly 
 reagent-name-cazador-venom = cazador venom
 reagent-desc-cazador-venom = The venom of a cazador. Quick death is near guaranteed.
 
+reagent-name-rad-waste = radioactive waste
+reagent-desc-rad-waste = a slurry of radiation, biological material and god knows what.
+
 # Chems
 reagent-name-healing-powder = healing powder
 reagent-desc-healing-powder = A powder made from crushed plants.

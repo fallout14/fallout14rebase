@@ -1,0 +1,76 @@
+
+# TRIBALS
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDTribe
+  name: tribe pendant
+  description: This talisman marks a member of the local village.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: sawbone
+  # #Misfits Add - enables Tree TacMap tracking without dropping the inherited door tag.
+  - type: Tag
+    tags:
+    - IdCardTribe
+    - DoorBumpOpener
+  - type: ClothingAddFaction
+    faction: Tribal
+  - type: PresetIdCard
+    job: Tribal
+
+- type: entity
+  parent: N14IDTribe
+  id: N14IDTribeSawbonePendant
+  name: village healer pendant
+  description: This talisman marks a member of the local village, a valued spiritual leader in the tribal community. A name has been etched into the ancient bonesaw.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: sawbone
+  - type: PresetIdCard
+    job: TribalShaman # #Misfits Fix - updated job ID after TribalHealer was renamed to TribalShaman
+
+
+- type: entity
+  parent: N14IDTribe
+  id: N14IDTribeBulletsPendant
+  name: village tribal pendant
+  description: This talisman marks a member of the local village, someone that belongs in this community. The hollow bullet has a name engraved on it.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: raider
+
+- type: entity
+  parent: N14IDTribe
+  id: N14IDTribeEnforcerPendant
+  name: village farmer pendant
+  description: This talisman marks a member of the local village, one that helps keep the tribe fed. The empty shotgun shell has a name scratched into it.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: enforcer
+
+
+- type: entity
+  parent: N14IDTribe
+  id: N14IDTribeBossPendant
+  name: village elder pendant
+  description: This talisman marks an elder of the local village, one that guides the tribe in all matters. Each of the rifle rounds is engraved with a previous elder's name.
+  components:
+  - type: Sprite
+    sprite: _ft14/Objects/Misc/identification.rsi
+    state: boss
+  - type: PresetIdCard
+    job: TribalElder
+
+
+- type: entity
+  parent: N14IDTribeBossPendant
+  id: N14IDTribeSuperElderPendant
+  name: Willowers Elder
+  description: This talisman marks an elder of the local village, one that guides the tribe in all matters. Each of the rifle rounds is engraved with a previous elder's name.
+  components:
+  - type: PresetIdCard
+    job: SuperElder

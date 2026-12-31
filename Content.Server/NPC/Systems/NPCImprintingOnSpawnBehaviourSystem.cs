@@ -13,6 +13,7 @@ public sealed partial class NPCImprintingOnSpawnBehaviourSystem : SharedNPCImpri
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private NPCSystem _npc = default!;
+    [Dependency] private NpcFactionSystem _npcFaction = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
 
@@ -45,7 +46,6 @@ public sealed partial class NPCImprintingOnSpawnBehaviourSystem : SharedNPCImpri
     public void AddImprintingTarget(EntityUid entity, EntityUid friend, NPCImprintingOnSpawnBehaviourComponent component)
     {
         component.Friends.Add(friend);
-        var exception = EnsureComp<FactionExceptionComponent>(entity);
-        exception.Ignored.Add(friend);
+        _npcFaction.IgnoreEntity(entity, friend);
     }
 }

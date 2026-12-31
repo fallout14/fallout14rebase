@@ -80,7 +80,7 @@ namespace Content.Server.NPC.Systems
             EntityUid? best = null;
             var bestDistance = NoOriginBlameRange * NoOriginBlameRange;
 
-            foreach (var hostile in _npcFaction.GetNearbyHostiles((uid, faction, null), NoOriginBlameRange))
+            foreach (var hostile in _npcFaction.GetNearbyHostiles((uid, faction), NoOriginBlameRange))
             {
                 if (!_powerArmor.TryGetTargetState(hostile, out var state) || state != MobState.Alive)
                     continue;

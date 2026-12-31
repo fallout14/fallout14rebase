@@ -100,7 +100,7 @@
     belt: N14Gladius
     pocket1: LegionCenturionloadoutkits
     # #Cythisiax Fixed - the old armor kit is gone so Centurions stop getting two sets of armor
-    id: N14IDLegionaryMedalGold
+    id: N14IDLegionMedalCent
   innerClothingSkirt: N14ClothingUniformJumpsuitLegionnaireOther
   storage:
     back:

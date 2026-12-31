@@ -4,6 +4,7 @@ using Content.Shared.Guidebook;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared.Roles;
 
@@ -11,8 +12,15 @@ namespace Content.Shared.Roles;
 /// Describes information for a single job on the station.
 /// </summary>
 [Prototype]
-public sealed partial class JobPrototype : IPrototype
+public sealed partial class JobPrototype : IPrototype, IInheritingPrototype
 {
+    [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<JobPrototype>))]
+    public string[]? Parents { get; private set; }
+
+    [NeverPushInheritance]
+    [AbstractDataField]
+    public bool Abstract { get; private set; }
+
     [ViewVariables]
     [IdDataField]
     public string ID { get; private set; } = default!;

@@ -55,7 +55,7 @@
     gloves: N14ClothingHandsGlovesTribal
     belt: N14Gladius
     pocket1: LegionVeteranloadoutkits
-    id: N14IDLegionaryMedalForgemaster
+    id: N14IDLegionMedalForgemaster
 
 - type: playTimeTracker
   id: CaesarLegionForgemaster
