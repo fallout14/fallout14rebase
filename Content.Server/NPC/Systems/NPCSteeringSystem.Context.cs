@@ -396,6 +396,8 @@ public sealed partial class NPCSteeringSystem
     /// </summary>
     public void PrunePath(EntityUid uid, MapCoordinates mapCoordinates, Vector2 direction, List<PathPoly> nodes)
     {
+        nodes.RemoveAll(node => TerminatingOrDeleted(node.GraphUid));
+
         if (nodes.Count <= 1)
             return;
 

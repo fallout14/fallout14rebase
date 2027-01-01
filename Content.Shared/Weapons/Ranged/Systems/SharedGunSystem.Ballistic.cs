@@ -341,6 +341,7 @@ public abstract partial class SharedGunSystem
         if (!CanInsertBallistic(entity, ammo))
             return false;
 
+        StopCasingDespawn(ammo);
         entity.Comp.Entities.Add(ammo);
         Containers.Insert(ammo, entity.Comp.Container);
         if (!suppressInsertionSound)

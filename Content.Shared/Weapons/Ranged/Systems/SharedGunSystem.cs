@@ -545,6 +545,12 @@ public abstract partial class SharedGunSystem : EntitySystem
         }
     }
 
+    private void StopCasingDespawn(EntityUid uid)
+    {
+        if (_netManager.IsServer && HasComp<CartridgeAmmoComponent>(uid))
+            RemComp<Robust.Shared.Spawners.TimedDespawnComponent>(uid);
+    }
+
     public IShootable EnsureShootable(EntityUid uid)
     {
         if (TryComp<CartridgeAmmoComponent>(uid, out var cartridge))
