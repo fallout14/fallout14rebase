@@ -1,0 +1,142 @@
+# Tytos add - spawner markers for each faction, the resources tied to each territory spawn here on a timer.
+
+- type: entity
+  id: FactionBaseSpawnerNCR
+  name: NCR base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: NCR
+
+
+- type: entity
+  id: FactionBaseSpawnerLegion
+  name: Legion base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: CaesarLegion
+
+- type: entity
+  id: FactionBaseSpawnerBrotherhood
+  name: Brotherhood base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: BrotherhoodOfSteel
+
+- type: entity
+  id: FactionBaseSpawnerEnclave
+  name: Enclave base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: Enclave
+
+- type: entity
+  id: FactionBaseSpawnerTown
+  name: Bazaar base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: Townsfolk
+
+- type: entity
+  id: FactionBaseSpawnerVault
+  name: Vault base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: Vault
+
+- type: entity
+  id: FactionBaseSpawnerWillows
+  name: Willows Tribe base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: Tribal
+
+- type: entity
+  id: FactionBaseSpawnerFollowers
+  name: Followers base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: Followers
+
+- type: entity
+  id: FactionBaseSpawnerGreatKhans
+  name: Khans base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: GreatKhans
+
+- type: entity
+  id: FactionBaseSpawnerEighties
+  name: 80s base resource spawner
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _ft14/Overlay/Markers/cross.rsi
+      state: blue
+  - type: Marker
+  - type: FactionBaseSpawner
+    faction: Eighties

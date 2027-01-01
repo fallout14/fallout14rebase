@@ -371,6 +371,10 @@ public sealed partial class WastelandMapConfigPrototype : IPrototype
     // #Cythisiax Added - named places like the Casino or the Quarry, drawn as small labels on every map
     [DataField]
     public List<WastelandMapLandmark> Landmarks = new();
+
+    // Tytos added - seconds between resource spawns per region
+    [DataField]
+    public float SpawnInterval = 300f;
 }
 
 // #Cythisiax Added - one named place on the map, position is in world tiles
@@ -400,6 +404,10 @@ public sealed partial class WastelandMapRegion
     // #Cythisiax Added - boxes inside the bounds that are not territory, like a sealed room (issue 96)
     [DataField]
     public List<Box2> Exclusions = new();
+
+    // Tytos added - resources sent to the region owner's base on a timer.
+    [DataField]
+    public List<WastelandMapRegionSpawn> Spawns = new();
 
     // #Cythisiax Added - whether a position counts as standing on this area's territory (issue 96)
     public bool ContainsTerritory(System.Numerics.Vector2 pos)
@@ -476,4 +484,15 @@ public sealed class MapPinManageState(GlobalMapPinEntry[] pins) : BoundUserInter
 public sealed class MapPinRemoveMessage(NetEntity pin) : BoundUserInterfaceMessage
 {
     public readonly NetEntity Pin = pin;
+}
+
+// Tytos added - one set of resources spawned per region at the owner's spawn marker.
+[DataDefinition]
+public sealed partial class WastelandMapRegionSpawn
+{
+    [DataField(required: true)]
+    public EntProtoId Proto = default!;
+
+    [DataField]
+    public int Amount = 1;
 }

@@ -138,6 +138,7 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
         SubscribeLocalEvent<TerritoryBannerComponent, ComponentStartup>(OnBannerStartup);
         SubscribeLocalEvent<TerritoryBannerComponent, ComponentShutdown>(OnBannerShutdown);
         InitializeFreeing(); // #Cythisiax Added
+        InitializeResourceSpawns(); // Tytos added
     }
 
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
@@ -150,6 +151,8 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
         _territoryNoticeSent.Clear(); // #Cythisiax Added
         _territoryLeaveSent.Clear(); // #Cythisiax Added
         _gameMapByMapId.Clear();
+        _nextSpawn.Clear(); // Tytos added
+        _baseSpawners.Clear(); // Tytos added
         Version++;
     }
 
@@ -167,6 +170,8 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
 
         _accumulator += frameTime;
         _noticeAccumulator += frameTime;
+
+        UpdateResourceSpawns(frameTime); // Tytos added
 
         if (_noticeAccumulator >= 2f)
         {
@@ -189,6 +194,7 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
         _accumulator = 0f;
         Scan();
         Version++;
+
     }
 
     // ---------------------------------------------------------------- public reads
@@ -698,6 +704,8 @@ public sealed partial class TerritorySystem : EntitySystem // #Cythisiax Changed
         region.FreeHeld = TimeSpan.Zero;
         region.FreeShort = TimeSpan.Zero;
         region.CooldownUntil = TimeSpan.Zero; // #Cythisiax Added
+
+        _nextSpawn.Remove((map, index)); // Tytos added. clears resource spawn timer upon recapture
 
         // #F14 Add - losing the anchor banner means the Enclave has to start over somewhere
         // #Cythisiax Changed - works for every faction without a home

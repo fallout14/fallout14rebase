@@ -5,6 +5,8 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.GameStates; // #Cythisiax Added
 using Robust.Shared.Maths;
 using Robust.Shared.Serialization;
+using Content.Shared.NPC.Prototypes;
+using Robust.Shared.Prototypes;
 
 namespace Content.Shared._ft14.Territory;
 
@@ -112,4 +114,16 @@ public sealed class TerritoryCaptureConfirmState : EuiStateBase
         Title = title;
         Text = text;
     }
+}
+
+
+// Tytos added - Marks a spot in a faction's base where region 'tax' resources spawn.
+// One per faction per map is expected. if multiple exist, the first found is used.
+
+[RegisterComponent]
+public sealed partial class FactionBaseSpawnerComponent : Component
+{
+    /// <summary>The faction this spawner belongs to (e.g. "NCR", "CaesarLegion").</summary>
+    [DataField(required: true)]
+    public ProtoId<NpcFactionPrototype> Faction = default!;
 }

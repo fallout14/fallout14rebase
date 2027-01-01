@@ -69,6 +69,7 @@ territory-raid-no-base = {$faction} has no base yet.
 territory-raid-need-border = Take an area touching {$area} first, connected back to your own ground.
 territory-raid-other-pressing = {$other} is already pressing {$area}. Wait for them to pull out.
 territory-raid-need-people = Get {$needed} of your people standing inside {$area}. It turns grey on the map when you can raid, this can take up to a minute.
+territory-resource-spawned = { $area } delivered { $count } supplies to your base.
 scout-size-large = Large
 scout-size-medium = Medium
 scout-size-small = Small

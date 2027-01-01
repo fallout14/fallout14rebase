@@ -19,10 +19,10 @@
     BrotherhoodOfSteel: "#4A90D9"
     Enclave: "#9B59B6"
     Townsfolk: "#4CAF50"
-    Vault: "#F1E05A"
-    Tribal: "#D35400"
-    Followers: "#00BCD4"
-    Eighties: "#FF4FA3"
+    Vault: "#170bee"
+    Tribal: "#e6f609"
+    Followers: "#eaf2f3"
+    Eighties: "#fb9300"
     GreatKhans: "#9B1C1C" # #Cythisiax Added
   # #Cythisiax Added - named places drawn as small labels on every map, positions in world tiles
   landmarks:
@@ -39,7 +39,7 @@
   - { name: Mall, position: "-104,-56" }
   - { name: Stadium, position: "-27,-53" }
   - { name: Dealership, position: "155,-60" }
-  - { name: Trainstation, position: "48,-98" }
+  - { name: Train station, position: "48,-98" }
   - { name: Church, position: "110,-127" }
   - { name: Crackhouse, position: "-30,-186" }
   - { name: Cazador Valley, position: "298,-160" }
@@ -55,55 +55,282 @@
   - name: the Ranger station
     bounds: "-50,-278,-18,-238"
     homeOf: Rangers
-  - name: the Legion camp
+  - name: the Legion castrum
     bounds: "161,216,234,290"
     homeOf: CaesarLegion
-  - name: the Town
+  - name: the Town of Bazaar
     bounds: "-107,-148,-36,-105"
     homeOf: Townsfolk
   - name: the Followers clinic # neutral, nobody takes it unless they go to war with the Followers
     bounds: "-32,-149,-10,-101" # #Cythisiax Fixed - reaches south over the farm and barn, down to their back gate
     homeOf: Followers
-  - name: the Tribal camp
+  - name: the Willows camp
     bounds: "278,-45,330,15"
     homeOf: Tribal
   - name: the 80s clubhouse
     bounds: "-182,81,-147,160"
     homeOf: Eighties
-  - name: the Northwest Hills
+
+# resource spawns are every five minutes/300 seconds - Tytos
+  - name: the Northwest Hills # top right mountain area above 80s
     bounds: "-220,130,-109,290"
-  - name: the Northern Hills
+    spawns:
+    - proto: Coal1
+      amount: 5
+    - proto: N14IronOre1
+      amount: 5
+    - proto: N14LeadOre1
+      amount: 5
+    - proto: N14SilverOre1
+      amount: 2
+    - proto: N14GoldOre1
+      amount: 2
+    - proto: N14BauxiteOre1
+      amount: 4
+  - name: the Northern Hills # bos caves and forest area
     bounds: "-109,130,84,290"
-  - name: the Ridge Pass
+    spawns:
+    - proto: MaterialWoodPlank1
+      amount: 20
+    - proto: N14MaterialRawLeather1
+      amount: 5
+    - proto: N14IronOre1
+      amount: 10
+    - proto: N14LeadOre1
+      amount: 5
+    - proto: N14CopperOre1
+      amount: 5
+    - proto: SulfurOre1
+      amount: 10
+    - proto: SpaceQuartz1
+      amount: 10
+
+  - name: the Ridge Pass # mostly out of bounds
     bounds: "84,216,161,290"
-  - name: the Eastern Ridge
+
+  - name: the Eastern Ridge # mostly of out bounds
     bounds: "234,216,351,290"
-  - name: the North Sands
+
+  - name: the North Sands # ghoultown mine
     bounds: "84,130,351,216"
-  - name: the West Plains
+    spawns:
+    - proto: N14MaterialRawLeather1
+      amount: 10
+    - proto: MaterialWoodPlank1
+      amount: 15
+    - proto: N14GoldOre1
+      amount: 5
+    - proto: N14IronOre1
+      amount: 10
+    - proto: FertilizerOre1
+      amount: 5
+    - proto: Salt1
+      amount: 15
+  - name: the West Plains # empty forest
     bounds: "-220,38,-68,130"
-  - name: the East Plains
+    spawns:
+    - proto: MaterialWoodPlank1
+      amount: 25
+    - proto: N14MaterialRawLeather1
+      amount: 10
+    - proto: N14Scrap1
+      amount: 15
+  - name: the East Plains #empty forest except gas station
     bounds: "-68,38,84,130"
-  - name: the South Sands
+    spawns:
+    - proto: MaterialWoodPlank1
+      amount: 30
+    - proto: N14MaterialRawLeather1
+      amount: 10
+    - proto: N14Scrap1
+      amount: 5
+    - proto: N14ScrapElectronic1
+      amount: 2
+    - proto: N14ScrapBrass1
+      amount: 2
+    - proto: N14ScrapSteel1
+      amount: 10
+  - name: the South Sands # old willows mine
     bounds: "84,38,351,130"
-  - name: Wendover West
+    spawns:
+    - proto: MaterialWoodPlank1
+      amount: 10
+    - proto: Salt1
+      amount: 10
+    - proto: Coal1
+      amount: 10
+    - proto: SulfurOre1
+      amount: 5
+    - proto: SpaceQuartz1
+      amount: 5
+    - proto: MaterialCloth1
+      amount: 5
+    - proto: N14ScrapBrass1
+      amount: 2
+    - proto: N14ScrapSteel1
+      amount: 15
+  - name: Wendover West #mall and casino
     bounds: "-220,-104,-43,38"
-  - name: Downtown Wendover
+    spawns:
+    - proto: MaterialWoodPlank1 # the park
+      amount: 15
+    - proto: N14MaterialThread1
+      amount: 5
+    - proto: MaterialCloth1
+      amount: 10
+    - proto: N14MaterialCircuitry1
+      amount: 2
+    - proto: N14ScrapElectronic1
+      amount: 5
+    - proto: N14ScrapCopper1
+      amount: 10
+    - proto: N14ScrapSteel1
+      amount: 20
+  - name: Downtown Wendover #centrally located and heavily contested with high value scrap
     bounds: "-43,-104,134,38"
-  - name: the North Flats
+    spawns:
+    - proto: N14ScrapGold1
+      amount: 5
+    - proto: N14ScrapBrass1
+      amount: 5
+    - proto: N14ScrapSteel1
+      amount: 15
+    - proto: N14Scrap1
+      amount: 25
+    - proto: N14ScrapLead1
+      amount: 10
+    - proto: N14ScrapCopper1
+      amount: 10
+    - proto: N14ScrapElectronic1
+      amount: 5
+    - proto: N14MaterialThread1
+      amount: 5
+    - proto: MaterialCloth1
+      amount: 10
+    - proto: N14MaterialCircuitry1
+      amount: 2
+
+  - name: the North Flats # factory and dealership
     bounds: "134,-64,351,38"
-  - name: the South Flats
+    spawns:
+    - proto: Salt1
+      amount: 10
+    - proto: N14Sand1
+      amount: 20
+    - proto: N14MaterialRawLeather1
+      amount: 5
+    - proto: N14MaterialCircuitry1
+      amount: 2
+    - proto: N14ScrapSteel1
+      amount: 10
+    - proto: N14ScrapCopper1
+      amount: 10
+    - proto: N14ScrapElectronic1
+      amount: 6
+    - proto: N14BauxiteOre1
+      amount: 5
+  - name: the South Flats # has north cazadore
     bounds: "134,-159,351,-64"
-  - name: the West Strip
+    spawns:
+    - proto: Salt1
+      amount: 15
+    - proto: N14Sand1
+      amount: 15
+    - proto: N14MaterialCircuitry1
+      amount: 4
+    - proto: N14ScrapSteel1
+      amount: 15
+    - proto: N14Scrap1
+      amount: 20
+    - proto: N14ScrapCopper1
+      amount: 10
+    - proto: N14ScrapElectronic1
+      amount: 10
+  - name: the West Strip # mostly empty besides bazaar, which is its own region
     bounds: "-220,-169,-36,-104"
-  - name: the East Strip
+    spawns:
+    - proto: MaterialWoodPlank1
+      amount: 20
+    - proto: N14MaterialRawLeather1
+      amount: 3
+    - proto: N14ScrapSteel1
+      amount: 10
+    - proto: N14Scrap1
+      amount: 15
+
+  - name: the East Strip # lots of residential buildings
     bounds: "-36,-169,134,-104"
-  - name: the Southern Dunes
+    spawns:
+    - proto: N14ScrapBrass1
+      amount: 5
+    - proto: N14ScrapGold1
+      amount: 5
+    - proto: MaterialWoodPlank1
+      amount: 10
+    - proto: MaterialCloth1
+      amount: 10
+    - proto: N14MaterialThread1
+      amount: 5
+    - proto: N14Scrap1
+      amount: 20
+  - name: the Southern Dunes # massive cave complex and crackhouse
     bounds: "-220,-336,104,-169"
+    spawns:
+    - proto: SpaceQuartz1
+      amount: 10
+    - proto: SulfurOre1
+      amount: 5
+    - proto: Coal1
+      amount: 10
+    - proto: N14Sand1
+      amount: 10
+    - proto: N14SilverOre1
+      amount: 2
+    - proto: N14IronOre1
+      amount: 10
+    - proto: N14ZincOre1
+      amount: 10
+    - proto: N14LeadOre1
+      amount: 10
+    - proto: FertilizerOre1
+      amount: 5
+    - proto: N14CopperOre1
+      amount: 10
+    - proto: N14Scrap1
+      amount: 20
+    - proto: MaterialWoodPlank1
+      amount: 25
     exclusions: # #Cythisiax Added - the sealed Enclave helipad room is not Dunes ground (issue 96)
     - "15,-269,39,-254"
-  - name: the Airfield
+  - name: the Airfield # high value on purpose, has the airfield, south cazadore, and the quarry and is tucked in the corner
     bounds: "104,-336,351,-159"
+    spawns:
+    - proto: SpaceQuartz1
+      amount: 15
+    - proto: SulfurOre1
+      amount: 10
+    - proto: Coal1
+      amount: 15
+    - proto: N14GoldOre1
+      amount: 5
+    - proto: N14SilverOre1
+      amount: 5
+    - proto: N14IronOre1
+      amount: 10
+    - proto: N14CopperOre1
+      amount: 10
+    - proto: N14LeadOre1
+      amount: 10
+    - proto: FertilizerOre1
+      amount: 5
+    - proto: N14ScrapSteel1
+      amount: 20
+    - proto: N14Scrap1
+      amount: 30
+    - proto: N14ScrapLead1
+      amount: 10
+    - proto: N14ScrapCopper1
+      amount: 10
   - name: the Eastern Tunnels # underground past the east mountain wall
     bounds: "351,-336,588,290"
 
@@ -131,8 +358,8 @@
     BrotherhoodOfSteel: "#4A90D9"
     Enclave: "#9B59B6"
     Townsfolk: "#4CAF50"
-    Vault: "#F1E05A"
-    Tribal: "#D35400"
-    Followers: "#00BCD4"
-    Eighties: "#FF4FA3"
-    GreatKhans: "#9B1C1C"
+    Vault: "#170bee"
+    Tribal: "#e6f609"
+    Followers: "#eaf2f3"
+    Eighties: "#fb9300"
+    GreatKhans: "#9B1C1C" # #Cythisiax Added
