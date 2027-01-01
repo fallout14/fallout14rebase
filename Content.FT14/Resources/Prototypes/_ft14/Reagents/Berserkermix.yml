@@ -68,9 +68,8 @@
         emote: Scream
         showInChat: true
         probability: 0.010
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Update # #Cythisiax Fixed - Add stacks the time without end here
         time: 5
       - !type:HealthChange #Misfits Change /Add:/ Overdose — suffocates the player when stacking too much Berserker mix

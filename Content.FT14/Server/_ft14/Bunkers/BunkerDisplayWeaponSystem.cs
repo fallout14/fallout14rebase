@@ -1,6 +1,7 @@
 using Content.Shared.Armor;
 using Content.Shared.Clothing.Components;
 using Content.Shared._ft14.PowerArmor;
+using Content.Shared._ft14.PowerArmor.Frame;
 using Content.Shared._ft14.Bunkers;
 using Content.Shared.Damage;
 using Content.Shared.Examine;
@@ -58,6 +59,15 @@ public sealed partial class BunkerDisplayWeaponSystem : EntitySystem
     public void DecommissionArmor(EntityUid uid)
     {
         if (HasComp<MobStateComponent>(uid)) return;
+        if (TryComp<PowerArmorPartComponent>(uid, out var part))
+        {
+            EnsureComp<BunkerDisplayArmorComponent>(uid);
+            part.MaxIntegrity = FixedPoint2.Zero;
+            part.Modifiers = null;
+            part.Broken = true;
+            Dirty(uid, part);
+            return;
+        }
         var protective = HasComp<ArmorComponent>(uid) || HasComp<PowerArmorIntegrityComponent>(uid)
             || HasComp<BunkerDisplayArmorComponent>(uid);
         if (!protective && HasComp<ClothingComponent>(uid))

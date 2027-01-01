@@ -2,7 +2,9 @@
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._ft14.RobotSlots;
 using Content.Shared._ft14.Roles;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -21,14 +23,25 @@ public static partial class JobRequirements
     {
         reason = null;
         if (profile == null
-            || !protoManager.TryIndex<Content.Shared.Humanoid.Prototypes.SpeciesPrototype>(profile.Species, out var species)
-            || species.RestrictedJobs == null
-            || species.RestrictedJobs.Contains(job.ID))
+            || !protoManager.TryIndex<SpeciesPrototype>(profile.Species, out var species)
+            || SpeciesMayTakeJob(species, job.ID, protoManager))
             return true;
 
         reason = FormattedMessage.FromUnformatted(Loc.GetString("role-species-restricted",
             ("species", Loc.GetString(species.Name))));
         return false;
+    }
+
+    public static bool SpeciesMayTakeJob(
+        SpeciesPrototype species,
+        ProtoId<JobPrototype> job,
+        IPrototypeManager protoManager)
+    {
+        return species.RestrictedJobs == null
+            || species.RestrictedJobs.Contains(job)
+            || protoManager.EnumeratePrototypes<RobotSlotPrototype>().Any(slot => !slot.Abstract
+                && slot.Job?.Id == job.Id
+                && slot.AllChoices.Any(choice => choice.Species?.Id == species.ID));
     }
 
     // A job whitelist skips playtime only. Sex, gender, species and the rest still apply.

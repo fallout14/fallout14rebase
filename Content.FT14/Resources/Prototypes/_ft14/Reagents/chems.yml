@@ -43,9 +43,8 @@
         sprintSpeedModifier: 1.1
         type: Add # #Cythisiax Fixed - boost time stacks each tick, as on the old server
         effectProto: F14DrugSpeedBoostStatusEffect
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
       - !type:HealthChange
@@ -247,9 +246,8 @@
         - daytripper-5
         - daytripper-6
         - daytripper-7
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 10
       - !type:Addicting #Misfits Change
@@ -735,9 +733,8 @@
             Poison: 0.25
       - !type:ModifyBleed
         amount: 0.1
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
       - !type:GenericStatusEffect

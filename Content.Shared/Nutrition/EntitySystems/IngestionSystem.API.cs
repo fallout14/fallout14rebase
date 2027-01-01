@@ -1,6 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.Reagent;
+using Content.Shared.EntityConditions.Conditions.Body;
 using Content.Shared.EntityEffects.Effects.Body;
 using Content.Shared.FixedPoint;
 using Content.Shared.Inventory;
@@ -279,8 +281,8 @@ public sealed partial class IngestionSystem
             {
                 foreach (var effect in entry.Effects)
                 {
-                    // ignores any effect conditions, just cares about how much it can hydrate
-                    if (effect is Satiate satiate && satiate.SatiationType == SatiationSystem.Thirst)
+                    if (effect is Satiate satiate && satiate.SatiationType == SatiationSystem.Thirst
+                        && satiate.Conditions?.Any(c => c is MetabolizerTypeCondition { Inverted: false }) != true)
                     {
                         total += satiate.Factor * quantity.Quantity.Float();
                     }

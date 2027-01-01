@@ -5,6 +5,7 @@
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
+using Content.Shared.Movement.Systems;
 using Content.Shared.StatusEffectNew;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -29,6 +30,18 @@ public abstract partial class SharedAddictionSystem : EntitySystem
 
     /// <summary>Status effect entity carrying <see cref="AddictedComponent"/>.</summary>
     public static readonly EntProtoId StatusEffectAddicted = "StatusEffectAddicted";
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<AddictedComponent, StatusEffectRelayedEvent<RefreshMovementSpeedModifiersEvent>>(OnRefreshMoveSpeed);
+    }
+
+    private void OnRefreshMoveSpeed(Entity<AddictedComponent> ent, ref StatusEffectRelayedEvent<RefreshMovementSpeedModifiersEvent> args)
+    {
+        if (!ent.Comp.Suppressed && ent.Comp.WithdrawalSpeedPenalty < 1.0f)
+            args.Args.ModifySpeed(ent.Comp.WithdrawalSpeedPenalty, ent.Comp.WithdrawalSpeedPenalty);
+    }
 
     /// <summary>
     ///     Attempts to apply an addiction to the entity.
@@ -137,7 +150,10 @@ public abstract partial class SharedAddictionSystem : EntitySystem
 
         // Take the lowest (most punishing) speed penalty
         if (speedPenalty < addicted.WithdrawalSpeedPenalty)
+        {
             addicted.WithdrawalSpeedPenalty = speedPenalty;
+            Dirty(addiction);
+        }
 
         // Take the highest stamina drain
         if (staminaDrain > addicted.WithdrawalStaminaDrain)

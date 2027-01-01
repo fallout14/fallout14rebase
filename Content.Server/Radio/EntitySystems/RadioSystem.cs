@@ -7,7 +7,7 @@ using Content.Shared.Radio;
 using Content.Shared.Radio.Components;
 using Content.Shared.Radio.EntitySystems;
 using Content.Shared.Speech;
-using Robust.Shared.Map;
+using Content.Shared._ft14.Expeditions;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -26,6 +26,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private EntityQuery<TelecomExemptComponent> _exemptQuery = default!;
     [Dependency] private Content.Server._ft14.Language.LanguageSystem _language = default!; // #Cythisiax Added - the port's language system
+    [Dependency] private Content.Server._ft14.ZLevels.Core.CMUZLevelsSystem _zLevels = default!;
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -83,10 +84,11 @@ public sealed partial class RadioSystem : SharedRadioSystem
 
         // #Cythisiax Edited - wrap is a function so each listener can get its own copy (the port's language system)
         var verb = Loc.GetString(_language.PickVerb(language, _random) ?? _random.Pick(speech.SpeechVerbStrings));
+        var fontSize = _chat.GetSpeechFontSize(messageSource, language, speech);
         string Wrap(string body) => Loc.GetString(speech.Bold ? "chat-radio-message-wrap-bold" : "chat-radio-message-wrap",
             ("color", channel.Color),
             ("fontType", language.Speech.FontId ?? speech.FontId),
-            ("fontSize", language.Speech.FontSize ?? speech.FontSize),
+            ("fontSize", fontSize),
             ("verb", verb),
             ("channel", $"\\[{channel.LocalizedName}\\]"),
             ("name", name),
@@ -114,8 +116,8 @@ public sealed partial class RadioSystem : SharedRadioSystem
         RaiseLocalEvent(radioSource, ref sendAttemptEv);
         var canSend = !sendAttemptEv.Cancelled;
 
-        var sourceMapId = Transform(radioSource).MapID;
-        var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
+        var sourceMap = Transform(radioSource).MapUid;
+        var hasActiveServer = HasActiveServer(sourceMap, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
@@ -128,7 +130,7 @@ public sealed partial class RadioSystem : SharedRadioSystem
                     continue;
             }
 
-            if (!channel.LongRange && transform.MapID != sourceMapId && !radio.GlobalReceive)
+            if (!channel.LongRange && !InRadioRange(sourceMap, transform.MapUid) && !radio.GlobalReceive)
                 continue;
 
             // don't need telecom server for long range channels or handheld radios and intercoms
@@ -156,13 +158,24 @@ public sealed partial class RadioSystem : SharedRadioSystem
         _messages.Remove(message);
     }
 
+    private bool InRadioRange(EntityUid? sourceMap, EntityUid? map)
+    {
+        if (sourceMap is not { } source || map is not { } target)
+            return false;
+
+        return source == target
+            || HasComp<N14ExpeditionComponent>(source)
+            || HasComp<N14ExpeditionComponent>(target)
+            || _zLevels.IsSameZNetwork(target, source);
+    }
+
     /// <inheritdoc cref="TelecomServerComponent"/>
-    private bool HasActiveServer(MapId mapId, string channelId)
+    private bool HasActiveServer(EntityUid? sourceMap, string channelId)
     {
         var servers = EntityQuery<TelecomServerComponent, EncryptionKeyHolderComponent, ApcPowerReceiverComponent, TransformComponent>();
         foreach (var (_, keys, power, transform) in servers)
         {
-            if (transform.MapID == mapId &&
+            if (InRadioRange(sourceMap, transform.MapUid) &&
                 power.Powered &&
                 keys.Channels.Contains(channelId))
             {

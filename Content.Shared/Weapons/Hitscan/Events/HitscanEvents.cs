@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Shared.Damage;
 using Robust.Shared.Map;
+using Robust.Shared.Player;
 
 namespace Content.Shared.Weapons.Hitscan.Events;
 
@@ -35,6 +36,8 @@ public record struct HitscanTraceEvent
     /// Target that was being aimed at (Not necessarily hit).
     /// </summary>
     public EntityUid? Target;
+
+    public ICommonSession? Predictor;
 }
 
 /// <summary>

@@ -1,7 +1,11 @@
 // #Cythisiax Added - works out the same volley the server is about to fire and draws it right away
 using System.Numerics;
 using Content.Client._ft14.Weapons.Ranged.Prediction;
+using Content.Shared._ft14.Weapons;
 using Content.Shared.Projectiles;
+using Content.Shared.Weapons.Hitscan.Components;
+using Content.Shared.Weapons.Hitscan.Events;
+using Content.Shared.Weapons.Hitscan.Systems;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Map;
@@ -13,6 +17,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 public sealed partial class GunSystem
 {
     [Dependency] private PredictedBulletSystem _predictedBullets = default!;
+    [Dependency] private HitscanBasicRaycastSystem _hitscanRaycast = default!;
 
     /// <summary>
     /// One trigger pull. Follows the same steps as Shoot in the server's GunSystem, keep the two the same.
@@ -63,6 +68,40 @@ public sealed partial class GunSystem
             AimAngle = aimAngle,
             GunVelocity = Physics.GetMapLinearVelocity(ground),
         };
+    }
+
+    private void DrawBeams(BulletVolley volley, Entity<GunComponent> gun, EntityUid? ammo, EntityCoordinates fromCoordinates)
+    {
+        if (!volley.Draw || ammo is not { } hitscan || !TryComp<HitscanBasicRaycastComponent>(hitscan, out var raycast))
+            return;
+
+        var trace = new HitscanTraceEvent
+        {
+            FromCoordinates = fromCoordinates,
+            ShotDirection = volley.Direction,
+            Gun = gun,
+            Shooter = volley.User,
+            Target = gun.Comp.Target,
+        };
+
+        if (!TryComp<HitscanSpreadComponent>(gun, out var spread) || spread.Count <= 1)
+        {
+            DrawBeam((hitscan, raycast), trace);
+            return;
+        }
+
+        var shotAngle = volley.Direction.ToAngle();
+        foreach (var angle in LinearSpread(shotAngle - spread.Spread / 2, shotAngle + spread.Spread / 2, spread.Count))
+        {
+            trace.ShotDirection = angle.ToVec();
+            DrawBeam((hitscan, raycast), trace);
+        }
+    }
+
+    private void DrawBeam(Entity<HitscanBasicRaycastComponent> hitscan, HitscanTraceEvent trace)
+    {
+        if (_hitscanRaycast.GetBeam(hitscan, trace) is { } beam)
+            OnHitscan(beam);
     }
 
     private void DrawBullets(ref BulletVolley volley, Entity<GunComponent> gun, EntProtoId? bullet)

@@ -108,7 +108,7 @@ public sealed partial class ActionGunSystem : EntitySystem
         if (!TryComp<GunComponent>(gunUid, out var gun))
             return;
 
-        _gun.AttemptShoot(args.Performer, (gunUid, gun), args.Target); // #Cythisiax Edited - Wizden signature
+        _gun.AttemptShoot(args.Performer, (gunUid, gun), args.Target, args.Entity); // #Cythisiax Edited - Wizden signature
         EndTargeting(args.Performer, charge);
 
         if (charge.CooldownEndTime > now)

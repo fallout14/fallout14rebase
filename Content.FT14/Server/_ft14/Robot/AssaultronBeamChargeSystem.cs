@@ -9,6 +9,7 @@ using Content.Shared.Chat;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
 
 namespace Content.Server._ft14.Robot;
@@ -19,6 +20,7 @@ public sealed partial class AssaultronBeamChargeEmoteSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private BatterySystem _battery = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {
@@ -82,6 +84,9 @@ public sealed partial class AssaultronBeamChargeEmoteSystem : EntitySystem
         // Drain the robot's chassis battery on each shot.
         if (comp.FireDrainCharge > 0f)
             DrainCellSlot(uid, comp);
+
+        if (TryComp<GunComponent>(uid, out var gun))
+            _audio.PlayPvs(gun.SoundGunshotModified, args.User);
 
         var now = _timing.CurTime;
         if (now < comp.NextFireEmoteTime)

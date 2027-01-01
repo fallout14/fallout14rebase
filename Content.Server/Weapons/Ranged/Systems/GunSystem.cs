@@ -154,6 +154,7 @@ public sealed partial class GunSystem : SharedGunSystem
                         Gun = gun,
                         Shooter = user,
                         Target = gun.Comp.Target,
+                        Predictor = RequestedShotSession,
                     };
                     TraceHitscanSpread(gun, ent.Value, hitscanEv); // #Cythisiax Fixed - tri-beam and prism rifles fired a single beam
 

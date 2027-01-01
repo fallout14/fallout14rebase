@@ -32,6 +32,7 @@ namespace Content.Server._ft14.Holotape;
 public sealed partial class HolotapeSystem : EntitySystem
 {
     [Dependency] private UserInterfaceSystem _ui = default!;
+    [Dependency] private ActivatableUISystem _activatableUi = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IRobustRandom _random = default!;
     // #Misfits Add - Notebook system dependency for notes integration on terminal UI open
@@ -162,8 +163,11 @@ public sealed partial class HolotapeSystem : EntitySystem
             !string.IsNullOrEmpty(holotapeData.GameProgram))
         {
             args.Handled = true;
-            if (EntityManager.System<ItemSlotsSystem>().TryInsert(uid, "game-holotape", args.Used, args.User))
+            if (EntityManager.System<ItemSlotsSystem>().TryInsert(uid, "game-holotape", args.Used, args.User) &&
+                TryComp<ActivatableUIComponent>(uid, out var activatable) &&
+                (activatable.CurrentSingleUser == null || activatable.CurrentSingleUser == args.User))
             {
+                _activatableUi.SetCurrentSingleUser((uid, activatable), args.User);
                 _ui.OpenUi(uid, HolotapeUiKey.Key, args.User);
                 RefreshTerminalState(uid, args.User);
             }

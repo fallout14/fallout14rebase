@@ -167,7 +167,9 @@ public sealed partial class PowerArmorFrameSystem
         var intact = hasPart && !part!.Value.Comp.Broken && GetIntegrity(part.Value) > FixedPoint2.Zero;
 
         // A broken part no longer soaks, but its plates still blunt the hit, as on the old suits.
-        var modifiers = hasPart ? part!.Value.Comp.Modifiers : ent.Comp.BareModifiers;
+        var modifiers = hasPart && part!.Value.Comp.MaxIntegrity > FixedPoint2.Zero
+            ? part!.Value.Comp.Modifiers
+            : ent.Comp.BareModifiers;
         var pilotRatio = intact ? ent.Comp.PilotBleedthrough : ent.Comp.BrokenBleedthrough;
 
         var bypass = new DamageSpecifier();

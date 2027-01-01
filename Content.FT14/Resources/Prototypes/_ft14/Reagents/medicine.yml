@@ -1178,9 +1178,8 @@
         damage:
           types:
             Poison: 0.5
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Update # #Cythisiax Fixed - Add stacks the time without end here
         time: 12
       - !type:GenericStatusEffect

@@ -119,6 +119,10 @@
       - state: plain-inhand-left
       right:
       - state: plain-inhand-right
+  - type: Construction
+    graph: HumanMeatSteak
+    node: start
+    defaultTarget: human meat steak
 
 - type: entity
   parent: FoodMeatBase

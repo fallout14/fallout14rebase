@@ -1501,7 +1501,7 @@
         - NCRRangerMedic
     - !type:JobRequirementLoadoutEffect
       requirement: !type:RoleTimeRequirement
-        role: NCRSoldier
+        role: NCRTrooper
         time: 12000
 - type: f14LoadoutGear
   id: LoadoutClothingOuterNCRPouchedVestDesert
@@ -1540,7 +1540,7 @@
         - NCRRangerMedic
     - !type:JobRequirementLoadoutEffect
       requirement: !type:RoleTimeRequirement
-        role: NCRSoldier
+        role: NCRTrooper
         time: 36000
 - type: f14LoadoutGear
   id: LoadoutClothingOuterNCRVestpaddedWebDesert
@@ -1577,7 +1577,7 @@
         - NCRRangerMedic
     - !type:JobRequirementLoadoutEffect
       requirement: !type:RoleTimeRequirement
-        role: NCRSoldier
+        role: NCRTrooper
         time: 72000
 - type: f14LoadoutGear
   id: LoadoutClothingOuterNCRVeteranArmorDesert

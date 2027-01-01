@@ -101,12 +101,21 @@ namespace Content.Shared.Lathe
         }
     }
 
-    [Serializable]
+    [Serializable, DataDefinition]
     public sealed partial class LatheRecipeBatch
     {
+        [DataField]
         public ProtoId<LatheRecipePrototype> Recipe;
+
+        [DataField]
         public int ItemsPrinted;
+
+        [DataField]
         public int ItemsRequested;
+
+        private LatheRecipeBatch()
+        {
+        }
 
         public LatheRecipeBatch(ProtoId<LatheRecipePrototype> recipe, int itemsPrinted, int itemsRequested)
         {

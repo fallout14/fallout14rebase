@@ -742,7 +742,7 @@ namespace Content.Shared.Preferences
 
             var priorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>(JobPriorities
                 .Where(p => prototypeManager.TryIndex<JobPrototype>(p.Key, out var job) && job.SetPreference
-                    && (speciesPrototype.RestrictedJobs == null || speciesPrototype.RestrictedJobs.Contains(p.Key)) // #Cythisiax Added - fork species job lock
+                    && JobRequirements.SpeciesMayTakeJob(speciesPrototype, p.Key, prototypeManager) // #Cythisiax Added - fork species job lock
                     && p.Value switch
                 {
                     JobPriority.Never => false, // Drop never since that's assumed default.

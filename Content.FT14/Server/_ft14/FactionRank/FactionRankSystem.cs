@@ -69,6 +69,7 @@ public sealed partial class FactionRankSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     private readonly Dictionary<NetUserId, TimeSpan> _lobbyNext = new();
     private static readonly TimeSpan LobbyCooldown = TimeSpan.FromMilliseconds(250);
+    private static readonly TimeSpan LobbyBurst = TimeSpan.FromSeconds(10);
 
     private const string InsigniaSlot = "neck";
 
@@ -461,10 +462,13 @@ public sealed partial class FactionRankSystem : EntitySystem
             return false;
 
         var now = _timing.RealTime;
-        if (_lobbyNext.TryGetValue(session.UserId, out var next) && now < next)
+        if (!_lobbyNext.TryGetValue(session.UserId, out var next) || next < now)
+            next = now;
+
+        if (next - now > LobbyBurst)
             return false;
 
-        _lobbyNext[session.UserId] = now + LobbyCooldown;
+        _lobbyNext[session.UserId] = next + LobbyCooldown;
         return true;
     }
 

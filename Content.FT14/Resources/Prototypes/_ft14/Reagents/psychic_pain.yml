@@ -37,8 +37,8 @@
         intelligenceBoost: 1
         statusLifetime: 6.5
       # Entry-level psychiatric stabilizer.
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 6
         type: Remove
       # TODO C#: SuppressHallucinationsReagent
@@ -96,8 +96,8 @@
         intelligenceBoost: -1
         agilityBoost: -2
         statusLifetime: 11.5
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 15
         type: Remove
       - !type:GenericStatusEffect
@@ -169,8 +169,8 @@
         intelligenceBoost: 2
         agilityBoost: -1
         statusLifetime: 11.5
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 20
         type: Remove
       - !type:GenericStatusEffect
@@ -221,8 +221,8 @@
         intelligenceBoost: 1
         agilityBoost: -2
         statusLifetime: 6.5
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 30
         type: Remove
       - !type:GenericStatusEffect
@@ -292,8 +292,8 @@
         perceptionBoost: 2
         intelligenceBoost: 2
         statusLifetime: 21.5
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 30
         type: Remove
       # Expensive high-grade psychiatric stabilizer with little routine sedation.
@@ -734,8 +734,8 @@
         statusLifetime: 21.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 1800
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         time: 30
         type: Remove
       # TODO C#: SuppressHallucinationsReagent

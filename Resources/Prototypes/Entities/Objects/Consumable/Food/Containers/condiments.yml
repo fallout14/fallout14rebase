@@ -266,9 +266,12 @@
   components:
   - type: Solution
     solution:
+      maxVol: 10
       reagents:
       - ReagentId: TableSalt
-        Quantity: 1
+        Quantity: 10
+  - type: SolutionTransfer
+    maxTransferAmount: 10
   - type: Sprite
     layers:
       - state: packet-solid-2

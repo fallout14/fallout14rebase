@@ -36,13 +36,13 @@ public sealed partial class NCRPrisonerBraceletSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<NCRPrisonerBraceletComponent, IsUnequippingAttemptEvent>(OnUnequippingAttempt);
+        SubscribeLocalEvent<NCRPrisonerBraceletComponent, BeingUnequippedAttemptEvent>(OnUnequippingAttempt);
         SubscribeLocalEvent<NCRPrisonerBraceletComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<NCRPrisonerBraceletComponent, NCRPrisonerBraceletCutDoAfterEvent>(OnBraceletCut);
         SubscribeLocalEvent<NCRPrisonerBraceletComponent, ConstructionCompletedEvent>(OnConstructionCompleted);
     }
 
-    private void OnUnequippingAttempt(Entity<NCRPrisonerBraceletComponent> ent, ref IsUnequippingAttemptEvent args)
+    private void OnUnequippingAttempt(Entity<NCRPrisonerBraceletComponent> ent, ref BeingUnequippedAttemptEvent args)
     {
         if (args.Equipment != ent.Owner)
             return;
@@ -51,7 +51,8 @@ public sealed partial class NCRPrisonerBraceletSystem : EntitySystem
             return;
 
         // NCR officers (Lieutenant, Ranger) and holders of the paired bracelet key may remove it.
-        if (_lock.TryUnlock(ent, args.User, lockComp, skipDoAfter: true))
+        if (_lock.CanToggleLock((ent, lockComp), args.User) &&
+            (!lockComp.UseAccess || _lock.HasUserAccess((ent, lockComp), args.User)))
             return;
 
         args.Cancel();

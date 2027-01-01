@@ -12,6 +12,7 @@ using Content.Shared._ft14.ZLevels.Core.Components;
 using Content.Shared._ft14.ZLevels.Core.EntitySystems;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Maps;
+using Content.Shared.Vehicle.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Containers;
@@ -731,7 +732,7 @@ public sealed partial class ScalingViewport
             if (!ReferenceEquals(eye.Eye, fallbackEye))
                 continue;
 
-            var candidate = eye.Target ?? uid;
+            var candidate = GetZLevelViewCandidate(uid, eye);
             if (TryResolveZLevelViewer(candidate, out viewEntity, out viewer, out xform))
             {
                 CacheZLevelViewEntity(uid, viewEntity);
@@ -766,7 +767,7 @@ public sealed partial class ScalingViewport
             return false;
         }
 
-        var candidate = eye.Target ?? eyeEntity;
+        var candidate = GetZLevelViewCandidate(eyeEntity, eye);
         if (TryResolveZLevelViewer(candidate, out viewEntity, out viewer, out xform))
         {
             CacheZLevelViewEntity(eyeEntity, viewEntity);
@@ -775,6 +776,18 @@ public sealed partial class ScalingViewport
 
         ClearZLevelViewEntityCache();
         return false;
+    }
+
+    private EntityUid GetZLevelViewCandidate(EntityUid eyeEntity, EyeComponent eye)
+    {
+        if (eye.Target is not { } target ||
+            _entityManager.TryGetComponent<VehicleOperatorComponent>(eyeEntity, out var operating) &&
+            operating.Vehicle == target)
+        {
+            return eyeEntity;
+        }
+
+        return target;
     }
 
     private void CacheZLevelViewEntity(EntityUid eyeEntity, EntityUid viewEntity)

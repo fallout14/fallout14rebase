@@ -957,7 +957,6 @@
   id: FaceNeckSlim
   bodyPart: Head
   groupWhitelist: [Human]
-  forcedColoring: true
   sprites:
   - sprite: _ft14/Mobs/Customization/old_markings.rsi
     state: neck_f
@@ -966,7 +965,6 @@
   id: FaceNeckWide
   bodyPart: Head
   groupWhitelist: [Human]
-  forcedColoring: true
   sprites:
   - sprite: _ft14/Mobs/Customization/old_markings.rsi
     state: neck_m
@@ -975,7 +973,6 @@
   id: FaceNeckSlimThick
   bodyPart: Head
   groupWhitelist: [Human]
-  forcedColoring: true
   sprites:
   - sprite: _ft14/Mobs/Customization/old_markings.rsi
     state: neck_thick_f
@@ -984,7 +981,6 @@
   id: FaceNeckWideThick
   bodyPart: Head
   groupWhitelist: [Human]
-  forcedColoring: true
   sprites:
   - sprite: _ft14/Mobs/Customization/old_markings.rsi
     state: neck_thick_m

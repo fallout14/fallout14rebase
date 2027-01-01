@@ -10,6 +10,7 @@ using Content.Shared._ft14.Currency;
 using Content.Shared._ft14.Currency.Components;
 using Content.Shared.GameTicking;
 using Content.Shared.Hands.EntitySystems;
+using Content.Shared.NameIdentifier;
 using Content.Shared.Stacks;
 using Robust.Server.GameObjects;
 using Robust.Shared.Prototypes;
@@ -225,6 +226,8 @@ public sealed partial class PersistentCurrencySystem : EntitySystem
         if (string.IsNullOrEmpty(characterName))
             return;
 
+        characterName = SaveName(uid, characterName);
+
         // #Cythisiax Fixed - only one load at a time per body
         if (!_loading.Add(uid))
             return;
@@ -270,6 +273,17 @@ public sealed partial class PersistentCurrencySystem : EntitySystem
         comp.LoadFailed = false; // #Cythisiax Fixed - a retry that works clears the old failure
         comp.Loaded = true;
         Dirty(uid, comp);
+    }
+
+    public string SaveName(EntityUid body, string characterName)
+    {
+        if (!TryComp<NameIdentifierComponent>(body, out var identifier) || identifier.FullIdentifier.Length == 0)
+            return characterName;
+
+        var suffix = $" {identifier.FullIdentifier}";
+        return characterName.EndsWith(suffix, StringComparison.Ordinal)
+            ? characterName[..^suffix.Length]
+            : characterName;
     }
 
     private void SaveCurrency(string userId, string characterName, PersistentCurrencyComponent comp)

@@ -33,27 +33,13 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
     private void OnHitscanFired(Entity<HitscanBasicRaycastComponent> ent, ref HitscanTraceEvent args)
     {
         var shooter = args.Shooter ?? args.Gun;
-        var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
-        var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
-        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false)
-            .Where(hit => !_paFrame.IsOwnFrame(shooter, hit.HitEntity) // #Cythisiax Edited - a power armour pilot fires from inside their frame
-                          && !_landVehicle.IsOwnMount(shooter, hit.HitEntity)); // #Cythisiax Added - riders don't hit their own mount
-
-        var target = args.Target;
-        // If you are in a container, use the raycast result
-        // Otherwise:
-        //  1.) Hit the first entity that you targeted.
-        //  2.) Hit the first entity that doesn't require you to aim at it specifically to be hit.
-        var result = _container.IsEntityOrParentInContainer(shooter)
-            ? rayCastResults.FirstOrNull()
-            : rayCastResults.FirstOrNull(hit => hit.HitEntity == target
-                                                || CompOrNull<RequireProjectileTargetComponent>(hit.HitEntity)?.Active != true);
+        var result = TraceRay(ent, args);
 
         var distanceTried = result?.Distance ?? ent.Comp.MaxDistance;
 
         // Do visuals without an event. They should always happen and putting it on the attempt event is weird!
         // If more stuff gets added here, it should probably be turned into an event.
-        FireEffects(args.FromCoordinates, distanceTried, args.ShotDirection.ToAngle(), ent.Owner); // #Cythisiax Edited - pass the beam entity itself, the gun no longer has to be a BatteryAmmoProvider
+        FireEffects(args.FromCoordinates, distanceTried, args.ShotDirection.ToAngle(), ent.Owner, args.Predictor); // #Cythisiax Edited - pass the beam entity itself, the gun no longer has to be a BatteryAmmoProvider
 
         // Admin logging
         if (result?.HitEntity != null)
@@ -88,6 +74,32 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         }
     }
 
+    private RayCastResults? TraceRay(Entity<HitscanBasicRaycastComponent> ent, HitscanTraceEvent args)
+    {
+        var shooter = args.Shooter ?? args.Gun;
+        var mapCords = _transform.ToMapCoordinates(args.FromCoordinates);
+        var ray = new CollisionRay(mapCords.Position, args.ShotDirection, (int) ent.Comp.CollisionMask);
+        var rayCastResults = _physics.IntersectRay(mapCords.MapId, ray, ent.Comp.MaxDistance, shooter, false)
+            .Where(hit => !_paFrame.IsOwnFrame(shooter, hit.HitEntity) // #Cythisiax Edited - a power armour pilot fires from inside their frame
+                          && !_landVehicle.IsOwnMount(shooter, hit.HitEntity)); // #Cythisiax Added - riders don't hit their own mount
+
+        var target = args.Target;
+        // If you are in a container, use the raycast result
+        // Otherwise:
+        //  1.) Hit the first entity that you targeted.
+        //  2.) Hit the first entity that doesn't require you to aim at it specifically to be hit.
+        return _container.IsEntityOrParentInContainer(shooter)
+            ? rayCastResults.FirstOrNull()
+            : rayCastResults.FirstOrNull(hit => hit.HitEntity == target
+                                                || CompOrNull<RequireProjectileTargetComponent>(hit.HitEntity)?.Active != true);
+    }
+
+    public SharedGunSystem.HitscanEvent? GetBeam(Entity<HitscanBasicRaycastComponent> ent, HitscanTraceEvent args)
+    {
+        var distance = TraceRay(ent, args)?.Distance ?? ent.Comp.MaxDistance;
+        return MakeBeam(args.FromCoordinates, distance, args.ShotDirection.ToAngle(), ent.Owner);
+    }
+
     /// <summary>
     /// Create visual effects for the fired hitscan weapon.
     /// </summary>
@@ -95,12 +107,24 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
     /// <param name="distance">Distance of the hitscan shot.</param>
     /// <param name="shotAngle">Angle of the shot.</param>
     /// <param name="gun">Gun that shot the hitscan.</param>
-    private void FireEffects(EntityCoordinates fromCoordinates, float distance, Angle shotAngle, EntityUid hitscan)
+    private void FireEffects(EntityCoordinates fromCoordinates, float distance, Angle shotAngle, EntityUid hitscan, ICommonSession? predictor)
+    {
+        if (MakeBeam(fromCoordinates, distance, shotAngle, hitscan) is not { } beam)
+            return;
+
+        var filter = Filter.Pvs(fromCoordinates, entityMan: EntityManager);
+        if (predictor != null)
+            filter.RemovePlayer(predictor);
+
+        RaiseNetworkEvent(beam, filter);
+    }
+
+    private SharedGunSystem.HitscanEvent? MakeBeam(EntityCoordinates fromCoordinates, float distance, Angle shotAngle, EntityUid hitscan)
     {
         // #Cythisiax Fixed - F14 energy guns hold their cell in a magazine slot, so the gun itself has no BatteryAmmoProvider
         // and no beam was ever drawn. The beam entity's own prototype carries the visuals, which also honours per-gun beam overrides.
         if (distance == 0 || MetaData(hitscan).EntityPrototype?.ID is not { } hitscanProto)
-            return;
+            return null;
 
         var fromXform = Transform(fromCoordinates.EntityId);
 
@@ -123,12 +147,12 @@ public sealed partial class HitscanBasicRaycastSystem : EntitySystem
         var coords = fromCoordinates.Offset(shotAngle.ToVec().Normalized() / 2);
         var netCoords = GetNetCoordinates(coords);
 
-        RaiseNetworkEvent(new SharedGunSystem.HitscanEvent
+        return new SharedGunSystem.HitscanEvent
         {
             ProtoId = hitscanProto, // #Cythisiax Edited - was the gun's battery prototype
             Coordinates = netCoords,
             Angle = shotAngle,
             Distance = distance
-        }, Filter.Pvs(fromCoordinates, entityMan: EntityManager));
+        };
     }
 }

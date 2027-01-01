@@ -131,6 +131,8 @@
   - type: Item
     size: Huge
     sprite: _ft14/Objects/Weapons/Guns/Rifles/t60heavyrifle.rsi
+    shape:
+    - 0,0,3,3
   - type: Sprite
     sprite: _ft14/Objects/Weapons/Guns/Rifles/t60heavyrifleicon.rsi
     layers:

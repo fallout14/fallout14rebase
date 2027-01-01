@@ -11,9 +11,8 @@
   metabolisms:
     Bloodstream: # TODO: Add negative effects
       effects:
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
       - !type:Jitter
@@ -33,9 +32,8 @@
   metabolisms:
     Bloodstream: # TODO: Add negative effects
       effects:
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
       - !type:Jitter
@@ -55,9 +53,8 @@
   metabolisms:
     Bloodstream:
       effects: # TODO: Add negative effects
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
       - !type:Jitter
@@ -77,9 +74,8 @@
   metabolisms:
     Bloodstream:
       effects: # TODO: Add negative effects
-      - !type:GenericStatusEffect
-        key: SeeingRainbows
-        component: SeeingRainbows
+      - !type:ModifyStatusEffect
+        effectProto: StatusEffectSeeingRainbow
         type: Add
         time: 5
       - !type:Jitter

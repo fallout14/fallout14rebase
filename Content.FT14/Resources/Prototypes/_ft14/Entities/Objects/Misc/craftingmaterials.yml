@@ -86,6 +86,7 @@
   - type: Tag
     tags:
       - NightstalkerPelt
+      - RawLeather
   - type: PhysicalComposition
     materialComposition:
       RawLeather: 300

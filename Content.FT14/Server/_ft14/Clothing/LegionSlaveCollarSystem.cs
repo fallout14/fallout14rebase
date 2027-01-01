@@ -37,13 +37,13 @@ public sealed partial class LegionSlaveCollarSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<LegionSlaveCollarComponent, IsUnequippingAttemptEvent>(OnUnequippingAttempt);
+        SubscribeLocalEvent<LegionSlaveCollarComponent, BeingUnequippedAttemptEvent>(OnUnequippingAttempt);
         SubscribeLocalEvent<LegionSlaveCollarComponent, InteractUsingEvent>(OnInteractUsing);
         SubscribeLocalEvent<LegionSlaveCollarComponent, LegionSlaveCollarCutDoAfterEvent>(OnCollarCut);
         SubscribeLocalEvent<LegionSlaveCollarComponent, ConstructionCompletedEvent>(OnConstructionCompleted);
     }
 
-    private void OnUnequippingAttempt(Entity<LegionSlaveCollarComponent> ent, ref IsUnequippingAttemptEvent args)
+    private void OnUnequippingAttempt(Entity<LegionSlaveCollarComponent> ent, ref BeingUnequippedAttemptEvent args)
     {
         if (args.Equipment != ent.Owner)
             return;
@@ -51,8 +51,9 @@ public sealed partial class LegionSlaveCollarSystem : EntitySystem
         if (!TryComp<LockComponent>(ent, out var lockComp) || !lockComp.Locked)
             return;
 
-        // If the remover holds valid access (Centurion ID, Legion brass key, or paired collar key), unlock and allow.
-        if (_lock.TryUnlock(ent, args.User, lockComp, skipDoAfter: true))
+        // If the remover holds valid access (Centurion ID, Legion brass key, or paired collar key), allow.
+        if (_lock.CanToggleLock((ent, lockComp), args.User) &&
+            (!lockComp.UseAccess || _lock.HasUserAccess((ent, lockComp), args.User)))
             return;
 
         args.Cancel();

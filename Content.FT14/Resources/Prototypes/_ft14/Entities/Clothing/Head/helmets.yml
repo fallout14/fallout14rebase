@@ -146,3 +146,8 @@
     sprite: _ft14/Clothing/Head/khanfullhelmet.rsi
   - type: Clothing
     sprite: _ft14/Clothing/Head/khanfullhelmet.rsi
+  - type: HideLayerClothing
+    layers:
+      Hair: HEAD
+      FacialHair: HEAD
+      Snout: HEAD

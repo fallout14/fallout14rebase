@@ -60,7 +60,14 @@ public sealed partial class OldSaveRepairSystem : EntitySystem
             while (end < lines.Length && Indent(lines[end]) > 4)
                 end++;
 
-            RepairPart(lines, i, end, line["    - type: ".Length..].Trim(), proto, removed, here, kept);
+            var type = line["    - type: ".Length..].Trim();
+            if (type == "Painted" && lines[i..end].Any(l => l.TrimStart() is var f && (f.StartsWith("color:") || f.StartsWith("enabled:"))))
+            {
+                lines[i] = lines[i].Replace("- type: Painted", "- type: PaintedObject");
+                type = "PaintedObject";
+            }
+
+            RepairPart(lines, i, end, type, proto, removed, here, kept);
             i = end;
         }
 
@@ -166,7 +173,7 @@ public sealed partial class OldSaveRepairSystem : EntitySystem
             // the whole reagent instead of its name
             "TransformableContainer" => field == "currentReagent:",
             // jobs left in the queue, in the old format
-            "Lathe" => field == "queue:" && lines[start..end].Any(l => l.Contains("resultReagents:")),
+            "Lathe" => field == "queue:" && !lines[start..end].Any(l => l.Contains("recipe:")),
             // who had its window open back then. Nobody does now, and an empty entry still counts as open
             "UserInterface" => field == "actors:",
             "FaxMachine" => field == "destinationAddress: fax_virtual_command",

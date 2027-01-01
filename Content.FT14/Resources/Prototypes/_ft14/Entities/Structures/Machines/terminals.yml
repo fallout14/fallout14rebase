@@ -80,6 +80,8 @@
     terminalId: default-terminal
   - type: ActivatableUI
     key: enum.HolotapeUiKey.Key
+    singleUser: true
+    blockSpectators: true
   - type: UserInterface
     interfaces:
       enum.HolotapeUiKey.Key:

@@ -50,7 +50,6 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
         base.Initialize();
         SubscribeLocalEvent<AddictedComponent, StatusEffectAppliedEvent>(OnApplied);
         SubscribeLocalEvent<AddictedComponent, StatusEffectRemovedEvent>(OnRemoved);
-        SubscribeLocalEvent<AddictedComponent, StatusEffectRelayedEvent<RefreshMovementSpeedModifiersEvent>>(OnRefreshMoveSpeed);
     }
 
     private void OnApplied(Entity<AddictedComponent> ent, ref StatusEffectAppliedEvent args)
@@ -78,7 +77,7 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
             if (effect.AppliedTo is not { } addict)
                 continue;
 
-            UpdateSuppressed(addict, addicted, curTime);
+            UpdateSuppressed(addict, (uid, addicted), curTime);
 
             if (doFadeCheck)
                 CheckAddictionFading(addict, addicted, effect, curTime);
@@ -103,8 +102,9 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
     }
 
     /// <summary>Detects suppression transitions and refreshes the withdrawal speed penalty.</summary>
-    private void UpdateSuppressed(EntityUid addict, AddictedComponent component, TimeSpan curTime)
+    private void UpdateSuppressed(EntityUid addict, Entity<AddictedComponent> addiction, TimeSpan curTime)
     {
+        var component = addiction.Comp;
         var nowSuppressed = component.SuppressionEndTime != null && curTime < component.SuppressionEndTime;
         component.Suppressed = nowSuppressed;
 
@@ -112,16 +112,10 @@ public sealed partial class AddictionSystem : SharedAddictionSystem
             return;
 
         component.PreviousSuppressed = nowSuppressed;
+        Dirty(addiction);
 
         if (component.WithdrawalSpeedPenalty < 1.0f)
             _movement.RefreshMovementSpeedModifiers(addict);
-    }
-
-    // #Misfits Change /Add:/ Applies the movement speed penalty while in active withdrawal.
-    private void OnRefreshMoveSpeed(Entity<AddictedComponent> ent, ref StatusEffectRelayedEvent<RefreshMovementSpeedModifiersEvent> args)
-    {
-        if (!ent.Comp.Suppressed && ent.Comp.WithdrawalSpeedPenalty < 1.0f)
-            args.Args.ModifySpeed(ent.Comp.WithdrawalSpeedPenalty, ent.Comp.WithdrawalSpeedPenalty);
     }
 
     // #Misfits Change /Add:/ Applies a single periodic tick of withdrawal damage + stamina drain.

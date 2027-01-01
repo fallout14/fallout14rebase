@@ -717,6 +717,6 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         if (viewer == null)
             return true;
 
-        return !HasComp<BypassInteractionChecksComponent>(viewer);
+        return !(HasComp<BypassInteractionChecksComponent>(viewer) || HasComp<ThievingComponent>(viewer));
     }
 }

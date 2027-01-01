@@ -38,6 +38,7 @@
   special:
   - !type:AddComponentSpecial
     components:
+      - type: BibleUser
       - type: BlessingCaster
       - type: NpcFactionMember
         factions:

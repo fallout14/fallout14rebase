@@ -41,6 +41,7 @@ public sealed partial class FloorTileSystem : EntitySystem
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = default!;
 
     private static readonly Vector2 CheckRange = new(1f, 1f);
+    private static readonly ProtoId<ContentTileDefinition> WastelandTurf = "FloorWasteland";
 
 
     /// <summary>
@@ -187,7 +188,30 @@ public sealed partial class FloorTileSystem : EntitySystem
         if (tileDef.BaseWhitelist.Count > 0 && tileDef.BaseWhitelist.Contains(currentTurfId))
             return true;
 
-        return false;
+        return CanPlaceOnOutdoorGround(tileDef, currentTurfId);
+    }
+
+    private bool CanPlaceOnOutdoorGround(ContentTileDefinition tileDef, ProtoId<ContentTileDefinition> currentTurfId)
+    {
+        if (tileDef.IsSubFloor || tileDef.BaseTurf != WastelandTurf)
+            return false;
+
+        var ground = (ContentTileDefinition) _tileDefinitionManager[currentTurfId];
+        if (!ground.IsSubFloor || ground.MapAtmosphere)
+            return false;
+
+        if (ground.Indestructible)
+            return true;
+
+        while (ground.ID != WastelandTurf.Id)
+        {
+            if (ground.BaseTurf is not { } below)
+                return false;
+
+            ground = (ContentTileDefinition) _tileDefinitionManager[below];
+        }
+
+        return true;
     }
 
     private void PlaceAt(EntityUid user, EntityUid gridUid, MapGridComponent mapGrid, EntityCoordinates location,

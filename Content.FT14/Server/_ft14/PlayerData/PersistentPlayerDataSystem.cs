@@ -4,6 +4,7 @@ using Content.Shared.GameTicking; // #Cythisiax Added - Wizden namespace
 using System.IO;
 using System.Linq;
 using System.Text.Json;
+using Content.Server._ft14.Currency.Systems;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Mind;
@@ -28,6 +29,7 @@ namespace Content.Server._ft14.PlayerData;
 public sealed partial class PersistentPlayerDataSystem : EntitySystem // #Cythisiax Fixed - partial (RA0049)
 {
     // #Cythisiax Fixed - [Dependency] fields can't be readonly (RA0051)
+    [Dependency] private PersistentCurrencySystem _currency = default!;
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private IResourceManager _resourceManager = default!;
     [Dependency] private MindSystem _mind = default!;
@@ -225,6 +227,8 @@ public sealed partial class PersistentPlayerDataSystem : EntitySystem // #Cythis
         var characterName = mind.CharacterName;
         if (string.IsNullOrEmpty(characterName))
             return;
+
+        characterName = _currency.SaveName(uid, characterName);
 
         // #Cythisiax Fixed - only one load at a time per body
         if (!_loading.Add(uid))

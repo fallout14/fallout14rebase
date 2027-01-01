@@ -36,5 +36,7 @@ public sealed partial class MisfitsNetworkDefaultsSystem : EntitySystem
         // Increase ping-estimate padding (Robust default = 0.016 on Windows).
         // Lidgren's timing can be imprecise; 0.025 absorbs jitter.
         _config.OverrideDefault(CVars.NetPredictLagBias, 0.025f);
+
+        _config.OverrideDefault(CVars.NetInputRedundant, false);
     }
 }

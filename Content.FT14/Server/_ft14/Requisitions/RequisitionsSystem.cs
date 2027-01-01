@@ -19,7 +19,6 @@ using Content.Shared._ft14.Requisitions.Components;
 using Content.Shared.Chasm;
 using Content.Shared.Chat;
 using Content.Shared.Chemistry.Components;
-using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Coordinates;
 using Content.Shared.Database;
@@ -980,10 +979,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
 
     private void ScanDeliveredReagents(EntityUid entity, Dictionary<string, FixedPoint2> deliveredReagents)
     {
-        if (!TryComp(entity, out SolutionManagerComponent? solutionManager))
-            return;
-
-        foreach (var (_, soln) in _solutionContainers.EnumerateSolutions((entity, solutionManager)))
+        foreach (var (_, soln) in _solutionContainers.EnumerateSolutions(entity))
         {
             foreach (var reagentQuantity in soln.Comp.Solution.Contents)
             {
@@ -1208,6 +1204,33 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
         };
     }
 
+    private static readonly Dictionary<string, string> RequestSubstitutes = new()
+    {
+        { "N14FoodCarrot", "FoodCarrot" },
+        { "N14FoodPotato", "FoodPotato" },
+        { "N14FoodCabbage", "FoodCabbage" },
+        { "N14FoodGarlic", "FoodGarlic" },
+        { "N14FoodLemon", "FoodLemon" },
+        { "N14FoodLime", "FoodLime" },
+        { "N14FoodOrange", "FoodOrange" },
+        { "N14FoodBanana", "FoodBanana" },
+        { "N14Sugarcane", "Sugarcane" },
+        { "N14WheatBushel", "WheatBushel" },
+        { "N14OatBushel", "OatBushel" },
+    };
+
+    private int CountRequestDeliveries(Dictionary<string, int> delivered, string targetId)
+    {
+        var key = ResolveDeliveryKey(targetId);
+        var count = delivered.GetValueOrDefault(key);
+
+        if (RequestSubstitutes.TryGetValue(targetId, out var substitute) &&
+            ResolveDeliveryKey(substitute) is var substituteKey && substituteKey != key)
+            count += delivered.GetValueOrDefault(substituteKey);
+
+        return count;
+    }
+
     private void CompleteRandomRequests(
         Entity<RequisitionsElevatorComponent> elevator,
         Entity<RequisitionsAccountComponent> account,
@@ -1237,7 +1260,7 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
                     ? deliveredDisks.GetValueOrDefault(wantedRarity)
                     : target.IsReagent
                         ? deliveredReagents.GetValueOrDefault(target.TargetId).Int()
-                        : delivered.GetValueOrDefault(ResolveDeliveryKey(target.TargetId));
+                        : CountRequestDeliveries(delivered, target.TargetId);
 
                 if (delivCount <= 0)
                     continue;
@@ -1452,7 +1475,8 @@ public sealed partial class RequisitionsSystem : SharedRequisitionsSystem
                     continue;
                 }
 
-                if (ResolveDeliveryKey(target.TargetId) == key)
+                if (ResolveDeliveryKey(target.TargetId) == key ||
+                    RequestSubstitutes.TryGetValue(target.TargetId, out var substitute) && ResolveDeliveryKey(substitute) == key)
                     return true;
             }
         }

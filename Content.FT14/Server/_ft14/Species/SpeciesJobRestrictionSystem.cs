@@ -1,7 +1,7 @@
 // #Cythisiax Added - server side of the fork's species gates, on Wizden's job-gating events (as JobWhitelistSystem).
-// A species with RestrictedJobs may only take those jobs; a WhitelistRequired species may take no job unless the
-// player is whitelisted for its JobWhitelistUnlock. Independent of role timers and the role-whitelist cvar, as in
-// the fork, where these checks were not tied to either.
+// A species with RestrictedJobs may only take those jobs and the robot slots that offer its body; a
+// WhitelistRequired species may take no job unless the player is whitelisted for its JobWhitelistUnlock. Independent
+// of role timers and the role-whitelist cvar, as in the fork, where these checks were not tied to either.
 using Content.Server.GameTicking.Events;
 using Content.Server.Players.JobWhitelist;
 using Content.Server.Preferences.Managers;
@@ -45,7 +45,7 @@ public sealed partial class SpeciesJobRestrictionSystem : EntitySystem
             return false;
         }
 
-        return species.RestrictedJobs == null || species.RestrictedJobs.Contains(job);
+        return JobRequirements.SpeciesMayTakeJob(species, job, _proto);
     }
 
     private void OnGetCandidates(ref StationJobsGetCandidatesEvent ev)

@@ -155,6 +155,7 @@ namespace Content.Client.Lobby.UI
                 return;
 
             _entManager.System<SpriteSystem>().SetScale((SpriteView.PreviewDummy, sprite), _bodyScale);
+            SpriteView.InvalidateMeasure();
         }
 
         private void RefreshBodyScaleSliders()

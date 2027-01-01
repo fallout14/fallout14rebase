@@ -38,7 +38,7 @@ public sealed partial class ChatSystem
         if (!CanSpeakIn(source, language, originalMessage) && !ignoreActionBlocker)
             return;
 
-        var message = TransformSpeech(source, originalMessage);
+        var message = language.Speech.RequireSpeech ? TransformSpeech(source, originalMessage) : originalMessage;
 
         if (message.Length == 0)
             return;
@@ -118,7 +118,8 @@ public sealed partial class ChatSystem
         if (!CanSpeakIn(source, language, originalMessage) && !ignoreActionBlocker)
             return;
 
-        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupOrThrow(originalMessage));
+        var plainMessage = FormattedMessage.RemoveMarkupOrThrow(originalMessage);
+        var message = language.Speech.RequireSpeech ? TransformSpeech(source, plainMessage) : plainMessage;
         if (message.Length == 0)
             return;
 
