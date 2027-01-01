@@ -143,6 +143,13 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
             comp.Range = range;
         }
 
+        if (!_entManager.EntityExists(targetCoordinates.EntityId))
+        {
+            comp.CurrentPath.Clear();
+            comp.Status = SteeringStatus.NoPath;
+            return;
+        }
+
         if (blackboard.TryGetValue<PathResultEvent>(PathfindKey, out var result, _entManager))
         {
             if (blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.OwnerCoordinates, out var coordinates, _entManager))

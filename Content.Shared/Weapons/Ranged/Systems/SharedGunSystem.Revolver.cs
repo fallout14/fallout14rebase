@@ -99,6 +99,8 @@ public partial class SharedGunSystem
         if (_whitelistSystem.IsWhitelistFail(ent.Comp.Whitelist, insertEnt))
             return false;
 
+        ClearDeletedRevolverAmmo(ent);
+
         // If it's a speedloader try to get ammo from it.
         if (HasComp<SpeedLoaderComponent>(insertEnt))
         {
@@ -148,6 +150,7 @@ public partial class SharedGunSystem
                     continue;
                 }
 
+                StopCasingDespawn(ammoEnt.Value);
                 ent.Comp.AmmoSlots[index] = ammoEnt.Value;
                 Containers.Insert(ammoEnt.Value, ent.Comp.AmmoContainer);
                 SetChamber(ent, ammoEnt.Value, index);
@@ -177,6 +180,7 @@ public partial class SharedGunSystem
                 continue;
             }
 
+            StopCasingDespawn(insertEnt);
             ent.Comp.AmmoSlots[index] = insertEnt;
             Containers.Insert(insertEnt, ent.Comp.AmmoContainer);
             SetChamber(ent, insertEnt, index);
@@ -190,6 +194,18 @@ public partial class SharedGunSystem
 
         PopupSystem.PopupEntity(Loc.GetString("gun-revolver-full"), ent, user);
         return false;
+    }
+
+    private void ClearDeletedRevolverAmmo(Entity<RevolverAmmoProviderComponent> ent)
+    {
+        for (var i = 0; i < ent.Comp.Capacity; i++)
+        {
+            if (ent.Comp.AmmoSlots[i] is not { } slot || !TerminatingOrDeleted(slot))
+                continue;
+
+            ent.Comp.AmmoSlots[i] = null;
+            ent.Comp.Chambers[i] = null;
+        }
     }
 
     private void SetChamber(Entity<RevolverAmmoProviderComponent> ent, Entity<CartridgeAmmoComponent?> ammo, int index)
@@ -282,6 +298,8 @@ public partial class SharedGunSystem
 
     public void EmptyRevolver(Entity<RevolverAmmoProviderComponent> ent, EntityUid? user = null)
     {
+        ClearDeletedRevolverAmmo(ent);
+
         var mapCoordinates = TransformSystem.GetMapCoordinates(ent);
         var anyEmpty = false;
 
@@ -351,6 +369,8 @@ public partial class SharedGunSystem
 
     private void OnRevolverTakeAmmo(Entity<RevolverAmmoProviderComponent> ent, ref TakeAmmoEvent args)
     {
+        ClearDeletedRevolverAmmo(ent);
+
         var currentIndex = ent.Comp.CurrentIndex;
         Cycle(ent.Comp, args.Shots);
 
