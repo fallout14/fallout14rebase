@@ -55,6 +55,9 @@
   parent: RobotSlotStandard
   job: BoSRobot
   markState: bos
+  removedSpecies:
+  - RobotRobobrain
+  - RobotRobobrainLaser
   extraChoices:
   # #Cythisiax Added - only the Brotherhood, NCR and Enclave robot slots offer C-27s
   # #Cythisiax Fixed - each C-27 now brings its chassis and kit

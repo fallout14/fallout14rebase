@@ -70,6 +70,9 @@ public sealed partial class JobWhitelistManager : IPostInjectInit
         if (!_prototypes.Resolve(job, out var jobPrototype))
             return true;
 
+        if (jobPrototype.RequiredDepartmentWhitelists.Count > 0)
+            return jobPrototype.HasDepartmentWhitelists(_prototypes, id => IsWhitelisted(session.UserId, id));
+
         // #Cythisiax Added - ranks that need another job's whitelist, their own whitelist still counts so roster promotions keep working
         if (jobPrototype.RequiredJobWhitelist is { } required &&
             !IsWhitelisted(session.UserId, required) &&

@@ -740,6 +740,8 @@ loadout-name-MisfitsLoadoutHeadEightiesHelmetBeige = beige bike helmet
 # Head — Townsfolk
 loadout-name-MisfitsLoadoutHeadDeputy = deputy hat
 loadout-name-MisfitsLoadoutHeadSheriff = sheriff hat
+loadout-name-F14LoadoutMarshalVest = sheriff vest
+loadout-name-F14LoadoutMarshalCape = sheriff cape
 # Shoes
 loadout-name-MisfitsLoadoutShoesJamrock = jamrock skins
 loadout-name-MisfitsLoadoutShoesLeatherBoots = leather boots

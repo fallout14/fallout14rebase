@@ -45,12 +45,21 @@ public sealed partial class RobotSlotPrototype : IPrototype, IInheritingPrototyp
     [DataField]
     public List<RobotSlotChoice> ExtraChoices = new();
 
+    /// <summary>
+    /// Bodies from the shared list this faction doesn't get.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<SpeciesPrototype>> RemovedSpecies = new();
+
     private List<RobotSlotChoice>? _allChoices;
 
     /// <summary>
     /// The shared list and the faction extras together, in the order the popup shows them.
     /// </summary>
-    public IReadOnlyList<RobotSlotChoice> AllChoices => _allChoices ??= new List<RobotSlotChoice>(Choices.Concat(ExtraChoices));
+    public IReadOnlyList<RobotSlotChoice> AllChoices => _allChoices ??= Choices
+        .Where(choice => choice.Species is not { } species || !RemovedSpecies.Contains(species))
+        .Concat(ExtraChoices)
+        .ToList();
 
     /// <summary>
     /// The sprite file holding the faction badge drawn on top of the robot, or empty for no badge.

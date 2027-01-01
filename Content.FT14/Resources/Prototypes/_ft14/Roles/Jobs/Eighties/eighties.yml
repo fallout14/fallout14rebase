@@ -364,9 +364,6 @@
     - Human
     - Ghoul
     - GhoulGlowing
-  - !type:RoleTimeRequirement
-    role: Wastelander
-    time: 8h
   startingGear: EightiesRoadRashGear
   alwaysUseSpawner: true
   icon: "JobIconEighties"

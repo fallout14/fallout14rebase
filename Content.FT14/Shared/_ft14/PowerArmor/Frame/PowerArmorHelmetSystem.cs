@@ -143,6 +143,21 @@ public sealed partial class PowerArmorHelmetSystem : EntitySystem
             Dirty(pilot, vision);
             marker.AddedNightVision = true;
         }
+
+        if (TryComp<ThermalVisionComponent>(helmet, out var helmetThermal)
+            && !HasComp<ThermalVisionComponent>(pilot))
+        {
+            var thermal = Factory.GetComponent<ThermalVisionComponent>();
+            thermal.Color = helmetThermal.Color;
+            thermal.DrawOverlay = helmetThermal.DrawOverlay;
+            thermal.LightRadius = helmetThermal.LightRadius;
+            thermal.PulseTime = helmetThermal.PulseTime;
+            thermal.ToggleAction = helmetThermal.ToggleAction;
+            thermal.ActivateSound = helmetThermal.ActivateSound;
+            thermal.DeactivateSound = helmetThermal.DeactivateSound;
+            AddComp(pilot, thermal);
+            marker.AddedThermalVision = true;
+        }
     }
 
     private void RevokeHelmet(Entity<PowerArmorFrameComponent> frame, EntityUid pilot, PowerArmorPilotActionsComponent marker)
@@ -168,10 +183,14 @@ public sealed partial class PowerArmorHelmetSystem : EntitySystem
         if (marker.AddedNightVision)
             RemComp<SwitchableNightVisionComponent>(pilot);
 
+        if (marker.AddedThermalVision)
+            RemComp<ThermalVisionComponent>(pilot);
+
         marker.Helmet = null;
         marker.LightAction = null;
         marker.MapAction = null;
         marker.AddedNightVision = false;
+        marker.AddedThermalVision = false;
     }
 
     private void DropAction(EntityUid pilot, EntityUid action)

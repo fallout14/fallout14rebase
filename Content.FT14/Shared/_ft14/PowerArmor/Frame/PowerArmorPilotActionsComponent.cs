@@ -20,6 +20,8 @@ public sealed partial class PowerArmorPilotActionsComponent : Component
     /// <summary>True when this system added SwitchableNightVision to the pilot, so it is also the one to remove it.</summary>
     public bool AddedNightVision;
 
+    public bool AddedThermalVision;
+
     /// <summary>The torso part the pilot currently holds the climate action from.</summary>
     public EntityUid? Torso;
 

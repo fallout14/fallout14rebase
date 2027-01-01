@@ -16,6 +16,10 @@
   setPreference: true
   overrideConsoleVisibility: true
   whitelisted: true
+  requiredDepartmentWhitelists:
+  - - Enclave
+    - EnclaveRobotics
+  - - Robots
   jobWhitelistBypassesRoleTimers: true
   alwaysUseSpawner: true
   jobEntity: MisfitsPlayerEnclaveMrGutsy # the starting body, it has to match the first choice on the robot slot

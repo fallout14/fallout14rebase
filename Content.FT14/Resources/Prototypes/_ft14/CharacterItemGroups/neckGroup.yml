@@ -5,6 +5,7 @@
   minLimit: 0
   maxLimit: 1
   loadouts:
+    - F14LoadoutMarshalCape
     - LoadoutClothingNeckNCRMPCoat # #Cythisiax Added - missing old loadout
     - N14LoadoutNeckCloakLeather
     - N14LoadoutNeckMantleLeather

@@ -664,3 +664,31 @@
       - ClothingHeadHatHoodChaplainHood
     exclusive: true
     customColorTint: true
+  - type: loadout
+    id: F14LoadoutMarshalVest
+    dummyEntity: N14ClothingOuterSheriffVest
+    effects:
+      - !type:PointsCostLoadoutEffect
+        cost: 2
+      - !type:F14JobLoadoutEffect
+        jobs:
+          - TownSheriff
+  - type: f14LoadoutGear
+    id: F14LoadoutMarshalVest
+    items:
+      - N14ClothingOuterSheriffVest
+    exclusive: true
+    customColorTint: true
+  - type: loadout
+    id: F14LoadoutMarshalCape
+    dummyEntity: N14ClothingNeckMantleSheriff
+    effects:
+      - !type:F14JobLoadoutEffect
+        jobs:
+          - TownSheriff
+  - type: f14LoadoutGear
+    id: F14LoadoutMarshalCape
+    items:
+      - N14ClothingNeckMantleSheriff
+    exclusive: true
+    customColorTint: true

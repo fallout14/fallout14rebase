@@ -1,4 +1,5 @@
 // #Cythisiax Added - the fork's job fields, moved out of Wizden's JobPrototype.cs unchanged
+using System.Linq;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Roles;
@@ -12,6 +13,18 @@ public sealed partial class JobPrototype
     // #Cythisiax Added - a rank that needs you to be whitelisted for another job first, like every Ranger rank needing the Ranger Recruit whitelist. Having this rank's own whitelist also counts
     [DataField]
     public ProtoId<JobPrototype>? RequiredJobWhitelist;
+
+    /// <summary>
+    /// Needs a whitelist for any job in each of these department groups. Replaces the job's own whitelist check.
+    /// </summary>
+    [DataField]
+    public List<List<ProtoId<DepartmentPrototype>>> RequiredDepartmentWhitelists = new();
+
+    public bool HasDepartmentWhitelists(IPrototypeManager prototypes, Func<string, bool> isWhitelisted)
+    {
+        return RequiredDepartmentWhitelists.All(group => group.Any(department =>
+            prototypes.Index(department).Roles.Any(role => isWhitelisted(role.Id))));
+    }
 
     // #Cythisiax Added - fork job flags
     /// <summary>False keeps players in this job out of antagonist selection.</summary>

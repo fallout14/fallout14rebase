@@ -222,6 +222,15 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         if (!_cfg.GetCVar(CCVars.GameRoleWhitelist))
             return true;
 
+        if (job.RequiredDepartmentWhitelists.Count > 0)
+        {
+            if (job.HasDepartmentWhitelists(_prototypes, IsJobWhitelisted))
+                return true;
+
+            reason = FormattedMessage.FromUnformatted(Loc.GetString("role-not-whitelisted"));
+            return false;
+        }
+
         if (job.Whitelisted && !_jobWhitelists.Contains(job.ID))
         {
             reason = FormattedMessage.FromUnformatted(Loc.GetString("role-not-whitelisted"));
